@@ -160,8 +160,8 @@ final class SearchDefinitionValidator {
                 oneOf(field, "norms", path, "include", "omit");
                 bool(field, "store", path);
                 if (field.containsKey("ignoreAbove")) {
-                    require(integer(field.get("ignoreAbove"), path + ".ignoreAbove") >= 0, path + ".ignoreAbove",
-                            "must be non-negative");
+                    require(integer(field.get("ignoreAbove"), path + ".ignoreAbove") > 0, path + ".ignoreAbove",
+                            "must be positive");
                 }
                 if (field.containsKey("multi")) {
                     Document multi = document(field.get("multi"), path + ".multi");

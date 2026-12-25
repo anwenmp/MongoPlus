@@ -123,7 +123,8 @@ public @interface MongoSearchField {
     boolean store() default true;
 
     /**
-     * string：允许索引的字段值最大字符数，超过时不索引整个值；-1 表示未指定。
+     * 设置 string 字段的最大索引字符数，必须为正整数。默认值 -1 表示省略该选项。
+     * <p>长度限制由搜索服务执行，mongot 1.80.0 中超长值仍可能被索引。</p>
      */
     int ignoreAbove() default -1;
 
