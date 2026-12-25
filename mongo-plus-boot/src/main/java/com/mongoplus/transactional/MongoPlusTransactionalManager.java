@@ -101,6 +101,18 @@ public class MongoPlusTransactionalManager extends AbstractPlatformTransactionMa
     @Override
     protected void doCommit(DefaultTransactionStatus status) {
         MongoPlusResourceHolder holder = holder(status);
+        // Spring 首次检查后，beforeCommit/beforeCompletion 回调仍可能标记回滚。
+        if (status.isRollbackOnly()) {
+            doRollback(status);
+            throw new UnexpectedRollbackException("MongoPlus transaction marked as rollback-only before commit");
+        }
+        if (!holder.session.hasActiveTransaction()) {
+            // 会话可能被外部直接结束，不能推断结果，更不能通知 afterCommit。
+            if (!holder.ownsTransaction) {
+                holder.status.decrementReference();
+            }
+            throw new TransactionSystemException("MongoPlus transaction ended before commit");
+        }
         if (!holder.ownsTransaction) {
             MongoTransactionalManager.commitTransaction(holder.status);
             return;
@@ -115,13 +127,11 @@ public class MongoPlusTransactionalManager extends AbstractPlatformTransactionMa
             }
             throw new UnexpectedRollbackException("MongoPlus transaction timed out before commit", timeout);
         }
-        if (holder.session.hasActiveTransaction()) {
-            try {
-                holder.session.commitTransaction();
-            } catch (RuntimeException failure) {
-                // 交给 Spring 的提交失败分支处理，默认 UNKNOWN；不能把未知结果误报为已回滚。
-                throw new TransactionSystemException("Could not commit MongoPlus transaction", failure);
-            }
+        try {
+            holder.session.commitTransaction();
+        } catch (RuntimeException failure) {
+            // 交给 Spring 的提交失败分支处理，默认 UNKNOWN；不能把未知结果误报为已回滚。
+            throw new TransactionSystemException("Could not commit MongoPlus transaction", failure);
         }
     }
 
@@ -129,7 +139,9 @@ public class MongoPlusTransactionalManager extends AbstractPlatformTransactionMa
     protected void doRollback(DefaultTransactionStatus status) {
         MongoPlusResourceHolder holder = holder(status);
         if (!holder.ownsTransaction) {
-            MongoTransactionalManager.rollbackTransaction(holder.status);
+            // 参与手工 Core 事务时只释放 doBegin 增加的引用，物理回滚留给外层。
+            holder.status.setRollbackOnly();
+            holder.status.decrementReference();
         } else if (holder.session.hasActiveTransaction()) {
             holder.session.abortTransaction();
         }

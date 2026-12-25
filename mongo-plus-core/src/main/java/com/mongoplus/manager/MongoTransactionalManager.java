@@ -303,6 +303,12 @@ public class MongoTransactionalManager {
         status.decrementReference();
         if (status.readyCommit()) {
             ClientSession clientSession = status.getClientSession();
+            if (status.isRollbackOnly()) {
+                if (clientSession.hasActiveTransaction()) {
+                    clientSession.abortTransaction();
+                }
+                throw new MongoPlusException("Cannot commit MongoPlus transaction marked as rollback-only");
+            }
             if (clientSession.hasActiveTransaction()) {
                 clientSession.commitTransaction();
             }
@@ -332,6 +338,9 @@ public class MongoTransactionalManager {
     public static void rollbackTransaction(MongoTransactionStatus status) {
         if (status == null) {
             log.warn("no session to rollback.");
+            return;
+        }
+        if (status.rollbackIfManaged()) {
             return;
         }
         // 清空计数器

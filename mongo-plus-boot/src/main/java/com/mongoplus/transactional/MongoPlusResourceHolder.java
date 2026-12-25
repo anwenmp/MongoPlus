@@ -54,6 +54,17 @@ final class MongoPlusResourceHolder extends ResourceHolderSupport {
         }
 
         @Override
+        public boolean rollbackIfManaged() {
+            setRollbackOnly();
+            decrementReference();
+            if (readyClose()) {
+                // 即使手工回滚被重复调用，仍保留 Spring 持有的外层引用。
+                incrementReference();
+            }
+            return true;
+        }
+
+        @Override
         public boolean isRollbackOnly() {
             return MongoPlusResourceHolder.this.isRollbackOnly();
         }

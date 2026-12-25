@@ -59,6 +59,14 @@ public class MongoTransactionStatus {
         return this.referenceCount <= 0;
     }
 
+    /**
+     * 外部事务管理器可接管参与者的回滚，保留会话直到外层事务完成。
+     * @return 已处理本次回滚时返回 true，默认由 core 直接回滚物理事务
+     */
+    public boolean rollbackIfManaged() {
+        return false;
+    }
+
     public boolean isRollbackOnly() {
         return rollbackOnly;
     }

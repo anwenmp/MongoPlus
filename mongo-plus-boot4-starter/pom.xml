@@ -70,6 +70,11 @@
             <version>${spring-boot4.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-transaction</artifactId>
+            <version>${spring-boot4.version}</version>
+        </dependency>
+        <dependency>
             <groupId>com.mongoplus</groupId>
             <artifactId>mongo-plus-boot</artifactId>
         </dependency>
