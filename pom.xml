@@ -17,6 +17,8 @@
         <module>mongo-plus-bom</module>
         <module>mongo-plus-annotation</module>
         <module>mongo-plus-core</module>
+        <module>mongo-plus-reactive</module>
+        <module>mongo-plus-reactive-boot-starter</module>
         <module>mongo-plus-boot</module>
         <module>mongo-plus-boot-starter</module>
         <module>mongo-plus-solon-plugin</module>

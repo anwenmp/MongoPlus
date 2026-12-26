@@ -76,6 +76,16 @@
             </dependency>
             <dependency>
                 <groupId>com.mongoplus</groupId>
+                <artifactId>mongo-plus-reactive</artifactId>
+                <version>${mongoplus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mongoplus</groupId>
+                <artifactId>mongo-plus-reactive-boot-starter</artifactId>
+                <version>${mongoplus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mongoplus</groupId>
                 <artifactId>mongo-plus-sensitive-word</artifactId>
                 <version>${mongoplus.version}</version>
             </dependency>
