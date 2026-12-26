@@ -51,6 +51,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
+            <version>${reactive.boot.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

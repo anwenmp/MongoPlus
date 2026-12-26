@@ -52,6 +52,11 @@ final class ReactiveEntityFields extends SimpleTypeInformation<Class<?>> {
                 }
                 checkSupported(field, mapping);
                 if (field.isId()) {
+                    // SFunction 优先选择显式别名；未存储的别名会让按 getter 查询永远无法命中。
+                    if (!field.getId().saveField() && mapping != null && StringUtils.isNotBlank(mapping.value())
+                            && !"_id".equals(mapping.value())) {
+                        throw new IllegalArgumentException("@ID 指定独立别名需要 saveField=true: " + field.getField());
+                    }
                     register(columns, "_id", field);
                     primaryKey = field;
                     if (field.getId().saveField() && !"_id".equals(name(field))) {

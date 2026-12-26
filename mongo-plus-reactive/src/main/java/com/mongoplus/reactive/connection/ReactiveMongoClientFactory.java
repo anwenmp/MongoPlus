@@ -20,8 +20,6 @@ import java.util.function.Function;
 /**
  * 响应式 MongoDB 客户端工厂。数据源选择和事务会话随订阅的 Reactor Context 传播。
  * 同一事务内的操作应串行执行，避免并发访问同一个会话。
- *
- * @author anwen
  */
 public final class ReactiveMongoClientFactory implements AutoCloseable {
 

@@ -1,6 +1,7 @@
 package com.mongoplus.reactive.interceptor;
 
 import com.mongodb.client.model.Filters;
+import org.bson.Document;
 import org.bson.conversions.Bson;
 
 import java.util.ArrayList;
@@ -78,7 +79,9 @@ public final class ReactiveOperation {
             throw new IllegalArgumentException("字段约束冲突: " + field);
         }
         if (existing == null && kind != Kind.INSERT) {
-            and(Filters.eq(field, value));
+            // 仅使用等值表达式也会匹配包含该值的数组，不能让一个文档同时归属多个租户。
+            and(new Document(field, new Document("$eq", value)
+                    .append("$not", new Document("$type", "array"))));
         }
     }
 

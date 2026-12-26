@@ -103,7 +103,29 @@ public class ReactiveEntityMapperTest {
         assertNull(collision.key);
         assertThrows(IllegalArgumentException.class, () -> mapper.writeForInsert(new DuplicateId()));
         assertThrows(IllegalArgumentException.class, () -> mapper.writeForInsert(new AliasConflict()));
+        assertThrows(IllegalArgumentException.class, () -> mapper.writeForInsert(new UnstoredIdAlias()));
         assertThrows(IllegalArgumentException.class, () -> mapper.write(42));
+    }
+
+    @Test
+    public void distinguishesNullFromMissingProjection() {
+        DefaultFields projection = mapper.read(new Document(), DefaultFields.class);
+        assertEquals("initial", projection.name);
+        DefaultFields actual = mapper.read(new Document("label", null).append("number", null), DefaultFields.class);
+        assertNull(actual.name);
+        assertEquals(9, actual.number);
+    }
+
+    static class DefaultFields {
+        @CollectionField("label")
+        String name = "initial";
+        int number = 9;
+    }
+
+    static class UnstoredIdAlias {
+        @ID
+        @CollectionField("legacy")
+        String id;
     }
 
     @Test

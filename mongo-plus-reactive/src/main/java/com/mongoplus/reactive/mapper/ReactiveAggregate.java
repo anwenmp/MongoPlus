@@ -79,7 +79,7 @@ final class ReactiveAggregate {
                     target.batchSize(options.getInt(key));
                     break;
                 case COLLATION:
-                    if (restricted) {
+                    if (restricted && !WriteGuard.SIMPLE.equals(options.get(key))) {
                         throw new UnsupportedOperationException("隔离聚合不允许更改排序规则");
                     }
                     target.collation((Collation) options.get(key));
@@ -100,10 +100,14 @@ final class ReactiveAggregate {
                     target.comment(options.getString(key));
                     break;
                 case HINT:
-                    target.hint((Bson) options.get(key));
-                    break;
                 case HINT_STR:
-                    target.hintString(options.getString(key));
+                    // 两个重载使用相同的 "hint" 键，以实际参数类型选择驱动方法。
+                    Object hint = options.get(key);
+                    if (hint instanceof String) {
+                        target.hintString((String) hint);
+                    } else {
+                        target.hint((Bson) hint);
+                    }
                     break;
                 case LET:
                     target.let((Bson) options.get(key));

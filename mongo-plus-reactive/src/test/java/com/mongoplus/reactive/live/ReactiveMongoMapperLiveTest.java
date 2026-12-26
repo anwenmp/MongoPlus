@@ -1,6 +1,7 @@
 package com.mongoplus.reactive.live;
 
 import com.mongodb.ConnectionString;
+import com.mongodb.MongoBulkWriteException;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoWriteException;
 import com.mongodb.client.model.DeleteOptions;
@@ -26,8 +27,10 @@ import com.mongoplus.model.PageResult;
 import com.mongoplus.reactive.ReactiveMongoPlus;
 import com.mongoplus.reactive.connection.ReactiveMongoClientFactory;
 import com.mongoplus.reactive.mapper.ReactiveMongoMapper;
+import com.mongoplus.reactive.service.ReactiveService;
 import org.bson.BsonBoolean;
 import org.bson.BsonDocument;
+import org.bson.BsonString;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.After;
@@ -40,6 +43,7 @@ import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
@@ -66,6 +70,8 @@ public class ReactiveMongoMapperLiveTest {
 
     private static final Duration TIMEOUT = Duration.ofSeconds(10);
     private static final String SCORES = "team_scores";
+    private static final Comparator<Document> BY_ID = Comparator.comparing(row -> row.get("_id").toString());
+
     private final String database = "mp_reactive_live_" + UUID.randomUUID().toString().replace("-", "");
     private final Queue<BsonDocument> commands = new ConcurrentLinkedQueue<>();
     private final CompletableFuture<BsonDocument> killed = new CompletableFuture<>();
@@ -105,6 +111,7 @@ public class ReactiveMongoMapperLiveTest {
     }
 
     @After
+    @SuppressWarnings("try")
     public void tearDown() {
         // 即使断言或清库失败也释放两个客户端。
         try (MongoClient writer = client; MongoClient reader = observer; ReactiveMongoPlus facade = mongo) {
@@ -112,6 +119,49 @@ public class ReactiveMongoMapperLiveTest {
                 Mono.from(reader.getDatabase(database).drop()).block(TIMEOUT);
             }
         }
+    }
+
+    @Test
+    public void serviceBatchesWithBoundedDemandAndStreamsAggregates() {
+        ReactiveService<Score> service = new ReactiveService<>(mongo.getMapper(ScoreMapper.class));
+        List<Long> requests = new java.util.concurrent.CopyOnWriteArrayList<>();
+        Flux<Score> source = Flux.range(1, 5).map(i -> new Score("key" + i, "green", i))
+                .doOnRequest(requests::add);
+        Mono<Long> result = service.saveBatch(source, 2);
+        assertTrue(requests.isEmpty());
+        assertTrue(commands.isEmpty());
+        StepVerifier.create(result).expectNext(5L).expectComplete().verify(TIMEOUT);
+        assertTrue(requests.stream().allMatch(size -> size > 0 && size <= 2));
+        List<Document> rows = IntStream.rangeClosed(1, 5)
+                .mapToObj(i -> new Score("key" + i, "green", i).document()).collect(Collectors.toList());
+        for (int offset = 0; offset < rows.size(); offset += 2) {
+            List<Document> batch = rows.subList(offset, Math.min(rows.size(), offset + 2));
+            assertEquals(bson(new Document("rows", batch)).getArray("rows"), next("insert").getArray("documents"));
+            Mono.from(reference.insertMany(batch)).block(TIMEOUT);
+        }
+        assertContents();
+        List<Document> pipeline = Arrays.asList(new Document("$sort", new Document("points_earned", -1)),
+                new Document("$limit", 2));
+        List<Document> highest = all(service.lambdaAggregate().sortDesc(Score::getPoints).limit(2)
+                .list(Document.class));
+        assertEquals(all(reference.aggregate(pipeline)), highest);
+        assertPipeline(pipeline);
+        StepVerifier.create(service.saveBatch(Flux.empty(), 2)).expectNext(0L).expectComplete().verify(TIMEOUT);
+        StepVerifier.create(service.saveBatch(source, 0)).expectError(IllegalArgumentException.class).verify(TIMEOUT);
+        assertTrue(commands.isEmpty());
+    }
+
+    @Test
+    public void laterBatchFailureAbortsEarlierWritesInTransaction() {
+        Flux<Score> rows = Flux.just(new Score("k1", "a", 1), new Score("k2", "b", 2), new Score("k1", "c", 3));
+        StepVerifier.create(mongo.inTransaction(mapper.saveBatch(rows, 2)))
+                .expectError(MongoBulkWriteException.class).verify(TIMEOUT);
+        BsonDocument first = next("insert");
+        BsonDocument second = next("insert");
+        assertTrue(first.getBoolean("startTransaction").getValue());
+        assertEquals(first.get("lsid"), second.get("lsid"));
+        assertEquals(first.get("txnNumber"), second.get("txnNumber"));
+        assertTrue(all(actual.find()).isEmpty());
     }
 
     @Test
@@ -134,12 +184,24 @@ public class ReactiveMongoMapperLiveTest {
         assertEquals(bson(byId), next("find").getDocument("filter"));
 
         // 再次订阅同一个写入会重新执行，主键不会被重新分配。
-        StepVerifier.create(save).expectErrorSatisfies(error -> {
-            assertTrue(error instanceof MongoWriteException);
-            assertEquals(11000, ((MongoWriteException) error).getCode());
-        }).verify(TIMEOUT);
+        assertWriteError(reference.insertOne(row), 11000);
+        assertWriteError(save, 11000);
         assertEquals(bson(row), next("insert").getArray("documents").get(0));
         assertEquals(id.toHexString(), score.getId());
+        assertContents();
+    }
+
+    @Test
+    public void unorderedBatchReportsDuplicateAndKeepsSuccessfulInserts() {
+        seed(1);
+        List<Score> scores = Arrays.asList(new Score("s1", "duplicate", 99), new Score("s2", "blue", 20));
+        List<Document> rows = scores.stream().map(Score::document).collect(Collectors.toList());
+        assertDuplicateInBatch(reference.insertMany(rows, new InsertManyOptions().ordered(false)));
+        assertDuplicateInBatch(mapper.saveBatch(scores, new InsertManyOptions().ordered(false)));
+        BsonDocument sent = next("insert");
+        assertFalse(sent.getBoolean("ordered").getValue());
+        assertEquals(bson(new Document("rows", rows)).getArray("rows"), sent.getArray("documents"));
+        assertEquals(Long.valueOf(2), Mono.from(reference.countDocuments()).block(TIMEOUT));
         assertContents();
     }
 
@@ -242,6 +304,13 @@ public class ReactiveMongoMapperLiveTest {
         assertEquals(1L, Mono.from(reference.replaceOne(filter, replacement.document())).block(TIMEOUT)
                 .getModifiedCount());
         assertUpdate(filter, replacement.document(), false);
+        assertContents();
+
+        // 修改不可变主键应返回与原生驱动相同的错误，旧文档也应保持不变。
+        Score invalid = new Score("s4", "blue", 39);
+        assertWriteError(reference.replaceOne(filter, invalid.document()), 66);
+        assertWriteError(mapper.replace(new QueryWrapper<Score>().eq(Score::getId, "s3"), invalid), 66);
+        assertUpdate(filter, invalid.document(), false);
         assertContents();
     }
 
@@ -351,6 +420,50 @@ public class ReactiveMongoMapperLiveTest {
     }
 
     @Test
+    public void aggregationStringHintAndOptionsSurviveRepeatSubscriptions() {
+        seed(4);
+        AggregateWrapper aggregate = new AggregateWrapper().sortAsc(Score::getPoints).hint("_id_")
+                .comment("scores").allowDiskUse(true).maxTimeMS(5000).batchSize(8);
+        Document options = new Document(aggregate.getAggregateOptions());
+        List<?> stages = new ArrayList<>(aggregate.getAggregateConditionList());
+        List<Document> pipeline = Collections.singletonList(new Document("$sort", new Document("points_earned", 1)));
+        Flux<Score> read = mapper.list(aggregate);
+        assertTrue(commands.isEmpty());
+        for (int i = 0; i < 2; i++) {
+            // 两次订阅之间改变数据，验证同一个发布者会重新查询，同时保留原始管道和选项。
+            if (i == 1) {
+                Document extra = new Score("s5", "green", 5).document();
+                Mono.from(actual.insertOne(extra)).then(Mono.from(reference.insertOne(extra))).block(TIMEOUT);
+            }
+            List<Document> expected = all(reference.aggregate(pipeline).hintString("_id_")
+                    .comment("scores").allowDiskUse(true).maxTime(5000, TimeUnit.MILLISECONDS).batchSize(8));
+            assertEquals(expected, all(read.map(Score::document)));
+            BsonDocument cmd = assertPipeline(pipeline);
+            assertEquals("_id_", cmd.getString("hint").getValue());
+            assertEquals("scores", cmd.getString("comment").getValue());
+            assertTrue(cmd.getBoolean("allowDiskUse").getValue());
+            assertEquals(5000L, cmd.getNumber("maxTimeMS").longValue());
+            assertEquals(8, cmd.getDocument("cursor").getNumber("batchSize").intValue());
+            assertEquals(options, new Document(aggregate.getAggregateOptions()));
+            assertEquals(stages, aggregate.getAggregateConditionList());
+        }
+    }
+
+    @Test
+    public void aggregateBsonHintAndCommentKeepTheirTypes() {
+        seed(4);
+        Document hint = new Document("_id", 1);
+        BsonDocument comment = new BsonDocument("source", new BsonString("scores"));
+        AggregateWrapper aggregate = new AggregateWrapper().sortDesc(Score::getPoints).hint(hint).comment(comment);
+        List<Document> pipeline = Collections.singletonList(new Document("$sort", new Document("points_earned", -1)));
+        assertEquals(all(reference.aggregate(pipeline).hint(hint).comment(comment)),
+                all(mapper.list(aggregate, Document.class)));
+        BsonDocument cmd = assertPipeline(pipeline);
+        assertEquals(bson(hint), cmd.get("hint"));
+        assertEquals(comment, cmd.get("comment"));
+    }
+
+    @Test
     public void cancellationClosesTheCursorAfterGetMore() throws Exception {
         seed(32);
         Document sort = new Document("points_earned", 1);
@@ -377,10 +490,30 @@ public class ReactiveMongoMapperLiveTest {
     }
 
     @Test
+    public void findKeepsLargeOffsetsAndLimitsWithoutOverflow() {
+        seed(4);
+        QueryWrapper<Score> query = new QueryWrapper<Score>().orderByAsc(Score::getPoints);
+        Document sort = new Document("points_earned", 1);
+        assertEquals(all(reference.find().sort(sort).skip(1).limit(Integer.MAX_VALUE)),
+                all(mapper.find(query, Document.class, 1, Integer.MAX_VALUE, 0)));
+        BsonDocument sent = next("find");
+        assertEquals(1, sent.getNumber("skip").intValue());
+        assertEquals(Integer.MAX_VALUE, sent.getNumber("limit").intValue());
+        assertEquals(all(reference.find().sort(sort).skip(Integer.MAX_VALUE)),
+                all(mapper.find(query, Document.class, Integer.MAX_VALUE, 0, 0)));
+        sent = next("find");
+        assertEquals(Integer.MAX_VALUE, sent.getNumber("skip").intValue());
+        assertFalse(sent.containsKey("limit"));
+    }
+
+    @Test
     public void invalidInputFailsOnSubscriptionWithoutSendingCommands() {
         StepVerifier.create(mapper.page(0, 1)).expectError(IllegalArgumentException.class).verify(TIMEOUT);
-        StepVerifier.create(mapper.find(new QueryWrapper<>(), Score.class, 0, 0, -1))
-                .expectError(IllegalArgumentException.class).verify(TIMEOUT);
+        StepVerifier.create(mapper.page(Integer.MAX_VALUE, 2)).expectError(ArithmeticException.class).verify(TIMEOUT);
+        for (int[] args : new int[][]{{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}) {
+            StepVerifier.create(mapper.find(new QueryWrapper<>(), Score.class, args[0], args[1], args[2]))
+                    .expectError(IllegalArgumentException.class).verify(TIMEOUT);
+        }
         StepVerifier.create(mapper.saveBatch(Collections.emptyList()))
                 .expectError(IllegalArgumentException.class).verify(TIMEOUT);
         StepVerifier.create(mapper.update(new UpdateWrapper<Score>().eq(Score::getTeam, "red")))
@@ -402,6 +535,24 @@ public class ReactiveMongoMapperLiveTest {
     private void assertContents() {
         Document sort = new Document("_id", 1);
         assertEquals(all(reference.find().sort(sort)), all(actual.find().sort(sort)));
+    }
+
+    private static void assertWriteError(Publisher<?> write, int code) {
+        StepVerifier.create(write).expectErrorSatisfies(error -> {
+            assertTrue(error instanceof MongoWriteException);
+            assertEquals(code, ((MongoWriteException) error).getCode());
+        }).verify(TIMEOUT);
+    }
+
+    private static void assertDuplicateInBatch(Publisher<?> write) {
+        StepVerifier.create(write).expectErrorSatisfies(error -> {
+            assertTrue(error instanceof MongoBulkWriteException);
+            MongoBulkWriteException failure = (MongoBulkWriteException) error;
+            assertEquals(1, failure.getWriteResult().getInsertedCount());
+            assertEquals(1, failure.getWriteErrors().size());
+            assertEquals(0, failure.getWriteErrors().get(0).getIndex());
+            assertEquals(11000, failure.getWriteErrors().get(0).getCode());
+        }).verify(TIMEOUT);
     }
 
     private static BsonDocument bson(Document doc) {
@@ -438,19 +589,19 @@ public class ReactiveMongoMapperLiveTest {
         assertPipeline(exists ? Arrays.asList(match, new Document("$limit", 1L), group) : Arrays.asList(match, group));
     }
 
-    private void assertPipeline(List<Document> pipeline) {
-        assertEquals(bson(new Document("pipeline", pipeline)).getArray("pipeline"),
-                next("aggregate").getArray("pipeline"));
+    private BsonDocument assertPipeline(List<Document> pipeline) {
+        BsonDocument aggregate = next("aggregate");
+        assertEquals(bson(new Document("pipeline", pipeline)).getArray("pipeline"), aggregate.getArray("pipeline"));
+        return aggregate;
     }
 
     public interface ScoreMapper extends ReactiveMongoMapper<Score> {
+        @SuppressWarnings("unchecked")
         default Flux<Document> leadingTeams(int minimum) {
             return lambdaQuery().gte(Score::getPoints, minimum).orderByDesc(Score::getPoints)
                     .projectDisplay(false, Score::getTeam).list(Document.class);
         }
     }
-
-    private static final Comparator<Document> BY_ID = Comparator.comparing(row -> row.get("_id").toString());
 
     @CollectionName(SCORES)
     public static class Score {

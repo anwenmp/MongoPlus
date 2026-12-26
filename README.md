@@ -45,6 +45,7 @@
 | 低侵入性 | 只做增强，不做改变，可与现有 MongoDB 开发框架结合使用，降低接入成本。 |
 | 轻量高效 | 自动提供基础 CRUD 能力，减少重复代码与额外开销。 |
 | 通用 CRUD | 提供通用 Service，简化文档的新增、查询、更新与删除操作。 |
+| [Reactive Streams](mongo-plus-reactive/README.md) | 可选的响应式 Mapper 与 Spring Boot 3/4 Starter，支持按需读取、事务和多数据源。 |
 | Lambda 条件构造器 | 支持通过 Lambda 表达式构建查询条件，减少字段名硬编码及拼写错误。 |
 | 链式调用 | 支持流畅、直观的链式 API，让复杂条件的构建更加清晰。 |
 | 主键策略 | 支持 5 种主键生成策略，内置 Sequence 分布式唯一 ID 生成器。 |

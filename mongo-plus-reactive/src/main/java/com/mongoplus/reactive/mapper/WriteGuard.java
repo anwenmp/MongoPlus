@@ -1,22 +1,100 @@
 package com.mongoplus.reactive.mapper;
 
 import com.mongodb.client.model.Collation;
+import com.mongodb.client.model.DeleteOptions;
+import com.mongodb.client.model.ReplaceOptions;
+import com.mongodb.client.model.UpdateOptions;
 import com.mongoplus.reactive.interceptor.ReactiveOperation;
+import org.bson.BsonDocument;
+import org.bson.BsonValue;
 import org.bson.Document;
+import org.bson.codecs.configuration.CodecRegistry;
+import org.bson.conversions.Bson;
 
+import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.BiConsumer;
 
 /** 写入前检查隔离字段。普通过滤条件不能阻止把已匹配的文档移动到另一个租户。 */
 final class WriteGuard {
 
+    // 覆盖集合可能设置的大小写不敏感排序规则，避免不同租户的字符串标识被判为相等。
+    static final Collation SIMPLE = Collation.builder().locale("simple").build();
+    private static final BiConsumer<UpdateOptions, UpdateOptions> UPDATE_SORT = sortCopier(UpdateOptions.class);
+    private static final BiConsumer<ReplaceOptions, ReplaceOptions> REPLACE_SORT = sortCopier(ReplaceOptions.class);
+
     private WriteGuard() {
     }
 
-    static void options(ReactiveOperation operation, boolean upsert, Collation collation) {
-        if (operation.isRestricted() && (upsert || collation != null)) {
+    private static void options(ReactiveOperation operation, boolean upsert, Collation collation) {
+        if (operation.isRestricted() && (upsert || collation != null && !SIMPLE.equals(collation))) {
             throw new UnsupportedOperationException("受隔离约束的写入不支持 upsert 或自定义排序规则");
         }
+    }
+
+    // Driver 4.9.1 在编码写入 hint 时传入空 CodecRegistry。先用集合的注册表解析 Document 等实现。
+    private static BsonDocument encodeHint(Bson hint, CodecRegistry registry) {
+        return hint == null ? null : hint.toBsonDocument(Document.class, registry);
+    }
+
+    // Options 是调用方可重复使用的可变对象。添加隔离选项或编码 hint 时只修改副本。
+    static UpdateOptions scoped(ReactiveOperation operation, UpdateOptions value, CodecRegistry registry) {
+        options(operation, value.isUpsert(), value.getCollation());
+        if (!operation.isRestricted() && value.getHint() == null) {
+            return value;
+        }
+        UpdateOptions copy = new UpdateOptions().upsert(value.isUpsert()).arrayFilters(value.getArrayFilters())
+                .collation(operation.isRestricted() ? SIMPLE : value.getCollation())
+                .bypassDocumentValidation(value.getBypassDocumentValidation())
+                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString())
+                .comment(value.getComment()).let(value.getLet());
+        UPDATE_SORT.accept(value, copy);
+        return copy;
+    }
+
+    static ReplaceOptions scoped(ReactiveOperation operation, ReplaceOptions value, CodecRegistry registry) {
+        options(operation, value.isUpsert(), value.getCollation());
+        if (!operation.isRestricted() && value.getHint() == null) {
+            return value;
+        }
+        ReplaceOptions copy = new ReplaceOptions().upsert(value.isUpsert())
+                .collation(operation.isRestricted() ? SIMPLE : value.getCollation())
+                .bypassDocumentValidation(value.getBypassDocumentValidation())
+                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString())
+                .comment(value.getComment()).let(value.getLet());
+        REPLACE_SORT.accept(value, copy);
+        return copy;
+    }
+
+    // 旧版 Driver 没有 sort 选项。仅在当前运行时提供该 API 时复制，避免直接链接高版本方法。
+    private static <O> BiConsumer<O, O> sortCopier(Class<O> type) {
+        try {
+            Method getter = type.getMethod("getSort");
+            Method setter = type.getMethod("sort", Bson.class);
+            return (source, target) -> {
+                try {
+                    Object sort = getter.invoke(source);
+                    if (sort != null) {
+                        setter.invoke(target, sort);
+                    }
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException("无法复制排序选项", e);
+                }
+            };
+        } catch (NoSuchMethodException legacyDriver) {
+            return (source, target) -> { };
+        }
+    }
+
+    static DeleteOptions scoped(ReactiveOperation operation, DeleteOptions value, CodecRegistry registry) {
+        options(operation, false, value.getCollation());
+        if (!operation.isRestricted() && value.getHint() == null) {
+            return value;
+        }
+        return new DeleteOptions().collation(operation.isRestricted() ? SIMPLE : value.getCollation())
+                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString())
+                .comment(value.getComment()).let(value.getLet());
     }
 
     static void fill(Document document, ReactiveOperation operation) {
@@ -37,24 +115,28 @@ final class WriteGuard {
         }
     }
 
-    static void update(Document changes, ReactiveOperation operation) {
+    static void update(BsonDocument changes, ReactiveOperation operation) {
         if (changes.isEmpty()) {
             throw new IllegalArgumentException("更新操作不能为空");
         }
-        for (Map.Entry<String, Object> entry : changes.entrySet()) {
-            if (!entry.getKey().startsWith("$") || !(entry.getValue() instanceof Map)) {
+        for (Map.Entry<String, BsonValue> entry : changes.entrySet()) {
+            if (!entry.getKey().startsWith("$") || !entry.getValue().isDocument()) {
                 throw new IllegalArgumentException("需要更新操作符和字段文档: " + entry.getKey());
             }
-            Map<?, ?> parameters = (Map<?, ?>) entry.getValue();
+            BsonDocument parameters = entry.getValue().asDocument();
             parameters.keySet().forEach(key -> checkPath(operation, key));
             if ("$rename".equals(entry.getKey())) {
-                parameters.values().forEach(value -> checkPath(operation, value));
+                for (BsonValue value : parameters.values()) {
+                    if (!value.isString()) {
+                        throw new IllegalArgumentException("$rename 目标必须是字段路径");
+                    }
+                    checkPath(operation, value.asString().getValue());
+                }
             }
         }
     }
 
-    private static void checkPath(ReactiveOperation operation, Object path) {
-        String name = path.toString();
+    private static void checkPath(ReactiveOperation operation, String name) {
         int dot = name.indexOf('.');
         String root = dot < 0 ? name : name.substring(0, dot);
         if ("_id".equals(root) || operation.getRequiredFields().containsKey(root)) {

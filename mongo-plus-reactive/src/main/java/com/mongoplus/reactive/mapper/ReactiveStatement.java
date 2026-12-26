@@ -13,11 +13,13 @@ import com.mongodb.client.result.InsertOneResult;
 import com.mongodb.client.result.UpdateResult;
 import com.mongodb.reactivestreams.client.AggregatePublisher;
 import com.mongodb.reactivestreams.client.ClientSession;
+import com.mongodb.reactivestreams.client.DistinctPublisher;
 import com.mongodb.reactivestreams.client.FindPublisher;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import com.mongoplus.aggregate.Aggregate;
 import com.mongoplus.model.LogicDeleteResult;
 import com.mongoplus.reactive.interceptor.ReactiveOperation;
+import org.bson.BsonDocument;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 import org.reactivestreams.Publisher;
@@ -40,19 +42,24 @@ final class ReactiveStatement {
 
     FindPublisher<Document> find(Bson query) {
         Bson filter = operation.filter(query);
-        return session == null ? collection.find(filter) : collection.find(session, filter);
+        FindPublisher<Document> find = session == null ? collection.find(filter) : collection.find(session, filter);
+        return operation.isRestricted() ? find.collation(WriteGuard.SIMPLE) : find;
     }
 
     Publisher<Long> count(Bson query, CountOptions options) {
         Bson filter = operation.filter(query);
+        if (operation.isRestricted()) {
+            options.collation(WriteGuard.SIMPLE);
+        }
         return session == null ? collection.countDocuments(filter, options)
                 : collection.countDocuments(session, filter, options);
     }
 
     <R> Publisher<R> distinct(String field, Bson query, Class<R> resultType) {
         Bson filter = operation.filter(query);
-        return session == null ? collection.distinct(field, filter, resultType)
+        DistinctPublisher<R> distinct = session == null ? collection.distinct(field, filter, resultType)
                 : collection.distinct(session, field, filter, resultType);
+        return operation.isRestricted() ? distinct.collation(WriteGuard.SIMPLE) : distinct;
     }
 
     Publisher<Document> aggregate(Aggregate<?> aggregate) {
@@ -60,7 +67,7 @@ final class ReactiveStatement {
         AggregatePublisher<Document> publisher = session == null ? collection.aggregate(pipeline)
                 : collection.aggregate(session, pipeline);
         ReactiveAggregate.options(publisher, aggregate.getAggregateOptions(), operation.isRestricted());
-        return publisher;
+        return operation.isRestricted() ? publisher.collation(WriteGuard.SIMPLE) : publisher;
     }
 
     Publisher<InsertOneResult> insert(Document document, InsertOneOptions options) {
@@ -76,7 +83,7 @@ final class ReactiveStatement {
     }
 
     Publisher<UpdateResult> replace(Bson query, Document document, ReplaceOptions options) {
-        WriteGuard.options(operation, options.isUpsert(), options.getCollation());
+        options = WriteGuard.scoped(operation, options, collection.getCodecRegistry());
         WriteGuard.fill(document, operation);
         Bson filter = operation.filter(query);
         return session == null ? collection.replaceOne(filter, document, options)
@@ -84,9 +91,11 @@ final class ReactiveStatement {
     }
 
     Publisher<UpdateResult> update(Bson query, Document changes, UpdateOptions options, boolean one) {
-        WriteGuard.options(operation, options.isUpsert(), options.getCollation());
-        WriteGuard.update(changes, operation);
-        return executeUpdate(operation.filter(query), changes, options, one);
+        options = WriteGuard.scoped(operation, options, collection.getCodecRegistry());
+        // 检查驱动实际编码的字段路径，包括自定义 BSON 中的 $rename 目标。
+        BsonDocument encoded = changes.toBsonDocument(Document.class, collection.getCodecRegistry());
+        WriteGuard.update(encoded, operation);
+        return executeUpdate(operation.filter(query), encoded, options, one);
     }
 
     private Publisher<UpdateResult> executeUpdate(Bson filter, Bson changes, UpdateOptions options, boolean one) {
@@ -99,7 +108,7 @@ final class ReactiveStatement {
     }
 
     Mono<Long> remove(Bson query, DeleteOptions options, boolean one, LogicDeleteResult logic) {
-        WriteGuard.options(operation, false, options.getCollation());
+        options = WriteGuard.scoped(operation, options, collection.getCodecRegistry());
         Bson filter = operation.filter(query);
         if (logic != null) {
             Bson change = Updates.set(logic.getColumn(), logic.getLogicDeleteValue());

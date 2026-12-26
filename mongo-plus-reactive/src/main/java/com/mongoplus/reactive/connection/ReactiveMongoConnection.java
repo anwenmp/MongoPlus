@@ -6,8 +6,6 @@ import com.mongodb.reactivestreams.client.MongoDatabase;
 
 /**
  * 当前订阅的数据源和事务会话。仅在工厂的执行回调内使用，调用方无需关闭资源。
- *
- * @author anwen
  */
 public final class ReactiveMongoConnection {
 

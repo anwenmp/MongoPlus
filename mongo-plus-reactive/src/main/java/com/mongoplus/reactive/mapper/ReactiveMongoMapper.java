@@ -12,9 +12,11 @@ import com.mongoplus.conditions.query.QueryWrapper;
 import com.mongoplus.conditions.update.UpdateChainWrapper;
 import com.mongoplus.model.PageParam;
 import com.mongoplus.model.PageResult;
+import com.mongoplus.reactive.conditions.ReactiveAggregateChain;
 import com.mongoplus.reactive.conditions.ReactiveQueryChain;
 import com.mongoplus.reactive.conditions.ReactiveUpdateChain;
 import com.mongoplus.support.SFunction;
+import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -36,6 +38,10 @@ public interface ReactiveMongoMapper<T> {
 
     default ReactiveUpdateChain<T> lambdaUpdate() {
         return new ReactiveUpdateChain<>(this);
+    }
+
+    default ReactiveAggregateChain<T> lambdaAggregate() {
+        return new ReactiveAggregateChain<>(this);
     }
 
     default Flux<T> list() {
@@ -125,6 +131,26 @@ public interface ReactiveMongoMapper<T> {
     }
 
     Mono<Boolean> saveBatch(Collection<? extends T> entities, InsertManyOptions options);
+
+    /**
+     * 按给定大小分批、串行插入上游元素，返回已确认写入的文档数。空流返回 0。
+     * 不自动开启事务，后续批次失败不会撤销已完成的写入。需要原子性时请在外部包裹事务。
+     */
+    default Mono<Long> saveBatch(Publisher<? extends T> source, int batchSize) {
+        return Mono.defer(() -> {
+            if (batchSize <= 0) {
+                return Mono.error(new IllegalArgumentException("批次大小必须为正数"));
+            }
+            return Flux.from(source).buffer(batchSize)
+                    .concatMap(batch -> saveBatch(batch).map(acknowledged -> {
+                        if (!acknowledged) {
+                            throw new IllegalStateException("分批写入需要有确认的写关注");
+                        }
+                        return (long) batch.size();
+                    }), 1)
+                    .reduce(0L, Math::addExact);
+        });
+    }
 
     default Mono<Boolean> updateById(T entity) {
         return updateById(entity, new UpdateOptions());

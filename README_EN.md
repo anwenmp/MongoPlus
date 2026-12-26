@@ -26,6 +26,8 @@
 
 #### 🔥🔥🔥Use MyBatisPlus to elegantly operate MongoDB
 
+The optional [Reactive Streams module](mongo-plus-reactive/README.md) provides Reactor-based mappers, transactions, and a Spring Boot 3/4 starter.
+
 * #### Sneak into the night with the wind
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Can be used in combination with the existing Mongo framework, non-invasive
 * #### Simplify development

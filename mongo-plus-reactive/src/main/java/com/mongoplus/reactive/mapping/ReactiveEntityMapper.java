@@ -243,6 +243,10 @@ public class ReactiveEntityMapper {
             String name = root && field.isId() ? "_id" : ReactiveEntityFields.name(field);
             Object value = document.get(name);
             if (value == null) {
+                // 投影省略字段时保留构造器默认值；显式 BSON null 需要覆盖引用类型的默认值。
+                if (document.containsKey(name) && !field.getTypeClass().isPrimitive()) {
+                    field.setValue(target, null);
+                }
                 continue;
             }
             TypeHandler<Object> handler = handler(field.getAnnotation(CollectionField.class));
