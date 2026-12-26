@@ -32,6 +32,21 @@ final class ReactiveAggregate {
     private ReactiveAggregate() {
     }
 
+    private static void comment(AggregatePublisher<Document> target, BsonValue value) {
+        if (value.isString()) {
+            target.comment(value.asString().getValue());
+            return;
+        }
+        // 4.4.2 只有字符串重载，不能把结构化 BSON 悄悄转成文本。
+        try {
+            AggregatePublisher.class.getMethod("comment", BsonValue.class).invoke(target, value);
+        } catch (NoSuchMethodException e) {
+            throw new UnsupportedOperationException("当前驱动的聚合 comment 只支持字符串", e);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("无法设置聚合 comment", e);
+        }
+    }
+
     static List<Bson> pipeline(Aggregate<?> aggregate, ReactiveOperation operation, CodecRegistry registry) {
         if (aggregate.isSkip()) {
             throw new UnsupportedOperationException("响应式查询不支持写入型聚合");
@@ -94,7 +109,7 @@ final class ReactiveAggregate {
                     target.bypassDocumentValidation(options.getBoolean(key));
                     break;
                 case COMMENT:
-                    target.comment((BsonValue) options.get(key));
+                    comment(target, (BsonValue) options.get(key));
                     break;
                 case COMMENT_STR:
                     target.comment(options.getString(key));

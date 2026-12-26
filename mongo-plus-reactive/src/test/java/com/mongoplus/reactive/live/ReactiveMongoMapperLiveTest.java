@@ -11,6 +11,7 @@ import com.mongodb.client.result.UpdateResult;
 import com.mongodb.event.CommandListener;
 import com.mongodb.event.CommandStartedEvent;
 import com.mongodb.event.CommandSucceededEvent;
+import com.mongodb.reactivestreams.client.AggregatePublisher;
 import com.mongodb.reactivestreams.client.MongoClient;
 import com.mongodb.reactivestreams.client.MongoClients;
 import com.mongodb.reactivestreams.client.MongoCollection;
@@ -31,6 +32,7 @@ import com.mongoplus.reactive.service.ReactiveService;
 import org.bson.BsonBoolean;
 import org.bson.BsonDocument;
 import org.bson.BsonString;
+import org.bson.BsonValue;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.After;
@@ -119,6 +121,35 @@ public class ReactiveMongoMapperLiveTest {
                 Mono.from(reader.getDatabase(database).drop()).block(TIMEOUT);
             }
         }
+    }
+
+    @Test
+    public void savedIdAliasAndBooleanPredicatesMatchNativeDocuments() {
+        ReactiveMongoMapper<Aliased> aliased = mongo.mapper(Aliased.class, SCORES);
+        Aliased value = new Aliased();
+        value.active = true;
+        assertTrue(aliased.save(value).block(TIMEOUT));
+        ObjectId id = new ObjectId(value.id);
+        Document row = new Document("_id", id).append("legacy", id).append("active", true);
+        Mono.from(reference.insertOne(row)).block(TIMEOUT);
+        assertEquals(Collections.singletonList(bson(row)), next("insert").getArray("documents"));
+        assertContents();
+
+        Document byAlias = new Document("legacy", new Document("$eq", id));
+        assertEquals(all(reference.find(byAlias)), all(aliased.lambdaQuery()
+                .eq(Aliased::getId, value.id).list(Document.class)));
+        assertEquals(bson(byAlias), next("find").getDocument("filter"));
+        assertEquals(value.id, aliased.getById(value.id).block(TIMEOUT).id);
+        assertEquals(bson(new Document("_id", new Document("$eq", id))), next("find").getDocument("filter"));
+
+        Document active = new Document("active", new Document("$eq", true));
+        List<Document> expected = all(reference.find(active));
+        assertEquals(Collections.singletonList(row), expected);
+        assertEquals(expected, all(aliased.lambdaQuery().eq(Aliased::getActive, true).list(Document.class)));
+        assertEquals(bson(active), next("find").getDocument("filter"));
+        assertEquals(expected, all(aliased.lambdaQuery().eq("active", true).list(Document.class)));
+        assertEquals(bson(active), next("find").getDocument("filter"));
+        assertTrue(commands.isEmpty());
     }
 
     @Test
@@ -456,6 +487,22 @@ public class ReactiveMongoMapperLiveTest {
         BsonDocument comment = new BsonDocument("source", new BsonString("scores"));
         AggregateWrapper aggregate = new AggregateWrapper().sortDesc(Score::getPoints).hint(hint).comment(comment);
         List<Document> pipeline = Collections.singletonList(new Document("$sort", new Document("points_earned", -1)));
+        AggregateWrapper text = new AggregateWrapper().sortDesc(Score::getPoints)
+                .hint(hint).comment(new BsonString("scores"));
+        assertEquals(all(reference.aggregate(pipeline).hint(hint).comment("scores")),
+                all(mapper.list(text, Document.class)));
+        BsonDocument stringCommand = assertPipeline(pipeline);
+        assertEquals(bson(hint), stringCommand.get("hint"));
+        assertEquals(new BsonString("scores"), stringCommand.get("comment"));
+
+        try {
+            AggregatePublisher.class.getMethod("comment", BsonValue.class);
+        } catch (NoSuchMethodException legacy) {
+            StepVerifier.create(mapper.list(aggregate, Document.class))
+                    .expectError(UnsupportedOperationException.class).verify(TIMEOUT);
+            assertTrue(commands.isEmpty());
+            return;
+        }
         assertEquals(all(reference.aggregate(pipeline).hint(hint).comment(comment)),
                 all(mapper.list(aggregate, Document.class)));
         BsonDocument cmd = assertPipeline(pipeline);
@@ -600,6 +647,21 @@ public class ReactiveMongoMapperLiveTest {
         default Flux<Document> leadingTeams(int minimum) {
             return lambdaQuery().gte(Score::getPoints, minimum).orderByDesc(Score::getPoints)
                     .projectDisplay(false, Score::getTeam).list(Document.class);
+        }
+    }
+
+    public static class Aliased {
+        @ID(saveField = true)
+        @CollectionField(value = "legacy", isObjectId = true)
+        private String id;
+        private boolean active;
+
+        public String getId() {
+            return id;
+        }
+
+        public boolean getActive() {
+            return active;
         }
     }
 

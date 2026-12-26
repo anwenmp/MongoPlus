@@ -21,8 +21,12 @@ final class WriteGuard {
 
     // 覆盖集合可能设置的大小写不敏感排序规则，避免不同租户的字符串标识被判为相等。
     static final Collation SIMPLE = Collation.builder().locale("simple").build();
-    private static final BiConsumer<UpdateOptions, UpdateOptions> UPDATE_SORT = sortCopier(UpdateOptions.class);
-    private static final BiConsumer<ReplaceOptions, ReplaceOptions> REPLACE_SORT = sortCopier(ReplaceOptions.class);
+    private static final BiConsumer<UpdateOptions, UpdateOptions> UPDATE_EXTRAS = writeExtras(UpdateOptions.class);
+    private static final BiConsumer<ReplaceOptions, ReplaceOptions> REPLACE_EXTRAS = writeExtras(ReplaceOptions.class);
+    private static final BiConsumer<DeleteOptions, DeleteOptions> DELETE_EXTRAS = commonExtras(
+            DeleteOptions.class, DeleteOptions.class);
+    private static final BiConsumer<DeleteOptions, UpdateOptions> LOGICAL_DELETE_EXTRAS = commonExtras(
+            DeleteOptions.class, UpdateOptions.class);
 
     private WriteGuard() {
     }
@@ -47,9 +51,8 @@ final class WriteGuard {
         UpdateOptions copy = new UpdateOptions().upsert(value.isUpsert()).arrayFilters(value.getArrayFilters())
                 .collation(operation.isRestricted() ? SIMPLE : value.getCollation())
                 .bypassDocumentValidation(value.getBypassDocumentValidation())
-                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString())
-                .comment(value.getComment()).let(value.getLet());
-        UPDATE_SORT.accept(value, copy);
+                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString());
+        UPDATE_EXTRAS.accept(value, copy);
         return copy;
     }
 
@@ -61,25 +64,33 @@ final class WriteGuard {
         ReplaceOptions copy = new ReplaceOptions().upsert(value.isUpsert())
                 .collation(operation.isRestricted() ? SIMPLE : value.getCollation())
                 .bypassDocumentValidation(value.getBypassDocumentValidation())
-                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString())
-                .comment(value.getComment()).let(value.getLet());
-        REPLACE_SORT.accept(value, copy);
+                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString());
+        REPLACE_EXTRAS.accept(value, copy);
         return copy;
     }
 
-    // 旧版 Driver 没有 sort 选项。仅在当前运行时提供该 API 时复制，避免直接链接高版本方法。
-    private static <O> BiConsumer<O, O> sortCopier(Class<O> type) {
+    // 4.4.2 没有写入 comment/let，4.9.1 没有 sort。按方法独立检测，避免一个缺失影响其余选项。
+    private static <O> BiConsumer<O, O> writeExtras(Class<O> type) {
+        return commonExtras(type, type).andThen(option(type, type, "getSort", "sort", Bson.class));
+    }
+
+    private static <S, T> BiConsumer<S, T> commonExtras(Class<S> from, Class<T> to) {
+        return option(from, to, "getComment", "comment", BsonValue.class)
+                .andThen(option(from, to, "getLet", "let", Bson.class));
+    }
+
+    private static <S, T> BiConsumer<S, T> option(Class<S> from, Class<T> to, String read, String write, Class<?> arg) {
         try {
-            Method getter = type.getMethod("getSort");
-            Method setter = type.getMethod("sort", Bson.class);
+            Method getter = from.getMethod(read);
+            Method setter = to.getMethod(write, arg);
             return (source, target) -> {
                 try {
-                    Object sort = getter.invoke(source);
-                    if (sort != null) {
-                        setter.invoke(target, sort);
+                    Object value = getter.invoke(source);
+                    if (value != null) {
+                        setter.invoke(target, value);
                     }
                 } catch (ReflectiveOperationException e) {
-                    throw new IllegalStateException("无法复制排序选项", e);
+                    throw new IllegalStateException("无法复制写入选项 " + write, e);
                 }
             };
         } catch (NoSuchMethodException legacyDriver) {
@@ -92,9 +103,17 @@ final class WriteGuard {
         if (!operation.isRestricted() && value.getHint() == null) {
             return value;
         }
-        return new DeleteOptions().collation(operation.isRestricted() ? SIMPLE : value.getCollation())
-                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString())
-                .comment(value.getComment()).let(value.getLet());
+        DeleteOptions copy = new DeleteOptions().collation(operation.isRestricted() ? SIMPLE : value.getCollation())
+                .hint(encodeHint(value.getHint(), registry)).hintString(value.getHintString());
+        DELETE_EXTRAS.accept(value, copy);
+        return copy;
+    }
+
+    static UpdateOptions asUpdate(DeleteOptions options) {
+        UpdateOptions update = new UpdateOptions().collation(options.getCollation())
+                .hint(options.getHint()).hintString(options.getHintString());
+        LOGICAL_DELETE_EXTRAS.accept(options, update);
+        return update;
     }
 
     static void fill(Document document, ReactiveOperation operation) {

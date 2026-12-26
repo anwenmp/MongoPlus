@@ -147,8 +147,8 @@ public class ReactiveEntityMapperTest {
         assertFalse(doc.containsKey("temporary"));
         assertTrue(doc.containsKey("nullable"));
         assertFalse(doc.containsKey("ignoredNull"));
-        Document nested = doc.get("children", Document.class).getList("items", Document.class).get(0);
-        assertEquals(new Document("code", "abc"), nested);
+        // 4.4.2 的 Document.getList 对 null 元素执行 getClass，直接核对完整列表。
+        assertEquals(Arrays.asList(new Document("code", "abc"), null), doc.get("children", Document.class).get("items"));
         Codec<Document> codec = MongoClientSettings.getDefaultCodecRegistry().get(Document.class);
         BsonDocument bson = doc.toBsonDocument(Document.class, MongoClientSettings.getDefaultCodecRegistry());
         assertTrue(bson.get("_id").isObjectId());

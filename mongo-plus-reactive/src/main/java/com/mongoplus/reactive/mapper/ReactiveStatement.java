@@ -112,7 +112,7 @@ final class ReactiveStatement {
         Bson filter = operation.filter(query);
         if (logic != null) {
             Bson change = Updates.set(logic.getColumn(), logic.getLogicDeleteValue());
-            return Mono.from(executeUpdate(filter, change, asUpdate(options), one))
+            return Mono.from(executeUpdate(filter, change, WriteGuard.asUpdate(options), one))
                     .map(result -> result.wasAcknowledged() ? result.getModifiedCount() : 0L);
         }
         Publisher<DeleteResult> result;
@@ -124,18 +124,6 @@ final class ReactiveStatement {
                     : collection.deleteMany(session, filter, options);
         }
         return Mono.from(result).map(value -> value.wasAcknowledged() ? value.getDeletedCount() : 0L);
-    }
-
-    private static UpdateOptions asUpdate(DeleteOptions options) {
-        UpdateOptions update = new UpdateOptions().collation(options.getCollation())
-                .comment(options.getComment()).let(options.getLet());
-        if (options.getHint() != null) {
-            update.hint(options.getHint());
-        }
-        if (options.getHintString() != null) {
-            update.hintString(options.getHintString());
-        }
-        return update;
     }
 
     ReactiveOperation operation() {

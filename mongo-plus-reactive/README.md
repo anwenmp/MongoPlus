@@ -126,7 +126,7 @@ Flux<org.bson.Document> top = orders.lambdaAggregate()
 - `page(query, pageNum, pageSize)` 从第 1 页开始，先计数再串行读取一页，无事务时两个命令可看到不同时间点的数据。需要稳定分页时请添加唯一排序键。
 - `save` 在订阅时生成并回填 ID。`saveBatch(source, batchSize)` 对 Publisher 分批、串行写入并返回已确认的条数。未开启事务时，后续异常或取消不会撤销先前的写入。不要对未确认结果的写操作盲目重试。
 - `update` 和 `remove` 会操作所有匹配文档。传入没有筛选条件的 Wrapper 会作用于整个可见集合。需要匹配数和修改数时用 `updateMany` 或 `updateFirst`。`replace` 按整条文档替换，旧文档中未提供的普通字段会被移除。
-- 只读聚合不接受 `$merge` 或 `$out`。用 `mongo.mapper(Document.class, "orders")` 绑定原生文档时无法推断实体上的逻辑删除、版本等注解；需要注解保护的投影请通过实体 Mapper 的 `list(query, Document.class)` 查询。
+- 只读聚合不接受 `$merge` 或 `$out`。用 `mongo.mapper(Document.class, "orders")` 绑定原生文档时无法推断实体上的逻辑删除、版本等注解。需要注解保护的投影请通过实体 Mapper 的 `list(query, Document.class)` 查询。
 
 ## 多源和事务
 
@@ -147,6 +147,12 @@ Mono<Boolean> committed = mongo.withDataSource("west", mongo.inTransaction(work)
 `Mono` 成功提交后才交付结果。`Flux` 会先逐项交付结果，只有正常完成才代表提交成功。异常或提前取消会回滚。嵌套事务复用会话，内层异常被捕获后外层仍只能回滚。事务回滚不恢复已回填到 Java 对象的 ID 和版本。
 
 Boot 应用可在配置类上加 `@EnableReactiveMongoTransactions`，在服务的公开方法上加 `@ReactiveMongoTransactional`。两个注解均位于 `com.mongoplus.reactive.annotation`。方法必须返回 `Mono` 或 `Flux`，实现会在订阅时通过 Spring 代理执行。对象内部自调用不会经过代理。请勿混用同步事务注解。
+
+批量导入可以把上游的 `Flux<Order>` 直接交给 Mapper。以下示例每批最多写入 200 条，只有在整个事务提交后才发出总数。请根据文档大小和事务持续时间控制上游总量。
+
+```java
+Mono<Long> imported = mongo.inTransaction(orders.saveBatch(source, 200));
+```
 
 ## 租户、逻辑删除和乐观锁
 
@@ -172,7 +178,11 @@ Flux<Order> visible = scoped.mapper(Order.class).list()
 
 主键查询优先使用 `getById`。与 core 的实体写入一致，`@ID` 的 24 位十六进制字符串按 ObjectId 存储。另指定非 `_id` 别名需要 `saveField=true`。Lambda 条件优先使用别名，如果别名也存 ObjectId，可用 `@CollectionField(value="legacy", isObjectId=true)`。关闭 core 的 `autoConvertObjectId` 后，Wrapper 不再自动转换查询中的字符串，此时可显式传入 ObjectId。
 
-带 `sort` 的单条更新与替换需要驱动和服务端同时支持。实测 MongoDB 8.0.16 会按照指定排序选择文档，7.0.24 会返回错误码 40415，Mapper 会传递这个错误。Driver 4.9.1 没有该选项。使用 `Document` 作为写入的索引提示时，Mapper 会按集合的编码规则将其转换为 BSON，兼容旧版驱动。
+Lambda 字段沿用 core 的 `SFunction` 解析规则。布尔属性 `active` 可使用 `.eq(User::getActive, true)` 或 `.eq("active", true)`。当前 core 会把 `User::isActive` 解析成 `ctive`，可能导致字段查找失败。显式指定名称时请填写实际 BSON 字段名。
+
+带 `sort` 的单条更新与替换需要驱动和服务端同时支持。实测 MongoDB 8.0.16 会按照指定排序选择文档，7.0.24 会返回错误码 40415，Mapper 会传递这个错误。Driver 4.4.2 和 4.9.1 没有该选项。使用 `Document` 作为写入的索引提示时，Mapper 会按集合的编码规则将其转换为 BSON，兼容旧版驱动。
+
+Driver 4.4.2 缺少部分写入选项，例如 `DeleteOptions.let`。这个版本的聚合 `comment` 只能传字符串或 `BsonString`，传入结构化 BSON 会在发送命令前收到 `UnsupportedOperationException`。
 
 默认使用本地 ObjectId、UUID 或 ULID 生成。`ASSIGN_ID` 需提供非阻塞的 `IdentifierGenerator`。自动增长 ID 请预先赋值。同步 Mapper 的执行拦截器和事务不会自动迁移。对于 DBRef、动态命名处理器、字段加密、脱敏、自动填充等未接入的能力，当前版本会明确拒绝相关映射。自定义转换器和已有 Wrapper 条件处理器请使用非阻塞实现。
 

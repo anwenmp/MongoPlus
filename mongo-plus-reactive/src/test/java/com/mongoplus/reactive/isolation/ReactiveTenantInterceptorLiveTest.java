@@ -23,6 +23,7 @@ import org.junit.Test;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
+import reactor.test.StepVerifier;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -228,7 +229,7 @@ public class ReactiveTenantInterceptorLiveTest extends AbstractReactivePolicyLiv
             assertEquals("b", Mono.from(actual.find(new Document("title",
                     patch.containsKey("$set") ? "first" : "last"))).block(TIMEOUT).getString("_id"));
         } else {
-            reactor.test.StepVerifier.create(scopedWrite).expectErrorMatches(e ->
+            StepVerifier.create(scopedWrite).expectErrorMatches(e ->
                     e instanceof MongoException && ((MongoException) e).getCode() == 40415).verify(TIMEOUT);
         }
         assertEquals(bson(sort), assertUpdate(next("update"), filter, patch, false).get("sort"));

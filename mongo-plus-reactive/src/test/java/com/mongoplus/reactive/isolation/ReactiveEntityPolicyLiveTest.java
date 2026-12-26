@@ -17,6 +17,7 @@ import com.mongoplus.reactive.mapper.ReactiveMongoMapper;
 import org.bson.BsonDocument;
 import org.bson.BsonString;
 import org.bson.Document;
+import org.junit.Assume;
 import org.junit.Test;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -82,6 +83,15 @@ public class ReactiveEntityPolicyLiveTest extends AbstractReactivePolicyLiveTest
         assertContents();
     }
 
+    private static boolean supportsDeleteOption(String getter) {
+        try {
+            DeleteOptions.class.getMethod(getter);
+            return true;
+        } catch (NoSuchMethodException legacy) {
+            return false;
+        }
+    }
+
     @Test
     public void logicalDeletePreservesOptionsAndDoesNotTouchAlreadyDeletedRows() {
         seed(row(ID, OWNER, ACTIVE, "first", 4), row("b", OWNER, ACTIVE, "second", 8),
@@ -91,17 +101,27 @@ public class ReactiveEntityPolicyLiveTest extends AbstractReactivePolicyLiveTest
         Document variables = new Document("actor", "admin");
         Document patch = new Document("$set", new Document(STATE, DELETED));
         Document byId = visible(id(ID));
-        DeleteOptions one = new DeleteOptions().hint(BY_ID).comment(comment).let(variables);
+        boolean hasComment = supportsDeleteOption("getComment");
+        boolean hasLet = supportsDeleteOption("getLet");
+        DeleteOptions one = new DeleteOptions().hint(BY_ID);
         // 旧版驱动的原生 updateOne 需要在执行前把 Document 提示编码为等价 BSON。
-        UpdateOptions nativeOne = new UpdateOptions().collation(SIMPLE).hint(bson(BY_ID)).comment(comment).let(variables);
+        UpdateOptions nativeOne = new UpdateOptions().collation(SIMPLE).hint(bson(BY_ID));
+        if (hasComment) {
+            one.comment(comment);
+            nativeOne.comment(comment);
+        }
+        if (hasLet) {
+            one.let(variables);
+            nativeOne.let(variables);
+        }
         for (int attempt = 0; attempt < 2; attempt++) {
             boolean changed = mapper.removeById(ID, one).contextWrite(tenant(OWNER)).block(TIMEOUT);
             assertEquals(attempt == 0, changed);
             assertEquals(Mono.from(reference.updateOne(byId, patch, nativeOne)).block(TIMEOUT).getModifiedCount() > 0,
                     changed);
             BsonDocument command = next("update");
-            assertEquals(comment, command.get("comment"));
-            assertEquals(bson(variables), command.get("let"));
+            assertEquals(hasComment ? comment : null, command.get("comment"));
+            assertEquals(hasLet ? bson(variables) : null, command.get("let"));
             assertEquals(bson(BY_ID), assertUpdate(command, byId, patch, false).get("hint"));
             assertNull(one.getCollation());
             assertContents();
@@ -111,14 +131,18 @@ public class ReactiveEntityPolicyLiveTest extends AbstractReactivePolicyLiveTest
         assertFilter(byId, next("find").getDocument("filter"));
 
         Document allVisible = visible(new Document());
-        DeleteOptions many = new DeleteOptions().hintString("_id_").comment("batch").collation(SIMPLE);
-        UpdateOptions nativeMany = new UpdateOptions().collation(SIMPLE).hintString("_id_").comment("batch");
+        DeleteOptions many = new DeleteOptions().hintString("_id_").collation(SIMPLE);
+        UpdateOptions nativeMany = new UpdateOptions().collation(SIMPLE).hintString("_id_");
+        if (hasComment) {
+            many.comment("batch");
+            nativeMany.comment("batch");
+        }
         long count = mapper.removeCount(new QueryWrapper<>(), many).contextWrite(tenant(OWNER)).block(TIMEOUT);
         assertEquals(1L, count);
         assertEquals(Mono.from(reference.updateMany(allVisible, patch, nativeMany)).block(TIMEOUT).getModifiedCount(),
                 count);
         BsonDocument command = next("update");
-        assertEquals(new BsonString("batch"), command.get("comment"));
+        assertEquals(hasComment ? new BsonString("batch") : null, command.get("comment"));
         assertFalse(command.containsKey("let"));
         assertEquals(new BsonString("_id_"), assertUpdate(command, allVisible, patch, true).get("hint"));
         assertContents();
@@ -126,6 +150,7 @@ public class ReactiveEntityPolicyLiveTest extends AbstractReactivePolicyLiveTest
 
     @Test
     public void logicalDeletePropagatesLetWithoutComment() {
+        Assume.assumeTrue("驱动没有 DeleteOptions.let", supportsDeleteOption("getLet"));
         seed(row(ID, OWNER, ACTIVE, "first", 4), row("b", "blue", ACTIVE, "second", 8));
         Document variables = new Document("ticket", 13L);
         Document patch = new Document("$set", new Document(STATE, DELETED));

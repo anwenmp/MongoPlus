@@ -23,7 +23,7 @@ import reactor.core.publisher.Mono;
 import java.util.Collection;
 
 /**
- * 绑定实体的响应式操作。每次订阅都会执行一次数据库操作；订阅完成前不要修改参数或复用可变 Wrapper。
+ * 绑定实体的响应式操作。每次订阅都会重新执行操作，订阅完成前不要修改参数或复用可变 Wrapper。
  * 多条结果逐条发出，单条查询没有匹配项时返回空 Mono。空条件 Wrapper 表示整个可见集合。
  *
  * @param <T> 集合对应的实体类型
