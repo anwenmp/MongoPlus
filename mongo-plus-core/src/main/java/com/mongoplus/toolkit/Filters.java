@@ -5,7 +5,6 @@ import com.mongodb.client.model.TextSearchOptions;
 import com.mongodb.client.model.geojson.Geometry;
 import com.mongodb.client.model.geojson.Point;
 import com.mongoplus.annotation.comm.Nullable;
-import com.mongoplus.enums.SpecialConditionEnum;
 import org.bson.*;
 import org.bson.codecs.configuration.CodecRegistry;
 import org.bson.conversions.Bson;
@@ -1165,7 +1164,7 @@ public final class Filters {
 
         @Override
         public BasicDBObject getBasicDBObject() {
-            return new BasicDBObject(fieldName, new BasicDBObject(SpecialConditionEnum.IN.getCondition(), values));
+            return new BasicDBObject(fieldName, new BasicDBObject(operatorName, values));
         }
 
         @Override

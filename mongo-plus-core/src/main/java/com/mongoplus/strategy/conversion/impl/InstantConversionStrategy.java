@@ -7,6 +7,7 @@ import com.mongoplus.strategy.conversion.ConversionStrategy;
 import com.mongoplus.toolkit.StringUtils;
 
 import java.time.Instant;
+import java.util.Date;
 
 /**
  * Instant类型转换器策略实现类
@@ -19,6 +20,9 @@ public class InstantConversionStrategy implements ConversionStrategy<Instant> {
 
     @Override
     public Instant convertValue(Object fieldValue, Class<?> fieldType, MongoConverter mongoConverter) throws IllegalAccessException {
+        if (fieldValue instanceof Date) {
+            return Instant.ofEpochMilli(((Date) fieldValue).getTime());
+        }
         Instant value = null;
         try {
             value = Instant.ofEpochMilli(Long.parseLong(StringUtils.isNotBlankAndConvert(fieldValue)));

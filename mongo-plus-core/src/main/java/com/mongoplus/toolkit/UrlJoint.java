@@ -22,24 +22,21 @@ public class UrlJoint {
         this.baseProperty = baseProperty;
     }
 
-    StringBuilder uri = new StringBuilder("mongodb://");
-
     public String jointMongoUrl(){
         if (StringUtils.isNotBlank(baseProperty.getUrl())){
             return baseProperty.getUrl();
         }
-        if (baseProperty.isSrv()) {
-            uri = new StringBuilder("mongodb+srv://");
-        }
+        // Rebuilding a client with the same connection properties must not encode its credentials twice.
+        StringBuilder uri = new StringBuilder(baseProperty.isSrv() ? "mongodb+srv://" : "mongodb://");
         if (StringUtils.isNotBlank(baseProperty.getUsername()) && StringUtils.isNotBlank(baseProperty.getPassword())){
             try {
-                baseProperty.setUsername(URLEncoder.encode(baseProperty.getUsername(), "UTF-8"));
-                baseProperty.setPassword(URLEncoder.encode(baseProperty.getPassword(),"UTF-8"));
+                String username = URLEncoder.encode(baseProperty.getUsername(), "UTF-8");
+                String password = URLEncoder.encode(baseProperty.getPassword(), "UTF-8");
+                uri.append(username).append(":").append(password).append("@");
             } catch (UnsupportedEncodingException e) {
                 log.error(e.getMessage());
                 throw new RuntimeException(e);
             }
-            uri.append(baseProperty.getUsername()).append(":").append(baseProperty.getPassword()).append("@");
         }
         if (StringUtils.isNotBlank(baseProperty.getHost())
                 && (baseProperty.isSrv() || StringUtils.isNotBlank(baseProperty.getPort()))){

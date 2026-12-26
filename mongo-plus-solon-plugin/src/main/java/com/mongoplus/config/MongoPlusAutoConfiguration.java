@@ -251,7 +251,10 @@ public class MongoPlusAutoConfiguration {
      */
     private void setIdGenerator(AppContext context) {
         try {
-            IdWorker.setIdentifierGenerator(context.getBean(IdentifierGenerator.class));
+            IdentifierGenerator generator = context.getBean(IdentifierGenerator.class);
+            if (generator != null) {
+                IdWorker.setIdentifierGenerator(generator);
+            }
         } catch (Exception ignored){}
     }
 

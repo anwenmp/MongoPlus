@@ -149,7 +149,9 @@ public class TenantInterceptor implements Interceptor {
     @Override
     public MutablePair<BasicDBObject, CountOptions> executeCount(BasicDBObject queryBasic, CountOptions countOptions,
                                                                  MongoCollection<Document> collection) {
-        return new MutablePair<>(appendTenantFilter(queryBasic, collection), countOptions);
+        // Unfiltered count passes null. Keep the filter type required by CountExecutorStrategy.
+        BasicDBObject filter = queryBasic == null ? new BasicDBObject() : queryBasic;
+        return new MutablePair<>(appendTenantFilter(filter, collection), countOptions);
     }
 
     @Override

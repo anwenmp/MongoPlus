@@ -24,7 +24,7 @@ public interface AggregateOptions<Children> {
     Children batchSize(Integer size);
 
     /**
-     * 用于指定排序规则、语言特性等。使用CollationStrength枚举设置
+     * 使用英语区域规则（locale 为 en），按指定强度进行比较。MongoDB 要求排序规则包含区域。
      * @param collationStrength 枚举
      * @return Children
      * @author JiaChaoYang

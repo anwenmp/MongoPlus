@@ -25,7 +25,7 @@ public class MultiLineStringConversionStrategy implements ConversionStrategy<Mul
         List<Object> coordinates = document.getList("coordinates", Object.class);
         coordinates.forEach(coordinate -> {
             List<Position> positionList = new LinkedList<>();
-            coordinates.forEach(inner -> positionList.add(new Position((List<Double>) inner)));
+            ((List<?>) coordinate).forEach(inner -> positionList.add(new Position((List<Double>) inner)));
             positions.add(positionList);
         });
         return new MultiLineString(getCrs(document),positions);

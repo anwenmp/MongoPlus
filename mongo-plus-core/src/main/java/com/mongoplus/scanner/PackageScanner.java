@@ -6,10 +6,14 @@ import com.mongoplus.toolkit.CollUtil;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.JarURLConnection;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 /**
  * 包扫描
@@ -39,23 +43,54 @@ public class PackageScanner {
         Enumeration<URL> resources = classLoader.getResources(packagePath);
         while (resources.hasMoreElements()) {
             URL resource = resources.nextElement();
-            File file = new File(resource.getFile());
-            scanClasses(file, packageName, classes);
+            if ("jar".equals(resource.getProtocol())) {
+                scanJar(resource, packagePath, classLoader, classes);
+            } else {
+                try {
+                    File directory = "file".equals(resource.getProtocol())
+                            ? new File(resource.toURI()) : new File(resource.getFile());
+                    scanClasses(directory, packageName, classLoader, classes);
+                } catch (URISyntaxException e) {
+                    throw new IOException("Invalid package resource: " + resource, e);
+                }
+            }
         }
         return classes;
     }
 
-    private void scanClasses(File directory, String packageName, List<Class<?>> classes) throws ClassNotFoundException {
+    private void scanJar(URL resource, String packagePath, ClassLoader loader, List<Class<?>> classes)
+            throws IOException, ClassNotFoundException {
+        JarURLConnection connection = (JarURLConnection) resource.openConnection();
+        // 独立打开归档，避免关闭类加载器缓存的 JarFile。
+        connection.setUseCaches(false);
+        String prefix = packagePath + "/";
+        try (JarFile jar = connection.getJarFile()) {
+            Enumeration<JarEntry> entries = jar.entries();
+            while (entries.hasMoreElements()) {
+                String entry = entries.nextElement().getName();
+                if (entry.startsWith(prefix) && entry.endsWith(".class")) {
+                    String className = entry.substring(0, entry.length() - 6).replace('/', '.');
+                    Class<?> clazz = Class.forName(className, false, loader);
+                    if (isCandidateComponent(clazz)) {
+                        classes.add(clazz);
+                    }
+                }
+            }
+        }
+    }
+
+    private void scanClasses(File directory, String packageName, ClassLoader loader, List<Class<?>> classes)
+            throws ClassNotFoundException {
         if (directory.isDirectory()) {
             File[] files = directory.listFiles();
             if (files != null) {
                 for (File file : files) {
                     if (file.isDirectory()) {
                         String subPackageName = packageName + "." + file.getName();
-                        scanClasses(file, subPackageName, classes);
+                        scanClasses(file, subPackageName, loader, classes);
                     } else if (file.getName().endsWith(".class")) {
                         String className = packageName + '.' + file.getName().substring(0, file.getName().length() - 6);
-                        Class<?> clazz = Class.forName(className);
+                        Class<?> clazz = Class.forName(className, false, loader);
                         if (isCandidateComponent(clazz)) {
                             classes.add(clazz);
                         }

@@ -1,7 +1,5 @@
 package com.mongoplus.parser.index;
 
-import com.mongodb.client.model.SearchIndexModel;
-import com.mongodb.client.model.SearchIndexType;
 import com.mongoplus.annotation.index.search.MongoSearchField;
 import com.mongoplus.annotation.index.search.MongoSearchIndex;
 import com.mongoplus.bson.MongoPlusDocument;
@@ -39,28 +37,7 @@ public class SearchParseTemp extends AbstractParser {
 
     @Override
     public void parse(TypeInformation typeInformation, IndexMetaObject indexMetaObject) {
-        MongoSearchIndex[] mongoSearchIndexes = typeInformation.getClazz().getAnnotationsByType(MongoSearchIndex.class);
-        if (ArrayUtils.isEmpty(mongoSearchIndexes)) {
-            log.error("No available search index configuration found for type {}", typeInformation.getClazz().getName());
-            return;
-        }
-        Map<String, SearchFieldMapping> searchFieldMap = getSearchFieldMap(typeInformation, mongoSearchIndexes);
-        Arrays.stream(mongoSearchIndexes).forEachOrdered(searchIndex -> {
-            SearchFieldMapping searchFieldMapping = searchFieldMap.get(searchIndex.name());
-            Document definition = new Document();
-            definition.put("analyzer", searchIndex.analyzer());
-            definition.put("mappings", mappings(searchIndex, searchFieldMapping));
-            if (searchIndex.searchAnalyzer() != null && searchIndex.searchAnalyzer() != Analyzer.DEFAULT) {
-                definition.put("searchAnalyzer", searchIndex.searchAnalyzer());
-            }
-            definition.put("numPartitions", searchIndex.numPartitions());
-            // TODO 解析storedSource
-            definition.put("storedSource", searchIndex.storedSource());
-            // TODO 解析同义词映射
-            definition.put("synonyms", searchIndex.synonyms());
-
-            SearchIndexModel searchIndexModel = new SearchIndexModel(searchIndex.name(), definition, SearchIndexType.search());
-        });
+        new SearchParse().parse(typeInformation, indexMetaObject);
     }
 
     Map<String, SearchFieldMapping> getSearchFieldMap(TypeInformation typeInformation, MongoSearchIndex[] mongoSearchIndexes) {

@@ -17,17 +17,12 @@ import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Map;
-import java.util.WeakHashMap;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * @author JiaChaoYang
  **/
 public class SimpleFieldInformation<T> implements FieldInformation {
-
-    private Object value;
 
     private String name;
 
@@ -48,8 +43,6 @@ public class SimpleFieldInformation<T> implements FieldInformation {
     private Type[] types;
 
     private String camelCaseName;
-
-    Map<Object,Object> instanceValueMap = Collections.synchronizedMap(new WeakHashMap<>());
 
     @Override
     public Field getField() {
@@ -113,8 +106,6 @@ public class SimpleFieldInformation<T> implements FieldInformation {
 
     @Override
     public void clear() {
-        this.value = null;
-        this.instanceValueMap.clear();
         this.get = null;
         this.set = null;
     }
@@ -131,25 +122,17 @@ public class SimpleFieldInformation<T> implements FieldInformation {
 
     @Override
     public Object getValue() {
-        if (this.value == null){
-            try {
-                this.value = field.get(instance);
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        return this.value;
+        return getValue(instance);
     }
 
     @Override
     public Object getValue(Object instance) {
-        return instanceValueMap.computeIfAbsent(instance, k -> {
-            try {
-                return field.get(instance);
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        // 自动填充等操作会复用字段元数据，实体字段的值可能已经改变。
+        try {
+            return field.get(instance);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -198,7 +181,7 @@ public class SimpleFieldInformation<T> implements FieldInformation {
 
     @Override
     public Class<?> collectionValueType() {
-        if (isCollection() && this.collectionValueType == null){
+        if (isCollection() && this.collectionValueType == Object.class){
             Type genericType = getGenericType();
             if (genericType instanceof ParameterizedType) {
                 ParameterizedType parameterizedType = (ParameterizedType) genericType;
@@ -250,7 +233,7 @@ public class SimpleFieldInformation<T> implements FieldInformation {
     public Method getMethod() {
         try {
             if (get == null) {
-                get = instance.getClass().getMethod(capitalize("get", field.getName()), typeClass);
+                get = instance.getClass().getMethod(capitalize("get", field.getName()));
             }
         } catch (NoSuchMethodException e) {
             throw new MongoPlusFieldException("The get method to obtain the " + field.getName() +" field failed",e);

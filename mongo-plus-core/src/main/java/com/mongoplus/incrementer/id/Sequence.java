@@ -82,10 +82,10 @@ public class Sequence {
      * @param datacenterId 序列号
      */
     public Sequence(long workerId, long datacenterId) {
-        if (!(workerId > maxWorkerId || workerId < 0)){
+        if (workerId > maxWorkerId || workerId < 0) {
             throw new MongoPlusWriteException(String.format("worker Id can't be greater than %d or less than 0", maxWorkerId));
         }
-        if (!(datacenterId > maxDatacenterId || datacenterId < 0)) {
+        if (datacenterId > maxDatacenterId || datacenterId < 0) {
             throw new MongoPlusWriteException(String.format("datacenter Id can't be greater than %d or less than 0", maxDatacenterId));
         }
         this.workerId = workerId;

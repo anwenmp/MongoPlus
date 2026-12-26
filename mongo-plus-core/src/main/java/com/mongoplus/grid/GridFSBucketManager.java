@@ -45,7 +45,7 @@ public class GridFSBucketManager {
     }
 
     public ObjectId upload(String filePath,String filename,GridFSUploadOptions options) throws IOException {
-        return upload(Files.newInputStream(Paths.get(filePath)),filePath,options);
+        return upload(Files.newInputStream(Paths.get(filePath)),filename,options);
     }
 
     public ObjectId upload(InputStream inputStream,String filename) throws IOException {

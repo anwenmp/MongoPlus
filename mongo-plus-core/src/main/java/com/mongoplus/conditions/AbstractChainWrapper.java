@@ -11,6 +11,8 @@ import com.mongoplus.model.Projection;
 import com.mongoplus.support.SFunction;
 import org.bson.BsonDocument;
 import org.bson.conversions.Bson;
+import org.bson.json.JsonMode;
+import org.bson.json.JsonWriterSettings;
 
 import java.util.*;
 
@@ -20,6 +22,9 @@ import java.util.*;
  */
 public abstract class AbstractChainWrapper<T, Children extends AbstractChainWrapper<T, Children>> extends Wrapper<T>
         implements QueryCondition<T, Children> {
+
+    private static final JsonWriterSettings EXTENDED_JSON =
+            JsonWriterSettings.builder().outputMode(JsonMode.EXTENDED).build();
 
     @SuppressWarnings("unchecked")
     protected final Children typedThis = (Children) this;
@@ -73,7 +78,8 @@ public abstract class AbstractChainWrapper<T, Children extends AbstractChainWrap
 
     @Override
     public Children custom(Bson bson) {
-        super.addBasicDBObject(BasicDBObject.parse(bson.toBsonDocument(BsonDocument.class, MapCodecCache.getDefaultCodecRegistry()).toJson()));
+        BsonDocument filter = bson.toBsonDocument(BsonDocument.class, MapCodecCache.getDefaultCodecRegistry());
+        super.addBasicDBObject(BasicDBObject.parse(filter.toJson(EXTENDED_JSON)));
         return typedThis;
     }
 

@@ -939,7 +939,8 @@ public class LambdaAggregateWrapper<Children> implements Aggregate<Children>,Agg
 
     @Override
     public Children collation(CollationStrength collationStrength) {
-        this.aggregateOptions.append(AggregateOptionsEnum.COLLATION.getOptions(), Collation.builder().collationStrength(collationStrength).build());
+        Collation collation = Collation.builder().locale("en").collationStrength(collationStrength).build();
+        this.aggregateOptions.append(AggregateOptionsEnum.COLLATION.getOptions(), collation);
         return typedThis;
     }
 

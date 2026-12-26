@@ -75,7 +75,7 @@ public class SimpleTypeInformation<T> implements TypeInformation {
 
     protected SimpleTypeInformation(T instance, Type[] types) {
         this.instance = instance;
-        this.clazz = getInstanceClass(instance);
+        this.clazz = instance instanceof Class ? (Class<?>) instance : getInstanceClass(instance);
         this.types = types;
     }
 

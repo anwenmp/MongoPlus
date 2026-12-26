@@ -81,7 +81,7 @@ public class Log4j2LoggerImpl implements Log {
 
   @Override
   public void debug(String format, Object arg1, Object arg2) {
-
+    log.debug(MARKER, format, arg1, arg2);
   }
 
   @Override

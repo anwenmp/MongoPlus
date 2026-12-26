@@ -51,12 +51,16 @@ public class JakartaCommonsLoggingImpl implements com.mongoplus.logging.Log {
 
   @Override
   public void error(String s, Object arg) {
-     // noop
+    if (arg instanceof Throwable) {
+      log.error(s, (Throwable) arg);
+    } else {
+      log.error(s);
+    }
   }
 
   @Override
   public void error(String s, Object arg1, Object arg2) {
-     // noop
+    error(s, arg2);
   }
 
   @Override

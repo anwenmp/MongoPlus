@@ -237,7 +237,8 @@ public class OptimisticLockerInterceptor implements AdvancedInterceptor {
             }
             result = executor(invocation,true);
         }
-        if (isReplacementOperation(invocation.getExecuteMethod()) && isWriteSuccessful(result, invocation)) {
+        // The final retry runs at the end of the loop, so its result has not yet been checked.
+        if (isWriteSuccessful(result, invocation)) {
             if (retry.getOnSuccess() != null) {
                 retry.getOnSuccess().accept(new UpdateRetryResult(result, retryCount, invocation.getArgs(), retry));
             }

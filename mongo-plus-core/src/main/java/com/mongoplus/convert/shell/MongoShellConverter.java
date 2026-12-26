@@ -1,6 +1,5 @@
 package com.mongoplus.convert.shell;
 
-import com.mongodb.event.CommandStartedEvent;
 import org.bson.BsonDocument;
 import org.bson.BsonValue;
 
