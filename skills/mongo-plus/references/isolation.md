@@ -21,6 +21,8 @@ class RequestTenant implements TenantHandler {
 
 2.2.0 的 `appendTenantFilter` 在已有顶层同名字段时保留原值；插入也有 `ignoreInsert` 和 `putIfAbsent` 分支。因此对外只接收业务 DTO，服务端掌控租户条件及写入值，拒绝任意过滤器、篡改 tenant 字段的 patch/replace/upsert。批量插入会查看首条已有的列，检验每一条。`executeRemoveOne`、各类 bulk、`findOneAndRemove` 都需独立核对；受保护操作只开放已验证的路由。多角色可见多个部门时转 [权限拦截器](interceptors.md)。
 
+`TenantInterceptor` 对去重走 `executeDistinct`，对替换走 `executeReplace`。后者同时处理旧记录的过滤条件和新文档的租户字段。单独测试无条件去重、跨租户替换和含租户值的写入。
+
 验证时放 A、B 两租户同业务键，检查 A 的读、页总数、更新及删除后 B 的原始文档；包括有意传入 B 的租户值、空上下文。异步线程需重新建立可信上下文。租户过滤只改顶层 pipeline，关联外表需在子管道内限制。`ignoreDatabase`、`ignoreCollection` 和绕过上下文用于显式特例，范围要尽量小。
 
 “删除后可审计，但普通列表看不到。” 在 `@CollectionName` 实体的标记字段用 `@CollectionLogic`，在 Boot 配置 mongo-plus.configuration.logic.open=true 并注册实体元数据。下面的删除/未删除值与字段都采用整数。
@@ -37,7 +39,7 @@ class DeletionMarker {
 
 把字段放进实际持久化实体，配置前核对存量记录的字段类型和缺失值。普通删除可被高级拦截器改写为更新，普通读、计数再追加可见条件；验证原文档仍存在而业务列表已隐藏。物理删除、关联子管道、聚合阶段顺序和批量替换需要各自的断言。
 
-依据 · [TenantHandler](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/TenantHandler.java) · [TenantInterceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/TenantInterceptor.java) · [CollectionLogic](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/collection/CollectionLogic.java) · [LogicProperty](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/model/LogicProperty.java) · [LogicRemoveInterceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/LogicRemoveInterceptor.java) · [CollectionLogiceInterceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/CollectionLogiceInterceptor.java) · [官方多租户](https://mongoplus.com/docs/tenant.html)
+依据 · `TenantHandler` · `TenantInterceptor` · `CollectionLogic` · `LogicProperty` · `LogicRemoveInterceptor` · `CollectionLogiceInterceptor` · [官方多租户](https://mongoplus.com/docs/tenant.html)
 <!-- COMPLETE_COVERAGE -->
 ## 注解与恢复边界
 

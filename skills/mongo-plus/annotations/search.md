@@ -11,8 +11,8 @@
 - 作用域：`@Target({ElementType.ANNOTATION_TYPE, ElementType.FIELD})`；保留策略：RUNTIME；@Repeatable(MongoSearchFields.class)。
 - 实际用途：Search静态字段映射及类型专属选项，可重复。
 - 生效条件：SearchParse读取字段或MongoSearchIndex.fields。
-- 限制与常见错误：默认STRING不按Java类型推断；多索引需name；嵌套用fields JSON，不把点路径当嵌套映射；dimensions已弃用，见完整属性表。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 限制与常见错误：默认 STRING。显式配置 ignoreAbove 时只接受正整数，默认 -1 表示省略。多索引需指定 name，嵌套用 fields JSON。dimensions 已弃用。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -29,7 +29,7 @@
 | `customSearchAnalyzer` | `String` | `""` | string：自定义查询分析器名称，引用 `MongoSearchIndex#analyzers()`。 指定时 searchAnalyzer 应保持 DEFAULT。 |
 | `indexOptions` | `SearchIndexOptions` | `SearchIndexOptions.OFFSETS` | string：索引保存的信息量，默认 offsets。 phrase、span 至少需要 positions；highlight 需要 offsets 且 store=true。 |
 | `store` | `boolean` | `true` | string：是否在搜索索引中保存原始文本，默认 true；highlight 要求 true。 与 storedSource 的源文档存储配置不同。 |
-| `ignoreAbove` | `int` | `-1` | string：允许索引的字段值最大字符数，超过时不索引整个值；-1 表示未指定。 |
+| `ignoreAbove` | `int` | `-1` | 设置 string 字段的最大索引字符数，必须为正整数。默认值 -1 表示省略该选项。 长度限制由搜索服务执行，mongot 1.80.0 中超长值仍可能被索引。 |
 | `norms` | `SearchNorms` | `SearchNorms.INCLUDE` | string：是否在评分时考虑字段长度，默认 include。 |
 | `similarity` | `SearchSimilarity` | `SearchSimilarity.NONE` | string、autocomplete：文本评分算法，对应对象 `similarity: {"type":"bm25"}`。 NONE 表示省略该选项，使用服务端默认 bm25；不能输出空的 similarity.type。 向量字段使用 `#vectorSimilarity()`，不能将文本算法写成向量 similarity 字符串。 |
 | `multi` | `String` | `""` | string：备用字符串映射 JSON 对象，键为查询时使用的 multi 名称。 例：`{"english":{"type":"string","analyzer":"lucene.english"}}` 用于同一字符串的多分析器配置；不同字段类型应使用重复注解，不使用 multi。 |
@@ -58,7 +58,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndex;
 @CollectionName("example_mongosearchfield") @MongoSearchIndex(name="articles") public class MongoSearchFieldExample { @MongoSearchField String title; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchField.java#L27)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchField.java:27`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchFields
 
@@ -68,7 +68,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndex;
 - 实际用途：多Search字段映射容器。
 - 生效条件：与MongoSearchField相同。
 - 限制与常见错误：同一字段可多类型；排除映射不能与其他类型混用；读取需getAnnotationsByType。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -84,7 +84,7 @@ import com.mongoplus.enums.SearchFieldType;
 @CollectionName("example_mongosearchfields") @MongoSearchIndex(name="articles") public class MongoSearchFieldsExample { @MongoSearchFields({@MongoSearchField(type=SearchFieldType.STRING),@MongoSearchField(type=SearchFieldType.TOKEN)}) String title; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchFields.java#L13)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchFields.java:13`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchIndex
 
@@ -94,7 +94,7 @@ import com.mongoplus.enums.SearchFieldType;
 - 实际用途：普通Search索引配置，可多次声明。
 - 生效条件：Resolver/SearchParse及自动索引扫描；支持Search的部署。
 - 限制与常见错误：默认dynamic=false；静态字段或dynamic需明确；名称与Vector共享同一集合命名空间；创建是异步。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -121,7 +121,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndex;
 @CollectionName("example_mongosearchindex") @MongoSearchIndex(name="articles", fields={@MongoSearchField(fieldName="title")}) public class MongoSearchIndexExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchIndex.java#L14)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchIndex.java:14`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchIndexes
 
@@ -131,7 +131,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndex;
 - 实际用途：多Search索引容器。
 - 生效条件：与MongoSearchIndex相同。
 - 限制与常见错误：索引名不能重复；隔离字段/分析器/排序等各自配置。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -145,7 +145,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndexes;
 @CollectionName("example_mongosearchindexes") @MongoSearchIndexes({@MongoSearchIndex(name="a",dynamic=true),@MongoSearchIndex(name="b",dynamic=true)}) public class MongoSearchIndexesExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchIndexes.java#L13)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchIndexes.java:13`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchSort
 
@@ -155,7 +155,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndexes;
 - 实际用途：Search索引预排序字段，可重复。
 - 生效条件：嵌入MongoSearchIndex.sort或字段；按name归属。
 - 限制与常见错误：不替代静态字段映射；重复路径与priority顺序需核对；高级功能依部署。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -175,7 +175,7 @@ import com.mongoplus.enums.SearchFieldType;
 @CollectionName("example_mongosearchsort") @MongoSearchIndex(name="articles",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)},sort={@MongoSearchSort(fieldName="title")}) public class MongoSearchSortExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSort.java#L21)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSort.java:21`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchSorts
 
@@ -185,7 +185,7 @@ import com.mongoplus.enums.SearchFieldType;
 - 实际用途：多Search预排序配置容器。
 - 生效条件：字段配置按索引名分组。
 - 限制与常见错误：同一索引不允许重复排序同一路径。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -203,7 +203,7 @@ import com.mongoplus.enums.SearchFieldType;
 @CollectionName("example_mongosearchsorts") @MongoSearchIndexes({@MongoSearchIndex(name="a",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)}),@MongoSearchIndex(name="b",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)})}) public class MongoSearchSortsExample { @MongoSearchSorts({@MongoSearchSort(name="a"),@MongoSearchSort(name="b")}) String title; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSorts.java#L13)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSorts.java:13`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchStoredSource
 
@@ -213,7 +213,7 @@ import com.mongoplus.enums.SearchFieldType;
 - 实际用途：Search返回源字段存储配置。
 - 生效条件：仅嵌入MongoSearchIndex.storedSource。
 - 限制与常见错误：@Target({})不能直接标类/字段；全量value和include/exclude互斥；不代替字段索引。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -229,7 +229,7 @@ import com.mongoplus.annotation.index.search.MongoSearchStoredSource;
 @CollectionName("example_mongosearchstoredsource") @MongoSearchIndex(dynamic=true,storedSource=@MongoSearchStoredSource(include={"title"})) public class MongoSearchStoredSourceExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchStoredSource.java#L17)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchStoredSource.java:17`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchSynonym
 
@@ -239,7 +239,7 @@ import com.mongoplus.annotation.index.search.MongoSearchStoredSource;
 - 实际用途：引用已有同义词来源集合。
 - 生效条件：仅嵌入MongoSearchIndex.synonyms；来源集合由业务准备。
 - 限制与常见错误：@Target({})；不会写入同义词文档；分析器及部署档位另确认。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -256,4 +256,4 @@ import com.mongoplus.annotation.index.search.MongoSearchSynonym;
 @CollectionName("example_mongosearchsynonym") @MongoSearchIndex(dynamic=true,synonyms={@MongoSearchSynonym(name="terms",sourceCollection="synonyms")}) public class MongoSearchSynonymExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSynonym.java#L21)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSynonym.java:21`。后续实现与注册见[专题](../references/search-vector.md)。

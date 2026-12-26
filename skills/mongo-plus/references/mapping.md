@@ -26,25 +26,27 @@ public class Invoice {
     public Long createdAt;
     @CollectionField(value = "updated_at", fill = FieldFill.INSERT_UPDATE)
     public Long updatedAt;
+    public Long getCreatedAt() { return createdAt; }
+    public Long getUpdatedAt() { return updatedAt; }
 }
 
 class AuditTimes implements MetaObjectHandler {
     public void insertFill(AutoFillMetaObject meta) {
         long now = System.currentTimeMillis();
-        meta.fillValue("created_at", now);
-        meta.fillValue("updated_at", now);
+        meta.fillValue(Invoice::getCreatedAt, now);
+        meta.fillValue(Invoice::getUpdatedAt, now);
     }
     public void updateFill(AutoFillMetaObject meta) {
-        meta.fillValue("updated_at", System.currentTimeMillis());
+        meta.fillValue(Invoice::getUpdatedAt, System.currentTimeMillis());
     }
 }
 ```
 
-Boot 中把 `AuditTimes` 注册为 `MetaObjectHandler` Bean；纯 Core 可用 `Configuration.metaObjectHandler(handler)`。`fillValue(String,Object)` 只填当前阶段声明的字段，示例键名与实体别名一致。用实体走 `save` 和实体更新，分别检查持久化 BSON 和回写到对象的值。INSERT 限定填充阶段；实体中已经非空的创建时间仍可能被实体更新写入。将客户端时间从可写 DTO 排除，或使用只含可改字段的更新。直接用更新操作符时，请显式 `set("updated_at", now)`，这条路径没有实体更新填充。
+Boot 中把 `AuditTimes` 注册为 `MetaObjectHandler` Bean；纯 Core 可用 `Configuration.metaObjectHandler(handler)`。`fillValue(Invoice::getUpdatedAt, now)` 会根据 getter 解析别名，只填当前阶段声明的字段。用实体走 `save` 和实体更新，分别检查持久化 BSON 和回写到对象的值。INSERT 限定填充阶段；实体中已经非空的创建时间仍可能被实体更新写入。将客户端时间从可写 DTO 排除，或使用只含可改字段的更新。直接用更新操作符时，请显式 `set(Invoice::getUpdatedAt, now)`，这条路径没有实体更新填充。
 
 单字段的存储表示和读回类型不同，用 `@CollectionField(typeHandler = ...class)` 指向实现 `TypeHandler<T>` 的类，分别实现 `Object setParameter(String fieldName,T value)` 与 `T getResult(Object stored)`；返回 null 可回到框架处理。全局映射、转换或 `FieldHandler` / `ReadHandler` 的作用域更大，不适合只影响一个属性的需求。`@EnumValue` 标在枚举成员字段上，先核对现有值的 BSON 类型及未知历史值的读回策略。加密、脱敏和 DBRef 可涉及读写钩子；Wrapper、直接 BSON 和 DTO 投影要分别检验，尤其不要把脱敏后的返回值当成原值写回。需要展示时掩码可选 com.mongoplus.annotation.comm.Desensitization，手机号有 MOBILE_PHONE 类型。持久化加密需明确 FieldEncrypt 的算法与密钥来源；当前默认 BASE64 是可逆编码，不提供保密性。
 
-依据 · [CollectionField](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/collection/CollectionField.java) · [EnumValue](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/comm/EnumValue.java) · [TypeHandler](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/TypeHandler.java) · [FieldHandler](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/FieldHandler.java) · [MetaObjectHandler](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/MetaObjectHandler.java) · [AutoFillMetaObject](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/model/AutoFillMetaObject.java) · [DefaultAutoFillHandler](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/auto/DefaultAutoFillHandler.java) · [官方枚举映射](https://mongoplus.com/docs/autoMappingEnum.html) · [官方自动填充](https://mongoplus.com/docs/autoFill.html)
+依据 · `CollectionField` · `EnumValue` · `TypeHandler` · `FieldHandler` · `MetaObjectHandler` · `AutoFillMetaObject` · `DefaultAutoFillHandler` · [官方枚举映射](https://mongoplus.com/docs/autoMappingEnum.html) · [官方自动填充](https://mongoplus.com/docs/autoFill.html)
 <!-- COMPLETE_COVERAGE -->
 ## 完整映射能力与注册
 

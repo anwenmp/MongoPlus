@@ -1,21 +1,32 @@
 # 模块选择、初始化与容器集成
 
-本Skill以当前源码POM `2.2.0` 为基线；这不表示官网示例或Maven Central中任意同名版本具有当前工作树的全部方法。先核对目标应用实际依赖。完整模块盘点在[模块审计](../audit/modules.json)，全部能力在[能力目录](../capabilities.md)。
+本Skill以当前源码POM `2.2.0` 为基线；这不表示官网示例或Maven Central中任意同名版本具有当前工作树的全部方法。先核对目标应用实际依赖。完整模块盘点在[模块审计](../audit/coverage-report.md)，全部能力在[能力目录](../capabilities.md)。
 
 | 模块 | 用途与接入条件 | 边界 |
 |---|---|---|
 | mongo-plus-annotation | 注解、枚举和注解依赖类型 | 只有注解不产生执行能力 |
 | mongo-plus-core | 独立Java、Mapper、条件、聚合、映射、管理及扩展链 | 不要求Spring、Solon、MCP或IDE |
+| mongo-plus-boot | Boot 3 和 4 共用的属性绑定、Mapper 扫描、代理、事务和自动配置支持 | 按应用版本选 Starter 引入 |
 | mongo-plus-boot-starter | Boot 3自动配置、Mapper代理、AOP、事务 | 对应Boot 3的Spring依赖图 |
 | mongo-plus-boot4-starter | Boot 4适配 | 与Boot 3包名有重叠，不能两套同时引入 |
 | mongo-plus-solon-plugin | Solon Plugin、Bean和接口注入 | 不推定所有Spring切面在Solon等价接线 |
 | mongo-plus-sharding | 数据源分片策略、路由、事务上下文 | 可选模块 |
 | mongo-plus-sharding-boot-starter | 分片Boot 3注册 | 当前无Boot 4专用分片Starter |
 | mongo-plus-sensitive-word | 敏感词注解、词库、字段/全局处理 | core中的配置模型不等于已安装此模块 |
-| mongo-plus-bom | 依赖版本管理 | 不在当前根reactor内；不产生运行代码 |
+| mongo-plus-bom | 依赖版本管理 | 在根 POM 中，管理框架模块版本，不产生运行代码 |
 | mongo-plus-indexer | 仓库内源码索引开发工具 | 当前独立POM、Java 17，不在根reactor；应用无需依赖 |
-| tools/mongoplus-api-indexer | 独立JavaParser/Jackson声明索引工具 | POM 0.1.0、Java 17，不在框架reactor；不作为运行依赖 |
 | mongo-plus-test / test-boot3 / test-boot4 / test-solon | 仓库验证工程 | 不作为用户运行依赖或Skill前置条件 |
+
+Boot 3 选择 `com.mongoplus:mongo-plus-boot-starter:2.2.0`，Boot 4 选择 `com.mongoplus:mongo-plus-boot4-starter:2.2.0`。已导入 `com.mongoplus:mongo-plus-bom:2.2.0` 时可省略框架模块版本。根工程使用 MongoDB Driver 5.15.0，应用以实际解析出的依赖为准。
+
+```java
+import com.mongoplus.annotation.MongoMapperScan;
+
+@MongoMapperScan("example.order.mapper")
+class MapperConfig {}
+```
+
+将扫描注解放在应用启动类或已注册的配置类上。公共 Boot 模块提供 `@MongoMapperScan` 与带 Spring `@Repository` 的 `@Mongo`。Solon 插件提供同名的 `@Mongo`，使用 Solon 的 `@Component`。
 
 Core使用公开`com.mongoplus.config.Configuration`构造配置，通过`getBaseMapper()`取得非实体绑定的BaseMapper。关闭应用时按客户端所有权关闭MongoClient；`Configuration`也会修改若干全局缓存，不能把每次builder视为隔离的容器。
 
@@ -46,6 +57,7 @@ Boot3的`MongoPlusAutoConfiguration.init()`最后收集自定义ReadHandler Bean
 - **C002 Spring Boot 3接入与Mapper扫描**：`MongoMapperScan`, `MongoMapperFactoryBean`。
 - **C003 Spring Boot 4接入与差异**：`MongoMapperScan`, `MongoPlusAutoConfiguration`。
 - **C004 Solon接入与代理注入**：`XPluginAuto`, `CollectionScanner`。
-- **C005 BOM与版本选择**：`@bom`。
+- **C005 BOM与版本选择**：`mongo-plus-bom`。
+- **C106 公共 Boot 自动配置与属性绑定**：`MongoPlusConfigurationSupport`, `MongoPlusAutoConfigurationSupport`, `MongoPlusPropertyConfiguration`。
 
 源码位置和注册/限制见[能力矩阵](../capabilities.md)；精确重载见[分族签名](api/index.md)；未逐一运行的重载保持UNVERIFIED。

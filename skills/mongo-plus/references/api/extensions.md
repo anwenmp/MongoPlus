@@ -6,7 +6,7 @@
 
 `import com.mongoplus.aware.Aware;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/aware/Aware.java#L8)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/aware/Aware.java:8`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
@@ -23,12 +23,12 @@
 
 `import com.mongoplus.aware.impl.NamespaceAware;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/aware/impl/NamespaceAware.java#L5)。类型：INTERFACE；类型参数 ``；extends `null`；implements `Aware`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/aware/impl/NamespaceAware.java:5`。类型：INTERFACE；类型参数 `无`；继承或实现 `Aware`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.aware.Aware;
+import com.mongoplus.aware.Aware;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -41,12 +41,12 @@ void nameSpaceAware(Namespace namespace);
 
 `import com.mongoplus.aware.impl.NamespaceAware.NamespaceBuild;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/aware/impl/NamespaceAware.java#L9)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/aware/impl/NamespaceAware.java:9`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.aware.Aware;
+import com.mongoplus.aware.Aware;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -63,12 +63,12 @@ public Namespace build();
 
 `import com.mongoplus.aware.impl.NamespaceAware.Namespace;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/aware/impl/NamespaceAware.java#L41)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/aware/impl/NamespaceAware.java:41`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.aware.Aware;
+import com.mongoplus.aware.Aware;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -86,13 +86,13 @@ public void setEntityClass(Class<?> entityClass);
 
 `import com.mongoplus.aware.MongoAwareUtils;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/aware/MongoAwareUtils.java#L12)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/aware/MongoAwareUtils.java:12`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.cache.global.AwareHandlerCache;
-import java.util.List;
+import com.mongoplus.cache.global.AwareHandlerCache;
+import java.util.List;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -105,27 +105,27 @@ public static <T extends Aware> List<T> listHandlers(Class<T> clazz);
 
 `import com.mongoplus.cache.global.ConversionCache;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/cache/global/ConversionCache.java#L25)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/cache/global/ConversionCache.java:25`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.client.model.geojson.*;
-import com.mongoplus.strategy.conversion.ConversionStrategy;
-import com.mongoplus.strategy.conversion.impl.*;
-import com.mongoplus.strategy.conversion.impl.bson.*;
-import com.mongoplus.strategy.conversion.impl.geo.*;
-import com.mongoplus.toolkit.ClassTypeUtil;
-import org.bson.*;
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import com.mongodb.client.model.geojson.*;
+import com.mongoplus.strategy.conversion.ConversionStrategy;
+import com.mongoplus.strategy.conversion.impl.*;
+import com.mongoplus.strategy.conversion.impl.bson.*;
+import com.mongoplus.strategy.conversion.impl.geo.*;
+import com.mongoplus.toolkit.ClassTypeUtil;
+import org.bson.*;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -139,23 +139,23 @@ public static void putConversionStrategy(Class<?> clazz, ConversionStrategy<?> c
 
 `import com.mongoplus.cache.global.HandlerCache;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/cache/global/HandlerCache.java#L20)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/cache/global/HandlerCache.java:20`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.handlers.*;
-import com.mongoplus.handlers.condition.ConditionHandler;
-import com.mongoplus.handlers.condition.EncryptorConditionHandler;
-import com.mongoplus.handlers.field.DBRefHandler;
-import com.mongoplus.handlers.field.ObjectIdHandler;
-import com.mongoplus.handlers.read.DesensitizationHandlerApply;
-import com.mongoplus.handlers.read.FieldEncryptApply;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
-import java.util.stream.Collectors;
+import com.mongoplus.handlers.*;
+import com.mongoplus.handlers.condition.ConditionHandler;
+import com.mongoplus.handlers.condition.EncryptorConditionHandler;
+import com.mongoplus.handlers.field.DBRefHandler;
+import com.mongoplus.handlers.field.ObjectIdHandler;
+import com.mongoplus.handlers.read.DesensitizationHandlerApply;
+import com.mongoplus.handlers.read.FieldEncryptApply;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -163,9 +163,9 @@ import java.util.stream.Collectors;
 ```text
 public static List<ReadHandler> getReadHandler();
 public static void setReadHandler(ReadHandler readHandler);
+public static void setReadHandler(List<ReadHandler> readHandlers);
 public static void addReadHandler(ReadHandler readHandler);
 public static void addReadHandler(List<ReadHandler> readHandlers);
-public static void setReadHandler(List<ReadHandler> readHandlers);
 public static void sortReadHandler();
 ```
 
@@ -173,18 +173,18 @@ public static void sortReadHandler();
 
 `import com.mongoplus.cache.global.MappingCache;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/cache/global/MappingCache.java#L12)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/cache/global/MappingCache.java:12`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.strategy.mapping.MappingStrategy;
-import com.mongoplus.strategy.mapping.impl.BigIntegerMappingStrategy;
-import com.mongoplus.strategy.mapping.impl.EnumMappingStrategy;
-import com.mongoplus.strategy.mapping.impl.ObjectMappingStrategy;
-import java.math.BigInteger;
-import java.util.HashMap;
-import java.util.Map;
+import com.mongoplus.strategy.mapping.MappingStrategy;
+import com.mongoplus.strategy.mapping.impl.BigIntegerMappingStrategy;
+import com.mongoplus.strategy.mapping.impl.EnumMappingStrategy;
+import com.mongoplus.strategy.mapping.impl.ObjectMappingStrategy;
+import java.math.BigInteger;
+import java.util.HashMap;
+import java.util.Map;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -198,15 +198,15 @@ public static void putMappingStrategy(Class<?> clazz, MappingStrategy<?> mapping
 
 `import com.mongoplus.codecs.DateTimeBasedCodec;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/codecs/DateTimeBasedCodec.java#L25)。类型：CLASS；类型参数 `T`；extends `null`；implements `MongoPlusCodec<T>`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/codecs/DateTimeBasedCodec.java:25`。类型：CLASS；类型参数 `T`；继承或实现 `MongoPlusCodec<T>`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.BsonReader;
-import org.bson.BsonType;
-import org.bson.codecs.configuration.CodecConfigurationException;
-import static java.lang.String.format;
+import org.bson.BsonReader;
+import org.bson.BsonType;
+import org.bson.codecs.configuration.CodecConfigurationException;
+import static java.lang.String.format;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -219,18 +219,18 @@ import static java.lang.String.format;
 
 `import com.mongoplus.codecs.InstantCodec;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/codecs/InstantCodec.java#L35)。类型：CLASS；类型参数 ``；extends `DateTimeBasedCodec<Instant>`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/codecs/InstantCodec.java:35`。类型：CLASS；类型参数 `无`；继承或实现 `DateTimeBasedCodec<Instant>`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.BsonReader;
-import org.bson.BsonWriter;
-import org.bson.codecs.DecoderContext;
-import org.bson.codecs.EncoderContext;
-import org.bson.codecs.configuration.CodecConfigurationException;
-import java.time.Instant;
-import static java.lang.String.format;
+import org.bson.BsonReader;
+import org.bson.BsonWriter;
+import org.bson.codecs.DecoderContext;
+import org.bson.codecs.EncoderContext;
+import org.bson.codecs.configuration.CodecConfigurationException;
+import java.time.Instant;
+import static java.lang.String.format;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -245,16 +245,16 @@ import static java.lang.String.format;
 
 `import com.mongoplus.codecs.Jsr310CodecProvider;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/codecs/Jsr310CodecProvider.java#L39)。类型：CLASS；类型参数 ``；extends `null`；implements `CodecProvider`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/codecs/Jsr310CodecProvider.java:39`。类型：CLASS；类型参数 `无`；继承或实现 `CodecProvider`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.codecs.Codec;
-import org.bson.codecs.configuration.CodecProvider;
-import org.bson.codecs.configuration.CodecRegistry;
-import java.util.HashMap;
-import java.util.Map;
+import org.bson.codecs.Codec;
+import org.bson.codecs.configuration.CodecProvider;
+import org.bson.codecs.configuration.CodecRegistry;
+import java.util.HashMap;
+import java.util.Map;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -268,21 +268,21 @@ import java.util.Map;
 
 `import com.mongoplus.codecs.LocalDateCodec;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/codecs/LocalDateCodec.java#L40)。类型：CLASS；类型参数 ``；extends `DateTimeBasedCodec<LocalDate>`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/codecs/LocalDateCodec.java:40`。类型：CLASS；类型参数 `无`；继承或实现 `DateTimeBasedCodec<LocalDate>`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.BsonReader;
-import org.bson.BsonWriter;
-import org.bson.codecs.DecoderContext;
-import org.bson.codecs.EncoderContext;
-import org.bson.codecs.configuration.CodecConfigurationException;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import static java.lang.String.format;
+import org.bson.BsonReader;
+import org.bson.BsonWriter;
+import org.bson.codecs.DecoderContext;
+import org.bson.codecs.EncoderContext;
+import org.bson.codecs.configuration.CodecConfigurationException;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import static java.lang.String.format;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -297,18 +297,18 @@ import static java.lang.String.format;
 
 `import com.mongoplus.codecs.LocalDateTimeCodec;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/codecs/LocalDateTimeCodec.java#L12)。类型：CLASS；类型参数 ``；extends `null`；implements `MongoPlusCodec<LocalDateTime>`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/codecs/LocalDateTimeCodec.java:12`。类型：CLASS；类型参数 `无`；继承或实现 `MongoPlusCodec<LocalDateTime>`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.BsonReader;
-import org.bson.BsonWriter;
-import org.bson.codecs.DecoderContext;
-import org.bson.codecs.EncoderContext;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
+import org.bson.BsonReader;
+import org.bson.BsonWriter;
+import org.bson.codecs.DecoderContext;
+import org.bson.codecs.EncoderContext;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -323,19 +323,19 @@ import java.time.ZoneId;
 
 `import com.mongoplus.codecs.LocalTimeCodec;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/codecs/LocalTimeCodec.java#L36)。类型：CLASS；类型参数 ``；extends `DateTimeBasedCodec<LocalTime>`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/codecs/LocalTimeCodec.java:36`。类型：CLASS；类型参数 `无`；继承或实现 `DateTimeBasedCodec<LocalTime>`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.BsonReader;
-import org.bson.BsonWriter;
-import org.bson.codecs.DecoderContext;
-import org.bson.codecs.EncoderContext;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.ZoneOffset;
+import org.bson.BsonReader;
+import org.bson.BsonWriter;
+import org.bson.codecs.DecoderContext;
+import org.bson.codecs.EncoderContext;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneOffset;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -350,12 +350,12 @@ import java.time.ZoneOffset;
 
 `import com.mongoplus.codecs.MongoPlusCodec;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/codecs/MongoPlusCodec.java#L9)。类型：INTERFACE；类型参数 `T`；extends `null`；implements `Codec<T>`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/codecs/MongoPlusCodec.java:9`。类型：INTERFACE；类型参数 `T`；继承或实现 `Codec<T>`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.codecs.Codec;
+import org.bson.codecs.Codec;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -364,33 +364,57 @@ import org.bson.codecs.Codec;
 (无直接声明的公开方法；检查继承接口)
 ```
 
-## com.mongoplus.handlers.auto.AbstractAutoFillHandler · mongo-plus-core
+## com.mongoplus.convert.shell.MongoShellConverter · mongo-plus-core
 
-`import com.mongoplus.handlers.auto.AbstractAutoFillHandler;`
+`import com.mongoplus.convert.shell.MongoShellConverter;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/auto/AbstractAutoFillHandler.java#L28)。类型：CLASS；类型参数 ``；extends `null`；implements `AutoFillHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/convert/shell/MongoShellConverter.java:17`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.collection.CollectionField;
-import com.mongoplus.bson.ImmutableDocument;
-import com.mongoplus.bson.MongoPlusDocument;
-import com.mongoplus.cache.global.HandlerCache;
-import com.mongoplus.enums.FieldFill;
-import com.mongoplus.handlers.MetaObjectHandler;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.mapping.MongoConverter;
-import com.mongoplus.mapping.TypeInformation;
-import com.mongoplus.model.AutoFillMetaObject;
-import com.mongoplus.toolkit.CollUtil;
-import org.bson.Document;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collectors;
+import org.bson.BsonDocument;
+import org.bson.BsonValue;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.BiFunction;
+```
+
+公开声明签名（interface成员隐含public；static/default保留）：
+
+```text
+public static String toShell(String commandName, String databaseName, BsonDocument command);
+```
+
+## com.mongoplus.handlers.auto.AbstractAutoFillHandler · mongo-plus-core
+
+`import com.mongoplus.handlers.auto.AbstractAutoFillHandler;`
+
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/auto/AbstractAutoFillHandler.java:28`。类型：CLASS；类型参数 `无`；继承或实现 `AutoFillHandler`。
+
+参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
+
+```text
+import com.mongoplus.annotation.collection.CollectionField;
+import com.mongoplus.bson.ImmutableDocument;
+import com.mongoplus.bson.MongoPlusDocument;
+import com.mongoplus.cache.global.HandlerCache;
+import com.mongoplus.enums.FieldFill;
+import com.mongoplus.handlers.MetaObjectHandler;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.mapping.MongoConverter;
+import com.mongoplus.mapping.TypeInformation;
+import com.mongoplus.model.AutoFillMetaObject;
+import com.mongoplus.toolkit.CollUtil;
+import org.bson.Document;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -403,16 +427,16 @@ import java.util.stream.Collectors;
 
 `import com.mongoplus.handlers.auto.AutoFillHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/auto/AutoFillHandler.java#L9)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/auto/AutoFillHandler.java:9`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.enums.FieldFill;
-import com.mongoplus.mapping.MappingMongoConverter;
-import com.mongoplus.mapping.MongoConverter;
-import com.mongoplus.mapping.TypeInformation;
-import org.bson.Document;
+import com.mongoplus.enums.FieldFill;
+import com.mongoplus.mapping.MappingMongoConverter;
+import com.mongoplus.mapping.MongoConverter;
+import com.mongoplus.mapping.TypeInformation;
+import org.bson.Document;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -425,17 +449,17 @@ void handle(Document source, TypeInformation typeInformation, FieldFill fieldFil
 
 `import com.mongoplus.handlers.auto.DefaultAutoFillHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/auto/DefaultAutoFillHandler.java#L11)。类型：CLASS；类型参数 ``；extends `AbstractAutoFillHandler`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/auto/DefaultAutoFillHandler.java:11`。类型：CLASS；类型参数 `无`；继承或实现 `AbstractAutoFillHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.enums.FieldFill;
-import com.mongoplus.handlers.MetaObjectHandler;
-import com.mongoplus.model.AutoFillMetaObject;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.BiConsumer;
+import com.mongoplus.enums.FieldFill;
+import com.mongoplus.handlers.MetaObjectHandler;
+import com.mongoplus.model.AutoFillMetaObject;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -448,13 +472,13 @@ public DefaultAutoFillHandler();
 
 `import com.mongoplus.handlers.CollectionNameHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/CollectionNameHandler.java#L11)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/CollectionNameHandler.java:11`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.MongoNamespace;
-import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongodb.MongoNamespace;
+import com.mongoplus.enums.ExecuteMethodEnum;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -467,12 +491,12 @@ String dynamicCollectionName(ExecuteMethodEnum executeMethodEnum, Object[] sourc
 
 `import com.mongoplus.handlers.collection.AnnotationHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/collection/AnnotationHandler.java#L9)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/collection/AnnotationHandler.java:9`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import java.util.function.Function;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -485,16 +509,16 @@ default <T, R> R getProperty(T obj, Function<? super T, ? extends R> func);
 
 `import com.mongoplus.handlers.collection.AnnotationOperate;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/collection/AnnotationOperate.java#L16)。类型：CLASS；类型参数 ``；extends `null`；implements `AnnotationHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/collection/AnnotationOperate.java:16`。类型：CLASS；类型参数 `无`；继承或实现 `AnnotationHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.collection.CollectionName;
-import com.mongoplus.enums.CollectionNameConvertEnum;
-import com.mongoplus.toolkit.StringUtils;
-import java.util.function.Function;
-import static com.mongoplus.enums.CollectionNameConvertEnum.ALL_CHAR_LOWERCASE;
+import com.mongoplus.annotation.collection.CollectionName;
+import com.mongoplus.enums.CollectionNameConvertEnum;
+import com.mongoplus.toolkit.StringUtils;
+import java.util.function.Function;
+import static com.mongoplus.enums.CollectionNameConvertEnum.ALL_CHAR_LOWERCASE;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -512,31 +536,31 @@ public static String getDatabase(Class<?> clazz);
 
 `import com.mongoplus.handlers.condition.AbstractCondition;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/AbstractCondition.java#L30)。类型：CLASS；类型参数 ``；extends `null`；implements `Condition, UpdateCondition`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/AbstractCondition.java:30`。类型：CLASS；类型参数 `无`；继承或实现 `Condition, UpdateCondition`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongoplus.annotation.comm.EnumValue;
-import com.mongoplus.bson.MongoPlusBasicDBObject;
-import com.mongoplus.cache.codec.MapCodecCache;
-import com.mongoplus.cache.global.HandlerCache;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
-import com.mongoplus.conditions.update.UpdateChainWrapper;
-import com.mongoplus.enums.UpdateConditionEnum;
-import com.mongoplus.model.BuildUpdate;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.toolkit.ClassTypeUtil;
-import com.mongoplus.toolkit.CollUtil;
-import org.bson.BsonDocument;
-import java.lang.reflect.Field;
-import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import com.mongodb.BasicDBObject;
+import com.mongoplus.annotation.comm.EnumValue;
+import com.mongoplus.bson.MongoPlusBasicDBObject;
+import com.mongoplus.cache.codec.MapCodecCache;
+import com.mongoplus.cache.global.HandlerCache;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongoplus.conditions.update.UpdateChainWrapper;
+import com.mongoplus.enums.UpdateConditionEnum;
+import com.mongoplus.model.BuildUpdate;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.toolkit.ClassTypeUtil;
+import com.mongoplus.toolkit.CollUtil;
+import org.bson.BsonDocument;
+import java.lang.reflect.Field;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -544,54 +568,54 @@ import java.util.stream.Collectors;
 ```text
 @Override public BasicDBObject queryCondition(List<ConditionMetaObject> conditionMetaObjectList);
 @Override public BasicDBObject queryCondition(ConditionMetaObject conditionMetaObject);
+public abstract BasicDBObject queryCondition(ConditionMetaObject conditionMetaObject, MongoPlusBasicDBObject mongoPlusBasicDBObject);
 @Override public MutablePair<BasicDBObject, BasicDBObject> updateCondition(UpdateChainWrapper<?, ?> updateChainWrapper);
 public BasicDBObject updateValue(UpdateConditionEnum updateConditionEnum, List<ConditionMetaObject> conditionMetaObjectList);
-public abstract BasicDBObject queryCondition(ConditionMetaObject conditionMetaObject, MongoPlusBasicDBObject mongoPlusBasicDBObject);
 ```
 
 ## com.mongoplus.handlers.condition.BuildCondition · mongo-plus-core
 
 `import com.mongoplus.handlers.condition.BuildCondition;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/BuildCondition.java#L46)。类型：CLASS；类型参数 ``；extends `AbstractCondition`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/BuildCondition.java:46`。类型：CLASS；类型参数 `无`；继承或实现 `AbstractCondition`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongodb.client.model.geojson.Geometry;
-import com.mongoplus.bson.MongoPlusBasicDBObject;
-import com.mongoplus.bson.MongoPlusDocument;
-import com.mongoplus.cache.codec.MapCodecCache;
-import com.mongoplus.cache.global.HandlerCache;
-import com.mongoplus.conditions.AbstractChainWrapper;
-import com.mongoplus.conditions.Wrapper;
-import com.mongoplus.options.PushOptions;
-import com.mongoplus.options.TextSearchOptions;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
-import com.mongoplus.model.Order;
-import com.mongoplus.domain.MongoPlusException;
-import com.mongoplus.enums.*;
-import com.mongoplus.model.BaseConditionResult;
-import com.mongoplus.model.BuildUpdate;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.model.geo.GeoBox;
-import com.mongoplus.model.geo.GeoCenter;
-import com.mongoplus.model.geo.GeoNear;
-import com.mongoplus.toolkit.ClassTypeUtil;
-import com.mongoplus.toolkit.CollUtil;
-import com.mongoplus.toolkit.Filters;
-import org.bson.BsonDocument;
-import org.bson.BsonType;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.*;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import static com.mongoplus.enums.QueryOperatorEnum.*;
-import static com.mongoplus.enums.QueryOperatorEnum.EQ;
-import static com.mongoplus.enums.QueryOperatorEnum.REGEX;
-import static com.mongoplus.enums.SpecialConditionEnum.*;
+import com.mongodb.BasicDBObject;
+import com.mongodb.client.model.geojson.Geometry;
+import com.mongoplus.bson.MongoPlusBasicDBObject;
+import com.mongoplus.bson.MongoPlusDocument;
+import com.mongoplus.cache.codec.MapCodecCache;
+import com.mongoplus.cache.global.HandlerCache;
+import com.mongoplus.conditions.AbstractChainWrapper;
+import com.mongoplus.conditions.Wrapper;
+import com.mongoplus.options.PushOptions;
+import com.mongoplus.options.TextSearchOptions;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongoplus.model.Order;
+import com.mongoplus.domain.MongoPlusException;
+import com.mongoplus.enums.*;
+import com.mongoplus.model.BaseConditionResult;
+import com.mongoplus.model.BuildUpdate;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.model.geo.GeoBox;
+import com.mongoplus.model.geo.GeoCenter;
+import com.mongoplus.model.geo.GeoNear;
+import com.mongoplus.toolkit.ClassTypeUtil;
+import com.mongoplus.toolkit.CollUtil;
+import com.mongoplus.toolkit.Filters;
+import org.bson.BsonDocument;
+import org.bson.BsonType;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.*;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import static com.mongoplus.enums.QueryOperatorEnum.*;
+import static com.mongoplus.enums.QueryOperatorEnum.EQ;
+import static com.mongoplus.enums.QueryOperatorEnum.REGEX;
+import static com.mongoplus.enums.SpecialConditionEnum.*;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -600,6 +624,7 @@ import static com.mongoplus.enums.SpecialConditionEnum.*;
 public static Condition condition();
 public static void setCondition(Condition condition);
 public BuildCondition();
+@Override public BaseConditionResult queryCondition(Wrapper<?> wrapper);
 @Override @SuppressWarnings("unchecked") public BasicDBObject queryCondition(ConditionMetaObject conditionMetaObject, MongoPlusBasicDBObject mongoPlusBasicDBObject);
 @Override public BasicDBObject buildUpdateCondition(List<ConditionMetaObject> conditionMetaObjectList, BuildUpdate buildUpdate);
 @Override public BasicDBObject buildPushCondition(List<ConditionMetaObject> conditionMetaObjectList, BuildUpdate buildUpdate);
@@ -608,7 +633,6 @@ public BuildCondition();
 @Override @SuppressWarnings("unchecked") public BasicDBObject buildUnsetCondition(List<ConditionMetaObject> conditionMetaObjectList, BuildUpdate buildUpdate);
 @Override public BasicDBObject buildAddToSetCondition(List<ConditionMetaObject> conditionMetaObjectList, BuildUpdate buildUpdate);
 @Override public BasicDBObject buildPullCondition(List<ConditionMetaObject> conditionMetaObjectList, BuildUpdate buildUpdate);
-@Override public BaseConditionResult queryCondition(Wrapper<?> wrapper);
 public void logic(Wrapper<?> queryWrapper, MongoPlusBasicDBObject basicDBObject, Function<List<Bson>, Bson> function);
 @SuppressWarnings("unchecked") public <T> void simpleUpdateLogic(List<Bson> bsonList, ConditionMetaObject conditionMetaObject, BiFunction<String, T, Bson> function);
 public void simpleUpdateLogic(List<Bson> bsonList, ConditionMetaObject conditionMetaObject, Function<String, Bson> function);
@@ -618,22 +642,22 @@ public void simpleUpdateLogic(List<Bson> bsonList, ConditionMetaObject condition
 
 `import com.mongoplus.handlers.condition.Condition;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/Condition.java#L20)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/Condition.java:20`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongoplus.annotation.comm.Nullable;
-import com.mongoplus.conditions.AbstractChainWrapper;
-import com.mongoplus.conditions.Wrapper;
-import com.mongoplus.model.Projection;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
-import com.mongoplus.conditions.update.UpdateChainWrapper;
-import com.mongoplus.model.BaseConditionResult;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.toolkit.CollUtil;
-import java.util.List;
+import com.mongodb.BasicDBObject;
+import com.mongoplus.annotation.comm.Nullable;
+import com.mongoplus.conditions.AbstractChainWrapper;
+import com.mongoplus.conditions.Wrapper;
+import com.mongoplus.model.Projection;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongoplus.conditions.update.UpdateChainWrapper;
+import com.mongoplus.model.BaseConditionResult;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.toolkit.CollUtil;
+import java.util.List;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -641,9 +665,9 @@ import java.util.List;
 ```text
 BasicDBObject queryCondition(List<ConditionMetaObject> conditionMetaObjectList);
 BasicDBObject queryCondition(ConditionMetaObject conditionMetaObject);
+BaseConditionResult queryCondition(Wrapper<?> wrapper);
 MutablePair<BasicDBObject, BasicDBObject> updateCondition(UpdateChainWrapper<?, ?> updateChainWrapper);
 default BasicDBObject projectionCondition(List<Projection> projectionList);
-BaseConditionResult queryCondition(Wrapper<?> wrapper);
 default boolean isEmpty(@Nullable AbstractChainWrapper<?, ?> wrapper);
 default boolean isNotEmpty(@Nullable AbstractChainWrapper<?, ?> wrapper);
 ```
@@ -652,13 +676,13 @@ default boolean isNotEmpty(@Nullable AbstractChainWrapper<?, ?> wrapper);
 
 `import com.mongoplus.handlers.condition.ConditionHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/ConditionHandler.java#L11)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/ConditionHandler.java:11`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongodb.BasicDBObject;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -674,21 +698,21 @@ default void afterUpdateCondition(ConditionMetaObject conditionMetaObject, Basic
 
 `import com.mongoplus.handlers.condition.EncryptorConditionHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/EncryptorConditionHandler.java#L20)。类型：CLASS；类型参数 ``；extends `null`；implements `ConditionHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/EncryptorConditionHandler.java:20`。类型：CLASS；类型参数 `无`；继承或实现 `ConditionHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongoplus.annotation.comm.FieldEncrypt;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
-import com.mongoplus.toolkit.EncryptorUtil;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import com.mongodb.BasicDBObject;
+import com.mongoplus.annotation.comm.FieldEncrypt;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongoplus.toolkit.EncryptorUtil;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -701,15 +725,15 @@ import java.util.concurrent.ConcurrentHashMap;
 
 `import com.mongoplus.handlers.condition.UpdateCondition;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/UpdateCondition.java#L13)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/condition/UpdateCondition.java:13`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
-import com.mongoplus.model.BuildUpdate;
-import java.util.List;
+import com.mongodb.BasicDBObject;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongoplus.model.BuildUpdate;
+import java.util.List;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -728,13 +752,13 @@ BasicDBObject buildPullCondition(List<ConditionMetaObject> conditionMetaObjectLi
 
 `import com.mongoplus.handlers.DataBindHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/DataBindHandler.java#L11)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/DataBindHandler.java:11`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.collection.FieldBind;
-import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.annotation.collection.FieldBind;
+import com.mongoplus.mapping.FieldInformation;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -747,7 +771,7 @@ void setMetaObject(FieldBind fieldBind, Object fieldValue, FieldInformation fiel
 
 `import com.mongoplus.handlers.DataSourceHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/DataSourceHandler.java#L7)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/DataSourceHandler.java:7`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
@@ -764,13 +788,13 @@ String getDataSource(String dsName);
 
 `import com.mongoplus.handlers.DesensitizationHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/DesensitizationHandler.java#L12)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/DesensitizationHandler.java:12`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.enums.DesensitizationTypeEnum;
-import java.lang.reflect.Field;
+import com.mongoplus.enums.DesensitizationTypeEnum;
+import java.lang.reflect.Field;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -783,13 +807,13 @@ String desensitized(Field field, Object obj, int startInclude, int endExclude, D
 
 `import com.mongoplus.handlers.FieldHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/FieldHandler.java#L11)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/FieldHandler.java:11`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.mapping.FieldInformation;
-import java.util.function.Function;
+import com.mongoplus.mapping.FieldInformation;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -805,19 +829,19 @@ default Object handler(FieldInformation fieldInformation, Object currentValue);
 
 `import com.mongoplus.handlers.FieldHandlerChain;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/FieldHandlerChain.java#L18)。类型：CLASS；类型参数 ``；extends `ArrayList<FieldHandler>`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/FieldHandlerChain.java:18`。类型：CLASS；类型参数 `无`；继承或实现 `ArrayList<FieldHandler>`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.handlers.field.DBRefHandler;
-import com.mongoplus.handlers.field.EncryptFieldHandler;
-import com.mongoplus.handlers.field.TypeHandlerFieldHandler;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.function.UnaryOperator;
+import com.mongoplus.handlers.field.DBRefHandler;
+import com.mongoplus.handlers.field.EncryptFieldHandler;
+import com.mongoplus.handlers.field.TypeHandlerFieldHandler;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.function.UnaryOperator;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -838,41 +862,41 @@ public void registerAll(Collection<? extends FieldHandler> fieldHandlers);
 
 `import com.mongoplus.handlers.field.DBRefHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/field/DBRefHandler.java#L40)。类型：CLASS；类型参数 ``；extends `null`；implements `FieldHandler, ReadHandler, ConditionHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/field/DBRefHandler.java:40`。类型：CLASS；类型参数 `无`；继承或实现 `FieldHandler, ReadHandler, ConditionHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoIterable;
-import com.mongoplus.annotation.ID;
-import com.mongoplus.annotation.collection.CollectionName;
-import com.mongoplus.annotation.collection.DBRef;
-import com.mongoplus.cache.global.PropertyCache;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
-import com.mongoplus.domain.MongoPlusFieldException;
-import com.mongoplus.execute.Execute;
-import com.mongoplus.execute.ExecutorFactory;
-import com.mongoplus.handlers.FieldHandler;
-import com.mongoplus.handlers.ReadHandler;
-import com.mongoplus.handlers.collection.AnnotationOperate;
-import com.mongoplus.handlers.condition.ConditionHandler;
-import com.mongoplus.manager.MongoPlusClient;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.mapping.MongoConverter;
-import com.mongoplus.mapping.SimpleFieldInformation;
-import com.mongoplus.mapping.TypeInformation;
-import com.mongoplus.registry.ComponentRegistry;
-import com.mongoplus.toolkit.Filters;
-import com.mongoplus.toolkit.StringUtils;
-import org.bson.Document;
-import org.bson.types.ObjectId;
-import java.lang.reflect.Field;
-import java.util.Map;
-import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
+import com.mongodb.BasicDBObject;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoIterable;
+import com.mongoplus.annotation.ID;
+import com.mongoplus.annotation.collection.CollectionName;
+import com.mongoplus.annotation.collection.DBRef;
+import com.mongoplus.cache.global.PropertyCache;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongoplus.domain.MongoPlusFieldException;
+import com.mongoplus.execute.Execute;
+import com.mongoplus.execute.ExecutorFactory;
+import com.mongoplus.handlers.FieldHandler;
+import com.mongoplus.handlers.ReadHandler;
+import com.mongoplus.handlers.collection.AnnotationOperate;
+import com.mongoplus.handlers.condition.ConditionHandler;
+import com.mongoplus.manager.MongoPlusClient;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.mapping.MongoConverter;
+import com.mongoplus.mapping.SimpleFieldInformation;
+import com.mongoplus.mapping.TypeInformation;
+import com.mongoplus.registry.MongoPlusRegistry;
+import com.mongoplus.toolkit.Filters;
+import com.mongoplus.toolkit.StringUtils;
+import org.bson.Document;
+import org.bson.types.ObjectId;
+import java.lang.reflect.Field;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -892,16 +916,16 @@ public com.mongodb.DBRef getDBRef(Class<?> typeClass, DBRef dbRefAnnotation, Obj
 
 `import com.mongoplus.handlers.field.EncryptFieldHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/field/EncryptFieldHandler.java#L14)。类型：CLASS；类型参数 ``；extends `null`；implements `FieldHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/field/EncryptFieldHandler.java:14`。类型：CLASS；类型参数 `无`；继承或实现 `FieldHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.comm.FieldEncrypt;
-import com.mongoplus.handlers.FieldHandler;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.toolkit.EncryptorUtil;
-import java.util.function.Function;
+import com.mongoplus.annotation.comm.FieldEncrypt;
+import com.mongoplus.handlers.FieldHandler;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.toolkit.EncryptorUtil;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -917,19 +941,19 @@ import java.util.function.Function;
 
 `import com.mongoplus.handlers.field.ObjectIdHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/field/ObjectIdHandler.java#L17)。类型：CLASS；类型参数 ``；extends `null`；implements `ConditionHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/field/ObjectIdHandler.java:17`。类型：CLASS；类型参数 `无`；继承或实现 `ConditionHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongoplus.annotation.collection.CollectionField;
-import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
-import com.mongoplus.handlers.condition.ConditionHandler;
-import com.mongoplus.toolkit.ObjectIdUtil;
-import java.lang.reflect.Field;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import com.mongodb.BasicDBObject;
+import com.mongoplus.annotation.collection.CollectionField;
+import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
+import com.mongoplus.handlers.condition.ConditionHandler;
+import com.mongoplus.toolkit.ObjectIdUtil;
+import java.lang.reflect.Field;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -944,16 +968,16 @@ public void handler(ConditionMetaObject conditionMetaObject);
 
 `import com.mongoplus.handlers.field.TypeHandlerFieldHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/field/TypeHandlerFieldHandler.java#L15)。类型：CLASS；类型参数 ``；extends `null`；implements `FieldHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/field/TypeHandlerFieldHandler.java:15`。类型：CLASS；类型参数 `无`；继承或实现 `FieldHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.handlers.FieldHandler;
-import com.mongoplus.handlers.TypeHandler;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.toolkit.ClassTypeUtil;
-import java.util.function.Function;
+import com.mongoplus.handlers.FieldHandler;
+import com.mongoplus.handlers.TypeHandler;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.toolkit.ClassTypeUtil;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -968,14 +992,14 @@ import java.util.function.Function;
 
 `import com.mongoplus.handlers.IdGenerateHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/IdGenerateHandler.java#L12)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/IdGenerateHandler.java:12`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.enums.IdTypeEnum;
-import com.mongoplus.mapping.TypeInformation;
-import java.io.Serializable;
+import com.mongoplus.enums.IdTypeEnum;
+import com.mongoplus.mapping.TypeInformation;
+import java.io.Serializable;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -988,12 +1012,12 @@ Serializable generateId(IdTypeEnum idTypeEnum, TypeInformation typeInformation);
 
 `import com.mongoplus.handlers.MetaObjectHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/MetaObjectHandler.java#L10)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/MetaObjectHandler.java:10`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.model.AutoFillMetaObject;
+import com.mongoplus.model.AutoFillMetaObject;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1007,14 +1031,14 @@ void updateFill(AutoFillMetaObject updateAutoFillMetaObject);
 
 `import com.mongoplus.handlers.ReadHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/ReadHandler.java#L13)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/ReadHandler.java:13`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.mapping.MongoConverter;
-import java.util.function.Function;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.mapping.MongoConverter;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1032,18 +1056,18 @@ default Object read(FieldInformation fieldInformation, Object source, MongoConve
 
 `import com.mongoplus.handlers.read.DesensitizationHandlerApply;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/read/DesensitizationHandlerApply.java#L16)。类型：CLASS；类型参数 ``；extends `null`；implements `ReadHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/read/DesensitizationHandlerApply.java:16`。类型：CLASS；类型参数 `无`；继承或实现 `ReadHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.comm.Desensitization;
-import com.mongoplus.domain.MongoPlusConvertException;
-import com.mongoplus.handlers.DesensitizationHandler;
-import com.mongoplus.handlers.ReadHandler;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.toolkit.ClassTypeUtil;
-import com.mongoplus.toolkit.DesensitizedUtil;
+import com.mongoplus.annotation.comm.Desensitization;
+import com.mongoplus.domain.MongoPlusConvertException;
+import com.mongoplus.handlers.DesensitizationHandler;
+import com.mongoplus.handlers.ReadHandler;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.toolkit.ClassTypeUtil;
+import com.mongoplus.toolkit.DesensitizedUtil;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1057,19 +1081,19 @@ import com.mongoplus.toolkit.DesensitizedUtil;
 
 `import com.mongoplus.handlers.read.FieldBindHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/read/FieldBindHandler.java#L18)。类型：CLASS；类型参数 ``；extends `null`；implements `ReadHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/read/FieldBindHandler.java:18`。类型：CLASS；类型参数 `无`；继承或实现 `ReadHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.collection.FieldBind;
-import com.mongoplus.domain.MongoPlusFieldException;
-import com.mongoplus.handlers.DataBindHandler;
-import com.mongoplus.handlers.ReadHandler;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.mapping.TypeInformation;
-import com.mongoplus.toolkit.StringUtils;
-import java.util.function.Function;
+import com.mongoplus.annotation.collection.FieldBind;
+import com.mongoplus.domain.MongoPlusFieldException;
+import com.mongoplus.handlers.DataBindHandler;
+import com.mongoplus.handlers.ReadHandler;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.mapping.TypeInformation;
+import com.mongoplus.toolkit.StringUtils;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1084,15 +1108,15 @@ public FieldBindHandler(DataBindHandler dataBindHandler);
 
 `import com.mongoplus.handlers.read.FieldEncryptApply;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/read/FieldEncryptApply.java#L13)。类型：CLASS；类型参数 ``；extends `null`；implements `ReadHandler`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/read/FieldEncryptApply.java:13`。类型：CLASS；类型参数 `无`；继承或实现 `ReadHandler`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.comm.FieldEncrypt;
-import com.mongoplus.handlers.ReadHandler;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.toolkit.EncryptorUtil;
+import com.mongoplus.annotation.comm.FieldEncrypt;
+import com.mongoplus.handlers.ReadHandler;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.toolkit.EncryptorUtil;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1106,13 +1130,13 @@ import com.mongoplus.toolkit.EncryptorUtil;
 
 `import com.mongoplus.handlers.TenantHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/TenantHandler.java#L13)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/TenantHandler.java:13`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.BsonValue;
-import java.util.List;
+import org.bson.BsonValue;
+import java.util.List;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1130,28 +1154,28 @@ default boolean ignoreInsert(List<String> columns, String tenantIdColumn);
 
 `import com.mongoplus.handlers.TransactionHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/TransactionHandler.java#L14)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/TransactionHandler.java:14`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.annotation.transactional.MongoTransactional;
-import com.mongoplus.manager.MongoTransactionalManager;
-import com.mongoplus.support.ThrowableSupplier;
-import static com.mongoplus.manager.MongoTransactionalManager.handleTransactionException;
+import com.mongoplus.annotation.transactional.MongoTransactional;
+import com.mongoplus.manager.MongoTransactionalManager;
+import com.mongoplus.support.ThrowableSupplier;
+import static com.mongoplus.manager.MongoTransactionalManager.handleTransactionException;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
 
 ```text
-public Object transaction(ThrowableSupplier<Object> supplier, MongoTransactional mongoTransactional);
+public Object transaction(ThrowableSupplier<Object> supplier, MongoTransactional mongoTransactional) throws Throwable;
 ```
 
 ## com.mongoplus.handlers.TypeHandler · mongo-plus-core
 
 `import com.mongoplus.handlers.TypeHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/TypeHandler.java#L9)。类型：INTERFACE；类型参数 `T`；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/TypeHandler.java:9`。类型：INTERFACE；类型参数 `T`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
@@ -1169,19 +1193,19 @@ T getResult(Object obj);
 
 `import com.mongoplus.handlers.write.MultipleWriteHandler;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/write/MultipleWriteHandler.java#L13)。类型：CLASS；类型参数 ``；extends `null`；implements `MultipleWriteStrategy`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/handlers/write/MultipleWriteHandler.java:13`。类型：CLASS；类型参数 `无`；继承或实现 `MultipleWriteStrategy`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.MongoNamespace;
-import com.mongoplus.cache.global.DataSourceNameCache;
-import com.mongoplus.enums.MultipleWrite;
-import com.mongoplus.manager.MongoPlusClient;
-import com.mongoplus.toolkit.CollUtil;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import com.mongodb.MongoNamespace;
+import com.mongoplus.cache.global.DataSourceNameCache;
+import com.mongoplus.enums.MultipleWrite;
+import com.mongoplus.manager.MongoPlusClient;
+import com.mongoplus.toolkit.CollUtil;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1197,19 +1221,19 @@ public List<String> getMultipleWrite(MultipleWrite multipleWrite, MongoNamespace
 
 `import com.mongoplus.interceptor.AdvancedInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/AdvancedInterceptor.java#L9)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/AdvancedInterceptor.java:9`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.support.AdvancedFunction;
+import com.mongoplus.support.AdvancedFunction;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
 
 ```text
 default int order();
-Object intercept(Invocation invocation);
+Object intercept(Invocation invocation) throws Throwable;
 default AdvancedFunction activate();
 ```
 
@@ -1217,18 +1241,18 @@ default AdvancedFunction activate();
 
 `import com.mongoplus.interceptor.AdvancedInterceptorChain;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/AdvancedInterceptorChain.java#L16)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/AdvancedInterceptorChain.java:16`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.execute.Execute;
-import com.mongoplus.proxy.AdvancedProxy;
-import java.lang.reflect.Proxy;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.function.Predicate;
+import com.mongoplus.execute.Execute;
+import com.mongoplus.proxy.AdvancedProxy;
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Predicate;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1246,36 +1270,41 @@ public static void sorted();
 
 `import com.mongoplus.interceptor.business.AsyncMultipleWriteInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/AsyncMultipleWriteInterceptor.java#L35)。类型：CLASS；类型参数 ``；extends `null`；implements `AdvancedInterceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/AsyncMultipleWriteInterceptor.java:40`。类型：CLASS；类型参数 `无`；继承或实现 `AdvancedInterceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.MongoNamespace;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.*;
-import com.mongoplus.cache.global.DataSourceNameCache;
-import com.mongoplus.domain.MongoPlusDsException;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.enums.MultipleWrite;
-import com.mongoplus.execute.instance.DefaultExecute;
-import com.mongoplus.handlers.write.MultipleWriteHandler;
-import com.mongoplus.interceptor.AdvancedInterceptor;
-import com.mongoplus.interceptor.Invocation;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.logic.LogicRemove;
-import com.mongoplus.manager.MongoPlusClient;
-import com.mongoplus.model.MutablePair;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.List;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
-import static com.mongoplus.enums.MultipleWrite.*;
+import com.mongodb.MongoNamespace;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.*;
+import com.mongodb.client.result.UpdateResult;
+import com.mongoplus.cache.global.DataSourceNameCache;
+import com.mongoplus.domain.MongoPlusDsException;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.enums.MultipleWrite;
+import com.mongoplus.execute.instance.DefaultExecute;
+import com.mongoplus.handlers.write.MultipleWriteHandler;
+import com.mongoplus.interceptor.AdvancedInterceptor;
+import com.mongoplus.interceptor.Invocation;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.logic.LogicRemove;
+import com.mongoplus.manager.MongoPlusClient;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.toolkit.BsonUtil;
+import org.bson.BsonDocument;
+import org.bson.BsonValue;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.List;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
+import static com.mongoplus.constant.SqlOperationConstant._ID;
+import static com.mongoplus.enums.MultipleWrite.*;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1287,42 +1316,42 @@ public AsyncMultipleWriteInterceptor(MongoPlusClient mongoPlusClient);
 public AsyncMultipleWriteInterceptor(MongoPlusClient mongoPlusClient, MultipleWriteHandler multipleWriteHandler);
 public AsyncMultipleWriteInterceptor(MongoPlusClient mongoPlusClient, ThreadPoolExecutor executor);
 public AsyncMultipleWriteInterceptor(MongoPlusClient mongoPlusClient, ThreadPoolExecutor executor, MultipleWriteHandler multipleWriteHandler);
-@Override public Object intercept(Invocation invocation);
+@Override public Object intercept(Invocation invocation) throws Throwable;
 ```
 
 ## com.mongoplus.interceptor.business.CollectionLogiceInterceptor · mongo-plus-core
 
 `import com.mongoplus.interceptor.business.CollectionLogiceInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/CollectionLogiceInterceptor.java#L35)。类型：CLASS；类型参数 ``；extends `null`；implements `Interceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/CollectionLogiceInterceptor.java:35`。类型：CLASS；类型参数 `无`；继承或实现 `Interceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.CountOptions;
-import com.mongodb.client.model.UpdateManyModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongoplus.aggregate.AggregateWrapper;
-import com.mongoplus.cache.codec.MapCodecCache;
-import com.mongoplus.conditions.query.QueryWrapper;
-import com.mongoplus.enums.AggregateEnum;
-import com.mongoplus.interceptor.Interceptor;
-import com.mongoplus.logic.LogicDeleteHandler;
-import com.mongoplus.manager.LogicManager;
-import com.mongoplus.model.LogicDeleteResult;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.model.QueryParam;
-import com.mongoplus.toolkit.BsonUtil;
-import org.bson.BsonDocument;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
-import static com.mongoplus.enums.QueryOperatorEnum.EQ;
+import com.mongodb.BasicDBObject;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.CountOptions;
+import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongoplus.aggregate.AggregateWrapper;
+import com.mongoplus.cache.codec.MapCodecCache;
+import com.mongoplus.conditions.query.QueryWrapper;
+import com.mongoplus.enums.AggregateEnum;
+import com.mongoplus.interceptor.Interceptor;
+import com.mongoplus.logic.LogicDeleteHandler;
+import com.mongoplus.manager.LogicManager;
+import com.mongoplus.model.LogicDeleteResult;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.model.QueryParam;
+import com.mongoplus.toolkit.BsonUtil;
+import org.bson.BsonDocument;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import static com.mongoplus.enums.QueryOperatorEnum.EQ;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1331,48 +1360,52 @@ import static com.mongoplus.enums.QueryOperatorEnum.EQ;
 @Override public Bson executeRemove(Bson filter, MongoCollection<Document> collection);
 @Override public Bson executeRemoveOne(Bson filter, MongoCollection<Document> collection);
 @Override public QueryParam executeQuery(Bson queryBasic, BasicDBObject projectionList, BasicDBObject sortCond, MongoCollection<Document> collection);
+@Override public Bson executeDistinct(String fieldName, Bson filter, MongoCollection<Document> collection);
 @Override public MutablePair<BasicDBObject, CountOptions> executeCount(BasicDBObject queryBasic, CountOptions countOptions, MongoCollection<Document> collection);
 @Override @SuppressWarnings("all") public List<WriteModel<Document>> executeBulkWrite(List<WriteModel<Document>> writeModelList, MongoCollection<Document> collection);
 @Override public List<Bson> executeAggregates(List<Bson> aggregateConditionList, MongoCollection<Document> collection);
 @Override public MutablePair<Bson, Bson> executeUpdate(MutablePair<Bson, Bson> updatePair, MongoCollection<Document> collection);
 @Override public List<MutablePair<Bson, Bson>> executeUpdate(List<MutablePair<Bson, Bson>> updatePairList, MongoCollection<Document> collection);
+@Override public MutablePair<Bson, Document> executeReplace(Bson filter, Document replacement, MongoCollection<Document> collection);
+@Override public MutablePair<Bson, Document> executeFindOneAndReplace(Bson filter, Document replacement, MongoCollection<Document> collection);
 ```
 
 ## com.mongoplus.interceptor.business.DataChangeRecorderInnerInterceptor · mongo-plus-core
 
 `import com.mongoplus.interceptor.business.DataChangeRecorderInnerInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DataChangeRecorderInnerInterceptor.java#L37)。类型：CLASS；类型参数 ``；extends `null`；implements `Interceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DataChangeRecorderInnerInterceptor.java:38`。类型：CLASS；类型参数 `无`；继承或实现 `Interceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.MongoNamespace;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.InsertOneModel;
-import com.mongodb.client.model.UpdateManyModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongoplus.cache.codec.MapCodecCache;
-import com.mongoplus.cache.global.DataSourceNameCache;
-import com.mongoplus.constant.DataSourceConstant;
-import com.mongoplus.domain.MongoPlusException;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.enums.SpecialConditionEnum;
-import com.mongoplus.interceptor.Interceptor;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.mapper.BaseMapper;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.model.OperationResult;
-import com.mongoplus.toolkit.CollUtil;
-import com.mongoplus.toolkit.StringUtils;
-import org.bson.BsonArray;
-import org.bson.BsonDocument;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.stream.Collectors;
+import com.mongodb.MongoNamespace;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.InsertOneModel;
+import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongoplus.cache.codec.MapCodecCache;
+import com.mongoplus.cache.global.DataSourceNameCache;
+import com.mongoplus.constant.DataSourceConstant;
+import com.mongoplus.domain.MongoPlusException;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.enums.SpecialConditionEnum;
+import com.mongoplus.interceptor.Interceptor;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.mapper.BaseMapper;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.model.OperationResult;
+import com.mongoplus.toolkit.BsonUtil;
+import com.mongoplus.toolkit.CollUtil;
+import com.mongoplus.toolkit.StringUtils;
+import org.bson.BsonArray;
+import org.bson.BsonDocument;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.stream.Collectors;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1404,37 +1437,38 @@ public void setBatchUpdateLimit(Integer batchUpdateLimit);
 
 `import com.mongoplus.interceptor.business.DataChangeRecorderInnerInterceptor.DataUpdateLimitationException;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DataChangeRecorderInnerInterceptor.java#L384)。类型：CLASS；类型参数 ``；extends `MongoPlusException`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DataChangeRecorderInnerInterceptor.java:400`。类型：CLASS；类型参数 `无`；继承或实现 `MongoPlusException`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.MongoNamespace;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.InsertOneModel;
-import com.mongodb.client.model.UpdateManyModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongoplus.cache.codec.MapCodecCache;
-import com.mongoplus.cache.global.DataSourceNameCache;
-import com.mongoplus.constant.DataSourceConstant;
-import com.mongoplus.domain.MongoPlusException;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.enums.SpecialConditionEnum;
-import com.mongoplus.interceptor.Interceptor;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.mapper.BaseMapper;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.model.OperationResult;
-import com.mongoplus.toolkit.CollUtil;
-import com.mongoplus.toolkit.StringUtils;
-import org.bson.BsonArray;
-import org.bson.BsonDocument;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.stream.Collectors;
+import com.mongodb.MongoNamespace;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.InsertOneModel;
+import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongoplus.cache.codec.MapCodecCache;
+import com.mongoplus.cache.global.DataSourceNameCache;
+import com.mongoplus.constant.DataSourceConstant;
+import com.mongoplus.domain.MongoPlusException;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.enums.SpecialConditionEnum;
+import com.mongoplus.interceptor.Interceptor;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.mapper.BaseMapper;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.model.OperationResult;
+import com.mongoplus.toolkit.BsonUtil;
+import com.mongoplus.toolkit.CollUtil;
+import com.mongoplus.toolkit.StringUtils;
+import org.bson.BsonArray;
+import org.bson.BsonDocument;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.stream.Collectors;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1447,18 +1481,18 @@ public DataUpdateLimitationException(String message);
 
 `import com.mongoplus.interceptor.business.DynamicCollectionNameInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DynamicCollectionNameInterceptor.java#L16)。类型：CLASS；类型参数 ``；extends `null`；implements `Interceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DynamicCollectionNameInterceptor.java:16`。类型：CLASS；类型参数 `无`；继承或实现 `Interceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.MongoNamespace;
-import com.mongodb.client.MongoCollection;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.handlers.CollectionNameHandler;
-import com.mongoplus.interceptor.Interceptor;
-import com.mongoplus.manager.MongoPlusClient;
-import org.bson.Document;
+import com.mongodb.MongoNamespace;
+import com.mongodb.client.MongoCollection;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.handlers.CollectionNameHandler;
+import com.mongoplus.interceptor.Interceptor;
+import com.mongoplus.manager.MongoPlusClient;
+import org.bson.Document;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1473,21 +1507,23 @@ public DynamicCollectionNameInterceptor(CollectionNameHandler collectionNameHand
 
 `import com.mongoplus.interceptor.business.LogicAutoFillInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/LogicAutoFillInterceptor.java#L20)。类型：CLASS；类型参数 ``；extends `null`；implements `Interceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/LogicAutoFillInterceptor.java:22`。类型：CLASS；类型参数 `无`；继承或实现 `Interceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.InsertOneModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongoplus.interceptor.Interceptor;
-import com.mongoplus.logic.LogicDeleteHandler;
-import com.mongoplus.manager.LogicManager;
-import com.mongoplus.model.LogicDeleteResult;
-import org.bson.Document;
-import java.util.List;
-import java.util.Objects;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.InsertOneModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongoplus.interceptor.Interceptor;
+import com.mongoplus.logic.LogicDeleteHandler;
+import com.mongoplus.manager.LogicManager;
+import com.mongoplus.model.LogicDeleteResult;
+import com.mongoplus.model.MutablePair;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.List;
+import java.util.Objects;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1495,6 +1531,8 @@ import java.util.Objects;
 ```text
 @Override public List<Document> executeSave(List<Document> documentList, MongoCollection<Document> collection);
 @Override public Document executeSave(Document document, MongoCollection<Document> collection);
+@Override public MutablePair<Bson, Document> executeReplace(Bson filter, Document replacement, MongoCollection<Document> collection);
+@Override public MutablePair<Bson, Document> executeFindOneAndReplace(Bson filter, Document replacement, MongoCollection<Document> collection);
 @Override public List<WriteModel<Document>> executeBulkWrite(List<WriteModel<Document>> writeModelList, MongoCollection<Document> collection);
 ```
 
@@ -1502,18 +1540,18 @@ import java.util.Objects;
 
 `import com.mongoplus.interceptor.business.LogicRemoveInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/LogicRemoveInterceptor.java#L17)。类型：CLASS；类型参数 ``；extends `null`；implements `AdvancedInterceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/LogicRemoveInterceptor.java:17`。类型：CLASS；类型参数 `无`；继承或实现 `AdvancedInterceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.interceptor.AdvancedInterceptor;
-import com.mongoplus.interceptor.Invocation;
-import com.mongoplus.logic.LogicRemove;
-import com.mongoplus.manager.LogicManager;
-import com.mongoplus.support.AdvancedFunction;
-import static com.mongoplus.enums.ExecuteMethodEnum.REMOVE;
-import static com.mongoplus.enums.ExecuteMethodEnum.REMOVE_ONE;
+import com.mongoplus.interceptor.AdvancedInterceptor;
+import com.mongoplus.interceptor.Invocation;
+import com.mongoplus.logic.LogicRemove;
+import com.mongoplus.manager.LogicManager;
+import com.mongoplus.support.AdvancedFunction;
+import static com.mongoplus.enums.ExecuteMethodEnum.REMOVE;
+import static com.mongoplus.enums.ExecuteMethodEnum.REMOVE_ONE;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1521,50 +1559,56 @@ import static com.mongoplus.enums.ExecuteMethodEnum.REMOVE_ONE;
 ```text
 @Override public int order();
 @Override public AdvancedFunction activate();
-@Override public Object intercept(Invocation invocation);
+@Override public Object intercept(Invocation invocation) throws Throwable;
 ```
 
 ## com.mongoplus.interceptor.business.OptimisticLockerInterceptor · mongo-plus-core
 
 `import com.mongoplus.interceptor.business.OptimisticLockerInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/OptimisticLockerInterceptor.java#L42)。类型：CLASS；类型参数 ``；extends `null`；implements `AdvancedInterceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/OptimisticLockerInterceptor.java:48`。类型：CLASS；类型参数 `无`；继承或实现 `AdvancedInterceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.bulk.BulkWriteResult;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.InsertOneModel;
-import com.mongodb.client.model.UpdateManyModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongodb.client.result.UpdateResult;
-import com.mongoplus.annotation.collection.Version;
-import com.mongoplus.domain.MongoPlusException;
-import com.mongoplus.domain.OptimisticLockerException;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.enums.UpdateConditionEnum;
-import com.mongoplus.interceptor.AdvancedInterceptor;
-import com.mongoplus.interceptor.Invocation;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.mapping.FieldInformation;
-import com.mongoplus.mapping.TypeInformation;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.model.Retry;
-import com.mongoplus.model.UpdateRetryResult;
-import com.mongoplus.registry.MongoEntityMappingRegistry;
-import com.mongoplus.toolkit.BsonUtil;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
-import static com.mongoplus.enums.ExecuteMethodEnum.*;
-import static com.mongoplus.enums.UpdateConditionEnum.INC;
+import com.mongodb.bulk.BulkWriteResult;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.FindOneAndReplaceOptions;
+import com.mongodb.client.model.InsertOneModel;
+import com.mongodb.client.model.ReturnDocument;
+import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongodb.client.result.UpdateResult;
+import com.mongoplus.annotation.collection.Version;
+import com.mongoplus.domain.MongoPlusException;
+import com.mongoplus.domain.OptimisticLockerException;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.enums.UpdateConditionEnum;
+import com.mongoplus.interceptor.AdvancedInterceptor;
+import com.mongoplus.interceptor.Invocation;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.mapping.FieldInformation;
+import com.mongoplus.mapping.TypeInformation;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.model.Retry;
+import com.mongoplus.model.UpdateRetryResult;
+import com.mongoplus.registry.MongoEntityMappingRegistry;
+import com.mongoplus.toolkit.BsonUtil;
+import org.bson.BsonArray;
+import org.bson.BsonDocument;
+import org.bson.BsonInt32;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
+import static com.mongoplus.enums.ExecuteMethodEnum.*;
+import static com.mongoplus.enums.UpdateConditionEnum.INC;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1574,47 +1618,47 @@ public void setAutoInc(Integer autoInc);
 public void setVersionIsNullException(RuntimeException versionIsNullException);
 public void setUpdateFailException(RuntimeException updateFailException);
 public void enableRetry(Retry retry);
-@Override public Object intercept(Invocation invocation);
-public Object executor(Invocation invocation, boolean autoVersion);
+@Override public Object intercept(Invocation invocation) throws Throwable;
+public Object executor(Invocation invocation, boolean autoVersion) throws Throwable;
 ```
 
 ## com.mongoplus.interceptor.business.TenantInterceptor · mongo-plus-core
 
 `import com.mongoplus.interceptor.business.TenantInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/TenantInterceptor.java#L39)。类型：CLASS；类型参数 ``；extends `null`；implements `Interceptor`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/TenantInterceptor.java:39`。类型：CLASS；类型参数 `无`；继承或实现 `Interceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.CountOptions;
-import com.mongodb.client.model.DeleteManyModel;
-import com.mongodb.client.model.DeleteOneModel;
-import com.mongodb.client.model.InsertOneModel;
-import com.mongodb.client.model.ReplaceOneModel;
-import com.mongodb.client.model.UpdateManyModel;
-import com.mongodb.client.model.UpdateOneModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongoplus.aggregate.AggregateWrapper;
-import com.mongoplus.cache.codec.MapCodecCache;
-import com.mongoplus.conditions.query.QueryWrapper;
-import com.mongoplus.enums.AggregateEnum;
-import com.mongoplus.handlers.TenantHandler;
-import com.mongoplus.interceptor.Interceptor;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.model.QueryParam;
-import com.mongoplus.toolkit.BsonUtil;
-import com.mongoplus.toolkit.CollUtil;
-import org.bson.BsonDocument;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-import static com.mongoplus.enums.QueryOperatorEnum.EQ;
-import static com.mongoplus.manager.TenantManager.isTenantIgnored;
+import com.mongodb.BasicDBObject;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.CountOptions;
+import com.mongodb.client.model.DeleteManyModel;
+import com.mongodb.client.model.DeleteOneModel;
+import com.mongodb.client.model.InsertOneModel;
+import com.mongodb.client.model.ReplaceOneModel;
+import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.UpdateOneModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongoplus.aggregate.AggregateWrapper;
+import com.mongoplus.cache.codec.MapCodecCache;
+import com.mongoplus.conditions.query.QueryWrapper;
+import com.mongoplus.enums.AggregateEnum;
+import com.mongoplus.handlers.TenantHandler;
+import com.mongoplus.interceptor.Interceptor;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.model.QueryParam;
+import com.mongoplus.toolkit.BsonUtil;
+import com.mongoplus.toolkit.CollUtil;
+import org.bson.BsonDocument;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import static com.mongoplus.enums.QueryOperatorEnum.EQ;
+import static com.mongoplus.manager.TenantManager.isTenantIgnored;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1627,7 +1671,9 @@ public TenantInterceptor(TenantHandler tenantHandler);
 @Override public Bson executeRemove(Bson filter, MongoCollection<Document> collection);
 @Override public List<MutablePair<Bson, Bson>> executeUpdate(List<MutablePair<Bson, Bson>> updatePairList, MongoCollection<Document> collection);
 @Override public MutablePair<Bson, Bson> executeUpdate(MutablePair<Bson, Bson> updatePair, MongoCollection<Document> collection);
+@Override public MutablePair<Bson, Document> executeReplace(Bson filter, Document replacement, MongoCollection<Document> collection);
 @Override public QueryParam executeQuery(Bson queryBasic, BasicDBObject projectionList, BasicDBObject sortCond, MongoCollection<Document> collection);
+@Override public Bson executeDistinct(String fieldName, Bson filter, MongoCollection<Document> collection);
 @Override public List<Bson> executeAggregates(List<Bson> aggregateConditionList, MongoCollection<Document> collection);
 @Override public MutablePair<BasicDBObject, CountOptions> executeCount(BasicDBObject queryBasic, CountOptions countOptions, MongoCollection<Document> collection);
 @Override public List<WriteModel<Document>> executeBulkWrite(List<WriteModel<Document>> writeModelList, MongoCollection<Document> collection);
@@ -1637,23 +1683,23 @@ public TenantInterceptor(TenantHandler tenantHandler);
 
 `import com.mongoplus.interceptor.Interceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/Interceptor.java#L22)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/Interceptor.java:22`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.BasicDBObject;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.CountOptions;
-import com.mongodb.client.model.InsertOneModel;
-import com.mongodb.client.model.UpdateManyModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.model.QueryParam;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.List;
+import com.mongodb.BasicDBObject;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.CountOptions;
+import com.mongodb.client.model.InsertOneModel;
+import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.model.QueryParam;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.List;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1668,7 +1714,10 @@ default Bson executeRemove(Bson filter, MongoCollection<Document> collection);
 default Bson executeRemoveOne(Bson filter, MongoCollection<Document> collection);
 default List<MutablePair<Bson, Bson>> executeUpdate(List<MutablePair<Bson, Bson>> updatePairList, MongoCollection<Document> collection);
 default MutablePair<Bson, Bson> executeUpdate(MutablePair<Bson, Bson> updatePair, MongoCollection<Document> collection);
+default MutablePair<Bson, Document> executeReplace(Bson filter, Document replacement, MongoCollection<Document> collection);
+default MutablePair<Bson, Document> executeFindOneAndReplace(Bson filter, Document replacement, MongoCollection<Document> collection);
 default QueryParam executeQuery(Bson queryBasic, BasicDBObject projectionList, BasicDBObject sortCond, MongoCollection<Document> collection);
+default Bson executeDistinct(String fieldName, Bson filter, MongoCollection<Document> collection);
 default List<Bson> executeAggregates(List<Bson> aggregateConditionList, MongoCollection<Document> collection);
 default MutablePair<BasicDBObject, CountOptions> executeCount(BasicDBObject queryBasic, CountOptions countOptions, MongoCollection<Document> collection);
 default void executeEstimatedDocumentCount(MongoCollection<Document> collection);
@@ -1679,16 +1728,16 @@ default List<WriteModel<Document>> executeBulkWrite(List<WriteModel<Document>> w
 
 `import com.mongoplus.interceptor.InterceptorChain;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/InterceptorChain.java#L9)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/InterceptorChain.java:9`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1705,16 +1754,16 @@ public static void sorted();
 
 `import com.mongoplus.interceptor.Invocation;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/Invocation.java#L10)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/interceptor/Invocation.java:10`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.client.MongoCollection;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.execute.ExecutorFactory;
-import org.bson.Document;
-import java.lang.reflect.Method;
+import com.mongodb.client.MongoCollection;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.execute.ExecutorFactory;
+import org.bson.Document;
+import java.lang.reflect.Method;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1728,20 +1777,20 @@ public Object[] getArgs();
 public ExecutorFactory getExecutorFactory();
 public MongoCollection<Document> getCollection();
 public ExecuteMethodEnum getExecuteMethod();
-public Object proceed();
-public Object discontinue();
+public Object proceed() throws Throwable;
+public Object discontinue() throws Throwable;
 ```
 
 ## com.mongoplus.listener.BackupListener · mongo-plus-core
 
 `import com.mongoplus.listener.BackupListener;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/BackupListener.java#L5)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/listener/BackupListener.java:5`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import org.bson.Document;
+import org.bson.Document;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1754,21 +1803,21 @@ void export(String path, String collectionName, Document document);
 
 `import com.mongoplus.listener.BaseListener;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/BaseListener.java#L14)。类型：CLASS；类型参数 ``；extends `null`；implements `CommandListener`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/listener/BaseListener.java:14`。类型：CLASS；类型参数 `无`；继承或实现 `CommandListener`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.event.CommandFailedEvent;
-import com.mongodb.event.CommandListener;
-import com.mongodb.event.CommandStartedEvent;
-import com.mongodb.event.CommandSucceededEvent;
-import com.mongoplus.domain.MongoPlusInterceptorException;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.model.command.CommandFailed;
-import com.mongoplus.model.command.CommandStarted;
-import com.mongoplus.model.command.CommandSucceeded;
+import com.mongodb.event.CommandFailedEvent;
+import com.mongodb.event.CommandListener;
+import com.mongodb.event.CommandStartedEvent;
+import com.mongodb.event.CommandSucceededEvent;
+import com.mongoplus.domain.MongoPlusInterceptorException;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.model.command.CommandFailed;
+import com.mongoplus.model.command.CommandStarted;
+import com.mongoplus.model.command.CommandSucceeded;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1783,19 +1832,19 @@ import com.mongoplus.model.command.CommandSucceeded;
 
 `import com.mongoplus.listener.business.BlockAttackInnerListener;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/business/BlockAttackInnerListener.java#L17)。类型：CLASS；类型参数 ``；extends `null`；implements `Listener`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/listener/business/BlockAttackInnerListener.java:17`。类型：CLASS；类型参数 `无`；继承或实现 `Listener`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.cache.global.OrderCache;
-import com.mongoplus.listener.Listener;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.model.command.CommandFailed;
-import com.mongoplus.model.command.CommandStarted;
-import com.mongoplus.model.command.CommandSucceeded;
-import org.bson.BsonValue;
+import com.mongoplus.cache.global.OrderCache;
+import com.mongoplus.listener.Listener;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.model.command.CommandFailed;
+import com.mongoplus.model.command.CommandStarted;
+import com.mongoplus.model.command.CommandSucceeded;
+import org.bson.BsonValue;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1811,29 +1860,37 @@ import org.bson.BsonValue;
 
 `import com.mongoplus.listener.business.LogListener;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/business/LogListener.java#L19)。类型：CLASS；类型参数 ``；extends `null`；implements `Listener`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/listener/business/LogListener.java:29`。类型：CLASS；类型参数 `无`；继承或实现 `Listener`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.cache.global.OrderCache;
-import com.mongoplus.listener.Listener;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.model.command.CommandFailed;
-import com.mongoplus.model.command.CommandStarted;
-import com.mongoplus.model.command.CommandSucceeded;
-import com.mongoplus.toolkit.MongoCommandBuildUtils;
-import java.util.Objects;
+import com.mongodb.event.CommandStartedEvent;
+import com.mongoplus.cache.global.OrderCache;
+import com.mongoplus.convert.shell.MongoShellConverter;
+import com.mongoplus.listener.Listener;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.model.command.CommandFailed;
+import com.mongoplus.model.command.CommandStarted;
+import com.mongoplus.model.command.CommandSucceeded;
+import com.mongoplus.toolkit.StringUtils;
+import org.bson.BsonDocument;
+import org.bson.BsonValue;
+import org.bson.json.JsonMode;
+import org.bson.json.JsonWriterSettings;
+import java.util.concurrent.Executor;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
 
 ```text
-public boolean isPretty();
-public void setPretty(boolean pretty);
-public LogListener(boolean pretty);
-public LogListener();
+public LogListener(boolean shell);
+public LogListener(boolean shell, boolean async);
 @Override public void commandStarted(CommandStarted commandStarted);
 @Override public void commandSucceeded(CommandSucceeded commandSucceeded);
 @Override public void commandFailed(CommandFailed commandFailed);
@@ -1844,14 +1901,14 @@ public LogListener();
 
 `import com.mongoplus.listener.Listener;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/Listener.java#L11)。类型：INTERFACE；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/listener/Listener.java:11`。类型：INTERFACE；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.model.command.CommandFailed;
-import com.mongoplus.model.command.CommandStarted;
-import com.mongoplus.model.command.CommandSucceeded;
+import com.mongoplus.model.command.CommandFailed;
+import com.mongoplus.model.command.CommandStarted;
+import com.mongoplus.model.command.CommandSucceeded;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1867,15 +1924,15 @@ int getOrder();
 
 `import com.mongoplus.listener.MongoPlusListener;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/MongoPlusListener.java#L12)。类型：CLASS；类型参数 ``；extends `null`；implements `Listener`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/listener/MongoPlusListener.java:12`。类型：CLASS；类型参数 `无`；继承或实现 `Listener`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongoplus.cache.global.ListenerCache;
-import com.mongoplus.model.command.CommandFailed;
-import com.mongoplus.model.command.CommandStarted;
-import com.mongoplus.model.command.CommandSucceeded;
+import com.mongoplus.cache.global.ListenerCache;
+import com.mongoplus.model.command.CommandFailed;
+import com.mongoplus.model.command.CommandStarted;
+import com.mongoplus.model.command.CommandSucceeded;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1887,49 +1944,49 @@ import com.mongoplus.model.command.CommandSucceeded;
 @Override public int getOrder();
 ```
 
-## com.mongoplus.registry.ComponentRegistry · mongo-plus-core
+## com.mongoplus.registry.MongoPlusRegistry · mongo-plus-core
 
-`import com.mongoplus.registry.ComponentRegistry;`
+`import com.mongoplus.registry.MongoPlusRegistry;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/registry/ComponentRegistry.java#L9)。类型：CLASS；类型参数 ``；extends `null`；implements ``。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/registry/MongoPlusRegistry.java:9`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
 
 ```text
 @SuppressWarnings("unchecked") public static <T> T get(Class<T> clazz);
-public static <T> void register(Class<T> clazz, T instance);
-@SuppressWarnings("unchecked") public static <T> void register(T instance);
+@SuppressWarnings("unchecked") public static <T> T register(T instance);
+public static <T> T register(Class<T> clazz, T instance);
 ```
 
 ## com.mongoplus.interceptor.SensitiveWordInterceptor · mongo-plus-sensitive-word
 
 `import com.mongoplus.interceptor.SensitiveWordInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-sensitive-word/src/main/java/com/mongoplus/interceptor/SensitiveWordInterceptor.java#L21)。类型：CLASS；类型参数 ``；extends `null`；implements `Interceptor`。
+声明 `mongo-plus-sensitive-word/src/main/java/com/mongoplus/interceptor/SensitiveWordInterceptor.java:21`。类型：CLASS；类型参数 `无`；继承或实现 `Interceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.InsertOneModel;
-import com.mongodb.client.model.UpdateManyModel;
-import com.mongodb.client.model.WriteModel;
-import com.mongoplus.cache.codec.MapCodecCache;
-import com.mongoplus.domain.MongoPlusException;
-import com.mongoplus.manager.SensitiveWordManager;
-import com.mongoplus.model.MutablePair;
-import com.mongoplus.registry.HandlerRegistry;
-import org.bson.BsonDocument;
-import org.bson.Document;
-import org.bson.conversions.Bson;
-import java.util.List;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.InsertOneModel;
+import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.WriteModel;
+import com.mongoplus.cache.codec.MapCodecCache;
+import com.mongoplus.domain.MongoPlusException;
+import com.mongoplus.manager.SensitiveWordManager;
+import com.mongoplus.model.MutablePair;
+import com.mongoplus.registry.HandlerRegistry;
+import org.bson.BsonDocument;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import java.util.List;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1947,37 +2004,37 @@ public SensitiveWordInterceptor();
 
 `import com.mongoplus.interceptor.DataSourceShardingInterceptor;`
 
-[声明源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-sharding/src/main/java/com/mongoplus/interceptor/DataSourceShardingInterceptor.java#L36)。类型：CLASS；类型参数 ``；extends `null`；implements `Interceptor, AdvancedInterceptor`。
+声明 `mongo-plus-sharding/src/main/java/com/mongoplus/interceptor/DataSourceShardingInterceptor.java:36`。类型：CLASS；类型参数 `无`；继承或实现 `Interceptor, AdvancedInterceptor`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
-import com.mongodb.MongoNamespace;
-import com.mongodb.client.ClientSession;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoCollection;
-import com.mongoplus.cache.global.DataSourceNameCache;
-import com.mongoplus.context.MongoTransactionContext;
-import com.mongoplus.context.MongoTransactionStatus;
-import com.mongoplus.context.ShardingTransactionContext;
-import com.mongoplus.enums.ExecuteMethodEnum;
-import com.mongoplus.execute.instance.DefaultExecute;
-import com.mongoplus.logging.Log;
-import com.mongoplus.logging.LogFactory;
-import com.mongoplus.manager.MongoPlusClient;
-import com.mongoplus.manager.MongoTransactionalManager;
-import com.mongoplus.model.BaseProperty;
-import com.mongoplus.sharding.AbstractDataSourceShardingHandler;
-import com.mongoplus.sharding.DataSourceShardingHandler;
-import com.mongoplus.sharding.DataSourceShardingStrategy;
-import com.mongoplus.toolkit.CollUtil;
-import com.mongoplus.toolkit.StringUtils;
-import org.bson.Document;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
+import com.mongodb.MongoNamespace;
+import com.mongodb.client.ClientSession;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoCollection;
+import com.mongoplus.cache.global.DataSourceNameCache;
+import com.mongoplus.context.MongoTransactionContext;
+import com.mongoplus.context.MongoTransactionStatus;
+import com.mongoplus.context.ShardingTransactionContext;
+import com.mongoplus.enums.ExecuteMethodEnum;
+import com.mongoplus.execute.instance.DefaultExecute;
+import com.mongoplus.logging.Log;
+import com.mongoplus.logging.LogFactory;
+import com.mongoplus.manager.MongoPlusClient;
+import com.mongoplus.manager.MongoTransactionalManager;
+import com.mongoplus.model.BaseProperty;
+import com.mongoplus.sharding.AbstractDataSourceShardingHandler;
+import com.mongoplus.sharding.DataSourceShardingHandler;
+import com.mongoplus.sharding.DataSourceShardingStrategy;
+import com.mongoplus.toolkit.CollUtil;
+import com.mongoplus.toolkit.StringUtils;
+import org.bson.Document;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
@@ -1987,6 +2044,6 @@ public DataSourceShardingInterceptor(MongoPlusClient mongoPlusClient);
 public DataSourceShardingInterceptor(MongoPlusClient mongoPlusClient, AbstractDataSourceShardingHandler dataSourceShardingHandler);
 @Override public int order();
 @Override public void beforeExecute(ExecuteMethodEnum executeMethodEnum, Object[] source, MongoCollection<Document> collection);
-@Override public Object intercept(Invocation invocation);
+@Override public Object intercept(Invocation invocation) throws Throwable;
 @Override public void afterExecute(ExecuteMethodEnum executeMethodEnum, Object[] source, Object result, MongoCollection<Document> collection);
 ```

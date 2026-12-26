@@ -17,5 +17,6 @@ for path in S.rglob('*.md'):
             anchors={anchor(h) for h in re.findall(r'^#{1,6}\s+(.+?)\s*#*$',resolved.read_text(encoding='utf8'),re.M)}
             if fragment not in anchors:errors.append(str(path.relative_to(S))+' -> '+dest)
 result={'links':count,'errors':errors,'status':'PASS' if not errors else 'FAIL'}
+(S/'validation').mkdir(exist_ok=True)
 (S/'validation/final-links.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8');print(json.dumps(result,ensure_ascii=False))
 raise SystemExit(int(bool(errors)))

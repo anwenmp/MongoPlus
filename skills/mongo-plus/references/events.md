@@ -58,7 +58,11 @@ class OrderChanges {
 
 在同一 MySQL 事务内写业务行、去重事件和消费位点，提交后才推进内存游标；提交结果不确定时允许重放。按源顺序处理同一文档，多个 worker 需协调位点。空位点默认从现在开始，历史数据要有与增量流衔接的初始快照、水位与对账。遇到 token 过期、流失效或不可恢复的 schema 变化，进入补数/重建流程。这里能设计最终一致性；MongoPlus 单库事务不提供 MongoDB 与 MySQL 同时提交。验收要断网重连、重复投递、删除、消费崩溃恢复并比较两库内容。
 
-依据 · [Listener](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/Listener.java) · [BaseListener](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/listener/BaseListener.java) · [CommandFailed](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/model/command/CommandFailed.java) · [DataChangeRecorderInnerInterceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DataChangeRecorderInnerInterceptor.java) · [AsyncMultipleWriteInterceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/AsyncMultipleWriteInterceptor.java) · [MongoMapper](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/mapper/MongoMapper.java) · [官方命令监听器](https://mongoplus.com/docs/listener.html) · [MongoDB Change Streams](https://www.mongodb.com/docs/manual/changeStreams/)
+依据 · `Listener` · `BaseListener` · `CommandFailed` · `DataChangeRecorderInnerInterceptor` · `AsyncMultipleWriteInterceptor` · `MongoMapper` · [官方命令监听器](https://mongoplus.com/docs/listener.html) · [MongoDB Change Streams](https://www.mongodb.com/docs/manual/changeStreams/)
+## 命令日志和实际 BSON
+
+Spring Boot 先按[日志配置](configuration.md)启用 DEBUG。`LogListener(shell, async)` 在异步模式下复制命令文档。只想格式化已捕获的命令，可用 `MongoShellConverter.toShell(commandName, databaseName, command)`，最后一个参数为 `BsonDocument`。排查条件转换时以 `CommandStartedEvent.getCommand()` 为准。日志格式化与执行结果分开检查。
+
 <!-- COMPLETE_COVERAGE -->
 ## 框架自带记录与异步镜像
 

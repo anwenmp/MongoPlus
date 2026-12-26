@@ -1,5 +1,5 @@
 """Generate complete annotation records from current AST, with reviewed usage metadata."""
-from build_inventory import S, R, T, A, HEAD, write, source
+from build_inventory import T, A, write, source
 import re
 def unescape(s):return re.sub(r'\\u([0-9a-fA-F]{4})',lambda m:chr(int(m[1],16)),s)
 def clean(s):
@@ -38,8 +38,8 @@ M={
 'MongoReadPreference':('配置事务读取偏好，供MongoTransactional.preference消费','当前MongoTransactionalManager读取preference数组第一项','虽然Target是METHOD，未发现独立方法切面；不提供单独标注即可路由读请求的示例；多项不表示多个偏好同时生效','class MongoReadPreferenceExample { @MongoTransactional(preference={@MongoReadPreference(preferenceEnum=ReadPreferenceEnum.PRIMARY)}) public void save(){} }'),
 'IgnoreTenant':('在方法代理边界暂时忽略租户过滤','已注册TenantInterceptor及相应容器TenantAspect','仅METHOD，不支持类；仅可信内部方法使用；嵌套上下文与异步恢复需验证，Solon额外核对绑定','class IgnoreTenantExample { @IgnoreTenant public void maintenance(){} }'),
 'IgnoreLogic':('方法或类型上请求忽略逻辑删除条件','配置逻辑删除并使相应AOP切面生效','包名annotation.logice；各执行分支是否消费忽略标志需核验；不保证所有update/bulk路径相同','@IgnoreLogic class IgnoreLogicExample { public void maintenance(){} }'),
-'Mongo':('标记需创建MongoMapper代理的接口','Boot扫描/工厂，Solon带@Inject接口注入','不是Spring Data @Document或MyBatis @Mapper；继承MongoMapper<T>并正确解析泛型','@Mongo interface MongoExample extends com.mongoplus.mapper.MongoMapper<MongoExample.Entity> { class Entity {} }'),
-'MongoMapperScan':('为Boot应用扫描MongoMapper接口并注册FactoryBean','引入对应Boot3或Boot4 Starter，配置扫描包','两个模块提供同FQCN，不能同时依赖；Solon无此扫描注解契约','@MongoMapperScan("example.mapper") class MongoMapperScanExample {}'),
+'Mongo':('标记需创建MongoMapper代理的接口','Boot 的 @Mongo 由 mongo-plus-boot 提供，配合 @MongoMapperScan。Solon 插件另有同包名的 @Mongo，使用 @Inject 注入','不是Spring Data @Document或MyBatis @Mapper；继承MongoMapper<T>并正确解析泛型','@Mongo interface MongoExample extends com.mongoplus.mapper.MongoMapper<MongoExample.Entity> { class Entity {} }'),
+'MongoMapperScan':('为Boot应用扫描MongoMapper接口并注册FactoryBean','引入对应Boot3或Boot4 Starter，配置扫描包','声明来自公共 mongo-plus-boot 模块，Boot 3 和 4 选对应的 Starter。Solon 由插件处理注入','@MongoMapperScan("example.mapper") class MongoMapperScanExample {}'),
 'MongoIndex':('字段普通索引，支持唯一、稀疏、TTL、partial及方向','auto-create-index与实体扫描，或手工Index API','expireAfterSeconds=-1表示未设置；expireAfter表达式需核实解析；TTL要核对实际日期类型及异步过期','class MongoIndexExample { @MongoIndex(name="email_unique", unique=true) String email; }'),
 'MongoCompoundIndex':('以JSON键定义复合索引及选项，可重复','实体扫描与自动索引，或Resolver生成模型后创建','value必填；JSON顺序影响键顺序；不要推断lambda字段映射规则',r'@MongoCompoundIndex(value="{\"tenant\":1,\"created_at\":-1}", name="tenant_time") class MongoCompoundIndexExample {}'),
 'MongoCompoundIndexes':('复合索引可重复容器','与MongoCompoundIndex相同','容器不是新索引类型；每个子项仍需合法键定义',r'@MongoCompoundIndexes({@MongoCompoundIndex("{\"a\":1}"),@MongoCompoundIndex("{\"b\":1}")}) class MongoCompoundIndexesExample {}'),
@@ -49,7 +49,7 @@ M={
 'MongoIndexDs':('指定自动索引目标数据源','实体扫描且目标数据源已注册','仅索引DDL目标；不替代MongoDs请求路由','@MongoIndexDs(dataSource="archive") class MongoIndexDsExample {}'),
 'MongoSearchIndex':('普通Search索引配置，可多次声明','Resolver/SearchParse及自动索引扫描；支持Search的部署','默认dynamic=false；静态字段或dynamic需明确；名称与Vector共享同一集合命名空间；创建是异步','@MongoSearchIndex(name="articles", fields={@MongoSearchField(fieldName="title")}) class MongoSearchIndexExample {}'),
 'MongoSearchIndexes':('多Search索引容器','与MongoSearchIndex相同','索引名不能重复；隔离字段/分析器/排序等各自配置','@MongoSearchIndexes({@MongoSearchIndex(name="a",dynamic=true),@MongoSearchIndex(name="b",dynamic=true)}) class MongoSearchIndexesExample {}'),
-'MongoSearchField':('Search静态字段映射及类型专属选项，可重复','SearchParse读取字段或MongoSearchIndex.fields','默认STRING不按Java类型推断；多索引需name；嵌套用fields JSON，不把点路径当嵌套映射；dimensions已弃用，见完整属性表','@MongoSearchIndex(name="articles") class MongoSearchFieldExample { @MongoSearchField String title; }'),
+'MongoSearchField':('Search静态字段映射及类型专属选项，可重复','SearchParse读取字段或MongoSearchIndex.fields','默认 STRING。显式配置 ignoreAbove 时只接受正整数，默认 -1 表示省略。多索引需指定 name，嵌套用 fields JSON。dimensions 已弃用','@MongoSearchIndex(name="articles") class MongoSearchFieldExample { @MongoSearchField String title; }'),
 'MongoSearchFields':('多Search字段映射容器','与MongoSearchField相同','同一字段可多类型；排除映射不能与其他类型混用；读取需getAnnotationsByType','@MongoSearchIndex(name="articles") class MongoSearchFieldsExample { @MongoSearchFields({@MongoSearchField(type=SearchFieldType.STRING),@MongoSearchField(type=SearchFieldType.TOKEN)}) String title; }'),
 'MongoSearchSort':('Search索引预排序字段，可重复','嵌入MongoSearchIndex.sort或字段；按name归属','不替代静态字段映射；重复路径与priority顺序需核对；高级功能依部署','@MongoSearchIndex(name="articles",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)},sort={@MongoSearchSort(fieldName="title")}) class MongoSearchSortExample {}'),
 'MongoSearchSorts':('多Search预排序配置容器','字段配置按索引名分组','同一索引不允许重复排序同一路径','@MongoSearchIndexes({@MongoSearchIndex(name="a",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)}),@MongoSearchIndex(name="b",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)})}) class MongoSearchSortsExample { @MongoSearchSorts({@MongoSearchSort(name="a"),@MongoSearchSort(name="b")}) String title; }'),
@@ -64,7 +64,8 @@ M={
 }
 TOP={'mapping':'mapping','field-processing':'field-security','routing-isolation':'transactions-routing','indexes':'indexes','search':'search-vector','vector':'search-vector','integration':'integration'}
 GROUP={}
-all_imports=set();all_classes=[]
+if set(M) != {a['simpleName'] for a in A}:
+    raise ValueError('Review missing or stale annotation descriptions')
 for name in sorted({a['simpleName'] for a in A}):
     t=next(t for t in T if t['simpleName']==name and t['kind']=='ANNOTATION_TYPE')
     purpose,activation,pitfalls,decl=M[name]
@@ -80,8 +81,6 @@ for name in sorted({a['simpleName'] for a in A}):
         hits=[x for x in T if x['simpleName']==token and x['kind']=='ENUM']
         if hits:imports.add(hits[0]['name'])
     code='\n'.join('import '+x+';' for x in sorted(imports))+'\n\n'+decl+'\n'
-    all_imports.update(imports);all_classes.append(name+'Example')
-    write(f'validation/examples/annotations/{name}Example.java',code)
     group=next(a['document'].split('/')[1].split('.')[0] for a in A if a['simpleName']==name)
     declarations=[x for x in T if x['name']==t['name'] and x['kind']=='ANNOTATION_TYPE']
     attrs='| 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |\n|---|---|---|---|\n'
@@ -93,10 +92,22 @@ for name in sorted({a['simpleName'] for a in A}):
     if not t['methods']:attrs='无成员属性（标记注解）。\n'
     target=next((x for x in t['annotations'] if x.startswith('@Target')),'未声明Target')
     repeat=next((x for x in t['annotations'] if x.startswith('@Repeatable')),'不可重复（未声明Repeatable）')
-    sec=f'\n## {name}\n\n`import {t["name"]};`\n\n- 作用域：`{target}`；保留策略：RUNTIME；{repeat}。\n- 实际用途：{purpose}。\n- 生效条件：{activation}。\n- 限制与常见错误：{pitfalls}。\n- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。\n\n{attrs}\n```java\n{code}```\n\n依据：'+ '；'.join(f'[{x["module"]}源码]({source(x)})' for x in declarations)+f'。后续实现与注册见[专题](../references/{TOP[group]}.md)。\n'
+    sec=f'\n## {name}\n\n`import {t["name"]};`\n\n- 作用域：`{target}`；保留策略：RUNTIME；{repeat}。\n- 实际用途：{purpose}。\n- 生效条件：{activation}。\n- 限制与常见错误：{pitfalls}。\n- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。\n\n{attrs}\n```java\n{code}```\n\n依据：'+ '；'.join(source(x) for x in declarations)+f'。后续实现与注册见[专题](../references/{TOP[group]}.md)。\n'
     GROUP.setdefault(group,[]).append(sec)
-write('validation/examples/AnnotationExamples.java','/** Names of independently compiled public annotation fixtures. */\npublic final class AnnotationExamples { public static final String[] TYPES = {'+','.join('"'+x+'"' for x in all_classes)+'}; }\n')
 for group,sections in GROUP.items():
     write(f'annotations/{group}.md',f'# 注解：{group}\n\n[完整目录](index.md)。各属性来自本次JDK AST解析，`必填`表示没有Java默认值。源码说明与运行状态分开记录。\n\n本页：'+ '、'.join(re.search(r'## (\w+)',s)[1] for s in sections)+'。\n'+''.join(sections))
-write('annotations/index.md','# 全部公开注解目录\n\n当前源码定义 **43种完整类名、44处声明**；两套Starter的MongoMapperScan同名。全部盘点，无遗漏、无按业务频率排除项。容器和`@Target({})`嵌套配置也列入，不能直接标类/字段的限制逐项记录。完整可核对矩阵见[注解覆盖审计](../audit/annotation-matrix.md)。\n\n| 注解 | 完整import | 模块 | 记录 | 示例 |\n|---|---|---|---|---|\n'+''.join(f'| @{name} | `{next(a["name"] for a in A if a["simpleName"]==name)}` | {", ".join(a["module"] for a in A if a["simpleName"]==name)} | [属性/注册/限制]({next(a["document"].split("/",1)[1] for a in A if a["simpleName"]==name)}) | 同一记录中的最小声明；[编译源](../validation/examples/AnnotationExamples.java) |\n' for name in sorted(M))+'\n特别状态：`MongoSearchField.dimensions`已弃用；`MongoReadPreference`未确认独立方法注解的消费契约，确认消费位置为事务注解的preference；`NonNull/Nullable`是类型提示，不执行非空校验。\n')
-print('Generated records for',len(M),'unique annotations')
+index = f"""# 公开注解目录
+
+{len(M)} 种注解，{len(A)} 处声明。Boot 与 Solon 的 `@Mongo` 位于不同模块，`@MongoMapperScan` 来自公共 Boot 模块。每项都包含默认值和可独立编译的声明示例。标有 `@Target({{}})` 的注解只能作为其他注解的成员使用。
+
+| 注解 | 完整类名 | 模块 | 详情 |
+|---|---|---|---|
+"""
+for name in sorted(M):
+    entries = [a for a in A if a['simpleName'] == name]
+    module_names = ', '.join(a['module'] for a in entries)
+    target = entries[0]['document'].split('/',1)[1]
+    index += f"| @{name} | `{entries[0]['name']}` | {module_names} | [属性、注册和示例]({target}) |\n"
+write('annotations/index.md', index + """
+`MongoSearchField.dimensions` 已弃用。事务的读取偏好见 `MongoTransactional.preference`。单独在方法上使用 `@MongoReadPreference` 的路由行为尚未确认。`NonNull` 和 `Nullable` 只提供类型提示。
+""")

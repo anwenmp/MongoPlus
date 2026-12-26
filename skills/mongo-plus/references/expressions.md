@@ -22,17 +22,25 @@
 import com.mongoplus.aggregate.AggregateWrapper;
 import com.mongoplus.aggregate.pipeline.AggregateOperator;
 import org.bson.Document;
+import com.mongoplus.function.FieldChain;
 
 class PriceExpression {
+    static class Budget {
+        int budget, spent;
+        public int getBudget() { return budget; }
+        public int getSpent() { return spent; }
+    }
     static AggregateWrapper projection() {
         return new AggregateWrapper().project(new Document("_id",0)
-            .append("remaining",AggregateOperator.subtract("$budget","$spent"))
+            .append("remaining",AggregateOperator.subtract(
+                FieldChain.of(Budget::getBudget).buildOption(),
+                FieldChain.of(Budget::getSpent).buildOption()))
             .append("label",AggregateOperator.literal("$literal-label")));
     }
 }
 ```
 
-每次实验记录完整父阶段、表达式输入类型、实际pipeline、原生aggregate和完整结果。不能因为Bson编码成功就断言任意Java值均有codec或服务端类型合法。所有未独立执行的重载维持`CONTRACT_UNRESOLVED`；当前示例验证范围见[报告](../audit/coverage-report.md)。
+每次实验记录完整父阶段、表达式输入类型、实际pipeline、原生aggregate和完整结果。不能因为Bson编码成功就断言任意Java值均有codec或服务端类型合法。未执行的重载标 `NOT_RUN`，仍有歧义的契约标 `CONTRACT_UNRESOLVED`。示例验证范围见[验证说明](verification.md)。
 
 <!-- CAPABILITY_ROWS -->
 ## 对应盘点项

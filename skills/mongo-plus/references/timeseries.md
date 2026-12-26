@@ -6,7 +6,7 @@
 
 流程会先listCollections(type=timeseries)，已有同名时序集合则返回；已有普通集合不会迁移为时序集合。createCollection当前捕获MongoCommandException，所以“方法未抛异常”不能证明DDL成功，必须独立列举集合选项并插入/读取合法BSON Date样本。测试过期要考虑服务端后台清理延迟，不能假定到秒立即删除。
 
-DDL、时间字段类型、metaField、bucket配置、保留期分别验证；运行记录见[验收报告](../audit/coverage-report.md)。与一般TTL索引区分见[索引](indexes.md)。
+DDL、时间字段类型、metaField、bucket配置、保留期分别验证；运行范围见[验证说明](verification.md)。与一般TTL索引区分见[索引](indexes.md)。
 
 <!-- CAPABILITY_ROWS -->
 ## 对应盘点项

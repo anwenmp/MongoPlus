@@ -1,7 +1,7 @@
 interface:
   display_name: "MongoPlus"
-  short_description: "MongoPlus Java ¿ª·¢¡¢API ²éÑ¯ÓëÊı¾İ¿â¹¦ÄÜÊµÏÖ"
-  default_prompt: "Ê¹ÓÃ $mongoplus£¬¸ù¾İµ±Ç°ÏîÄ¿Êµ¼ÊÒÀÀµºÍ¹«¿ª API£¬ÊµÏÖÎÒµÄ MongoDB ÒµÎñĞèÇó£¬²¢ÑéÖ¤´úÂëÕıÈ·ĞÔ¡£"
+  short_description: "MongoPlus 2.2.0 æ–‡æ¡£é—®ç­”ã€Lambda æ¡ä»¶æ„é€ ä¸ Java æ•°æ®è®¿é—®å¼€å‘"
+  default_prompt: "ä½¿ç”¨ $mongoplus æŒ‰é¡¹ç›®ç‰ˆæœ¬å’Œå®é™… Mapper ç±»å‹ç¼–å†™ç¤ºä¾‹ï¼Œä¼˜å…ˆä½¿ç”¨å®ä½“æ–¹æ³•å¼•ç”¨å’Œ Wrapper ä¸“ç”¨æ–¹æ³•ã€‚"
 
 policy:
   allow_implicit_invocation: true

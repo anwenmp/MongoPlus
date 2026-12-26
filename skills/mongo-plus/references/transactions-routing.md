@@ -23,6 +23,12 @@ class OrderTransaction<T> {
 
 通过容器代理调用 public 方法；同类自调用、异步线程或另一个客户端受不同上下文管理。MongoPlus 也提供方法注解 `@MongoTransactional`，按所用 Starter 的切面和 rollback 配置核验，不要叠加两个事务入口。验证时让第二次写失败，用独立客户端检查提交前、提交后、异常回滚后的两集合。单文档条件更新通常已满足原子性；多库、消息和 HTTP 副作用分别设计一致性。
 
+## @MongoTransactional 和 Spring 的 @Transactional 怎么选
+
+- Boot 3 和 4 共用 `mongo-plus-boot` 的事务切面。使用 `com.mongoplus.annotation.transactional.MongoTransactional` 时，通过另一个 Bean 调用被代理的业务方法。切面优先检查 `rollbackFor`，再检查 `noRollbackFor`，均未命中时回滚。同类内部直接调用会绕过代理。
+- 使用 Spring 的 `@Transactional` 时，按上例打开 `mongo-plus.spring.transaction`。公共自动配置按名称检查已有的 `mongoPlusTransactionalManager`。应用同时使用 JDBC 时明确指定事务管理器。
+- Spring 加入已有的 Core 事务时，参与者的回滚会标记 `MongoTransactionStatus`。即使外层捕获了异常，也要检查 rollback-only 标志。Core 到达最外层提交时遇到这个标志会中止活动事务并抛出 `MongoPlusException`。不要在内层手动提交或关闭共享会话。独立事务和挂起恢复要按实际传播方式测试。
+
 ## 数据分布在哪
 
 “读归档数据源”“订单按业务单元分别落集合。” 前者切换 MongoClient，后者改变物理集合。声明式数据源用 `@MongoDs("archive")` 标在受代理方法或类型上；`DataSourceHandler.getDataSource(String)` 可解析注解中的路由键。配置中先定义目标数据源，再检查方法执行线程的实际 database/collection。
@@ -40,7 +46,7 @@ class OrderRouting {
 
 在目标 Starter 中把 `CollectionNameHandler` 注册为 Bean；`DynamicCollectionNameInterceptor` 把底层操作的集合换为返回名称。按日期分表时，读、更新和删除要能找到原分区；仅按当前日期路由会漏掉旧文档。若需求是按操作类型分发到多个数据源，另核对可选 mongo-plus-sharding 模块的 DataSourceShardingHandler 与业务分片策略；多源分发的结果和提交边界需单独验证。动态集合与 `lookup.from`、索引初始化分别解析，显式检查外表和每个物理分区的索引。数据源切换也不能自动跨线程传播或实现跨集群事务。对复杂嵌套切换核验还原行为；手动 `changeDataSource` 的调用方负责清理上下文。
 
-依据 · [MongoTransactionManagerAutoConfiguration](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-boot-starter/src/main/java/com/mongoplus/transactional/MongoTransactionManagerAutoConfiguration.java) · [MongoPlusTransactionalManager](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-boot-starter/src/main/java/com/mongoplus/transactional/MongoPlusTransactionalManager.java) · [MongoTransactional](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/transactional/MongoTransactional.java) · [MongoDataSourceAspect](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-boot-starter/src/main/java/com/mongoplus/datasource/MongoDataSourceAspect.java) · [CollectionNameHandler](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/handlers/CollectionNameHandler.java) · [DynamicCollectionNameInterceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/business/DynamicCollectionNameInterceptor.java) · [DataSourceManager](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/manager/DataSourceManager.java) · [官方事务](https://mongoplus.com/docs/transactional.html) · [官方动态数据源](https://mongoplus.com/docs/dataSource.html)
+依据 · `MongoTransactionManagerAutoConfiguration` · `MongoPlusTransactionalManager` · `MongoTransactional` · `MongoDataSourceAspect` · `CollectionNameHandler` · `DynamicCollectionNameInterceptor` · `DataSourceManager` · [官方事务](https://mongoplus.com/docs/transactional.html) · [官方动态数据源](https://mongoplus.com/docs/dataSource.html)
 <!-- COMPLETE_COVERAGE -->
 ## 完整数据源与事务选型
 
@@ -70,5 +76,6 @@ Core编程式优先使用已管理事务上下文的MongoTransactionalManager。
 - **C076 编程式MongoDB事务**：`MongoTransactionalOperate`, `MongoTransactionalManager`。
 - **C077 Spring事务与传播**：`MongoPlusTransactionalManager`, `MongoTransactionalAspect`。
 - **C078 事务读偏好与选项**：`MongoTransactionalManager#startTransaction`。
+- **C107 Spring 与 Core 共用事务及回滚标记**：`MongoTransactionManagerAutoConfiguration`, `MongoTransactionStatus#setRollbackOnly`。
 
 源码位置和注册/限制见[能力矩阵](../capabilities.md)；精确重载见[分族签名](api/index.md)；未逐一运行的重载保持UNVERIFIED。

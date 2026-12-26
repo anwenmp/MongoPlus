@@ -16,7 +16,7 @@
 
 配置加密是另一个机制：Starter的`EncryptionPostProcessor`检测`${ENC:...}`，从`mpw.key`读取AES密钥并包装OriginTrackedMapPropertySource；不是字段加密注解的运行阶段。见[配置专题](configuration.md)。
 
-依据：EncryptFieldHandler、FieldEncryptApply、EncryptorUtil、DesensitizationHandlerApply、EncryptionPostProcessor；源码定位在[公开类型矩阵](../audit/public-types.md)。运行状态独立列入[验收报告](../audit/coverage-report.md)。
+依据：EncryptFieldHandler、FieldEncryptApply、EncryptorUtil、DesensitizationHandlerApply、EncryptionPostProcessor；源码定位在[公开类型矩阵](../audit/public-types.md)。运行范围见[验证说明](verification.md)。
 
 <!-- CAPABILITY_ROWS -->
 ## 对应盘点项

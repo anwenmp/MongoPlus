@@ -10,7 +10,7 @@
 | 切导出源/批量大小 | setDataSourceName / setLimit | 数据源需注册；核对排序和并发写下分页一致性 |
 | 恢复 | imports(String path) | 当前只有文件路径入口，读取本框架导出的ZIP；无InputStream重载 |
 | 导出回调 | BackupListener.export | 备份生命周期回调，不是数据库变更流 |
-| 大文件上传 | GridFSBucketManager.create(database,bucket).upload(...) | 依赖ComponentRegistry中MongoPlusClient；返回ObjectId |
+| 大文件上传 | GridFSBucketManager.create(database,bucket).upload(...) | 依赖MongoPlusRegistry中MongoPlusClient；返回ObjectId |
 | 下载/查文件 | getGridFSBucket()后使用Driver | 框架未提供完整下载包装，说明Driver边界与关闭责任 |
 
 ```java

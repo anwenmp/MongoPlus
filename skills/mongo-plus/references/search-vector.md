@@ -17,19 +17,26 @@
 | 多向量索引/嵌套根/存储源 | MongoVectorIndex(es)、nestedRoot、StoredSource | 同一集合Search/Vector名称共享空间 |
 | 自动创建 | auto-create-index、实体扫描，或AutoUtil.autoCreateIndexes | Resolver先完成本地解析，远端DDL不具备跨索引原子性 |
 
+`@MongoSearchField(ignoreAbove = 256)` 给 string 字段指定最大索引长度。默认 -1 省略该选项，手动指定需用正整数。服务端是否执行这一阈值需要用目标部署上的长短文本实测，不能只检查索引定义。
+
 `Resolver.resolve`产生普通IndexModel和SearchIndexModel；SearchParse与VectorParse是配置解析入口，不是检索结果API。自动流程的SearchIndexCreator是package-private内部实现，不向用户推荐直接调用。它列举现有索引、比较同名类型/定义/状态，仅创建缺失索引，不自动更新、删除或修复冲突。列举和创建之间存在并发窗口。请求受理后不等待READY，不保证立即可查询。
 
-Search/Vector查询可通过MongoPlus聚合`custom(Bson)`注入完整阶段，再经Mapper执行与映射；框架没有生成embedding的公开服务。维度必须与模型输出一致。下面给出可编译构造形状，运行必须先有支持的部署和就绪索引：
+2.2.0 没有对应的 `$vectorSearch` 专用阶段方法。此时用 `AggregateWrapper.custom(Bson)` 传入完整阶段，再经Mapper执行与映射；框架没有生成embedding的公开服务。维度必须与模型输出一致。下面给出可编译构造形状，运行必须先有支持的部署和就绪索引：
 
 ```java
 import com.mongoplus.aggregate.AggregateWrapper;
 import org.bson.Document;
+import com.mongoplus.function.FieldChain;
 import java.util.Arrays;
 
 class SemanticLookup {
+    static class Product {
+        double[] embedding;
+        public double[] getEmbedding() { return embedding; }
+    }
     static AggregateWrapper pipeline() {
         Document body = new Document("index", "catalog_vec")
-            .append("path", "embedding").append("queryVector", Arrays.asList(0.1,0.2,0.3))
+            .append("path", FieldChain.of(Product::getEmbedding).build()).append("queryVector", Arrays.asList(0.1,0.2,0.3))
             .append("numCandidates", 30).append("limit", 3);
         return new AggregateWrapper().custom(new Document("$vectorSearch", body));
     }

@@ -10,7 +10,9 @@ import com.mongoplus.enums.ExecuteMethodEnum;
 import com.mongoplus.interceptor.Interceptor;
 import com.mongoplus.model.QueryParam;
 import com.mongoplus.model.MutablePair;
-import com.mongoplus.toolkit.Filters;
+import com.mongoplus.conditions.query.QueryWrapper;
+import com.mongoplus.annotation.collection.CollectionField;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -34,9 +36,16 @@ class DepartmentReads implements Interceptor {
         UpdateOptions options = (UpdateOptions) args[1];
         if (options != null && options.isUpsert()) throw new SecurityException("Upsert denied");
     }
+    static class Order {
+        @CollectionField("department_id") String departmentId;
+        public String getDepartmentId() { return departmentId; }
+    }
     private Bson restricted(Bson original) {
-        Bson scope = Filters.in("department_id", Objects.requireNonNull(allowed.get()));
-        return original == null ? scope : Filters.and(original, scope);
+        Collection<String> departments = Objects.requireNonNull(allowed.get());
+        if (departments.isEmpty()) throw new SecurityException("No visible departments");
+        Bson scope = new QueryWrapper<Order>().in(Order::getDepartmentId, departments)
+            .buildCondition().getCondition();
+        return original == null ? scope : new Document("$and", Arrays.asList(original, scope));
     }
     public QueryParam executeQuery(Bson original, BasicDBObject projection,
                                    BasicDBObject sort, MongoCollection<Document> c) {
@@ -55,18 +64,20 @@ class DepartmentReads implements Interceptor {
 }
 ```
 
-把实例注册为 Starter 的 `Interceptor` Bean。权限集合为空时 `$in:[]` 不命中任何行；缺失身份应拒绝。若路由也会改集合名，同时核验原始与最终 namespace。原生 Driver、不经过 MongoPlus 的服务以及其他客户端需要自己的访问控制。
+把实例注册为 Starter 的 `Interceptor` Bean。示例在部门列表为空时直接拒绝。已进入拦截器的原条件是 BSON，使用 `$and` 保留其原有结构。若路由也会改集合名，同时核验原始与最终 namespace。原生 Driver、不经过 MongoPlus 的服务以及其他客户端需要自己的访问控制。
 
 | 要开放的入口 | 应实现和验证的边界 |
 |---|---|
 | 分页、计数 | `executeCount(BasicDBObject, CountOptions, MongoCollection<Document>)` 使用相同范围，保留 options；在没有租户或逻辑删除等限制时，空 Wrapper 可能转到 estimatedDocumentCount，无法追加过滤条件。拒绝该入口，或由服务显式提供受信范围以走准确计数 |
 | 更新、删除 | `executeUpdate` 单个/列表 `MutablePair<Bson,Bson>` 的 left 是过滤，right 是更新；同样处理 `executeRemove`、`executeRemoveOne` 并验证实际执行策略；限制写入对归属字段的修改 |
+| 去重 | 单独检查 `executeDistinct(fieldName, filter, collection)`，限制读取范围和允许去重的字段 |
+| 替换整条文档 | `executeFindOneAndReplace` 默认委托 `executeReplace`。检查两条路径，既限定原记录范围，也校验替换文档的归属字段 |
 | 插入、批写 | 为每条写入设置或校验可信归属，逐个检查 bulk model 以及替换、upsert；缺少覆盖的操作保持拒绝 |
 | 聚合、关联 | `executeAggregates(List<Bson>, MongoCollection<Document>)` 约束主集合，显式约束子管道和外表；直接在第一个阶段前追加过滤可能破坏有首阶段要求的算子 |
 
 需要环绕执行、控制返回或短路时评估 `AdvancedInterceptor.intercept(Invocation) throws Throwable`，正常路径调用一次 `invocation.proceed()` 并返回结果。普通拦截器的成功回调不足以证明事务提交。测试至少包括同部门命中、伪造另一个部门、空权限、计数/分页和每条允许的写路径；不要用一次 `list` 通过来推断完整授权。
 
-依据 · [Interceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/Interceptor.java) · [AdvancedInterceptor](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/AdvancedInterceptor.java) · [Invocation](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/interceptor/Invocation.java) · [QueryExecutorStrategy](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/strategy/executor/impl/QueryExecutorStrategy.java) · [CountExecutorStrategy](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-core/src/main/java/com/mongoplus/strategy/executor/impl/CountExecutorStrategy.java) · [MongoPlusAutoConfiguration](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-boot-starter/src/main/java/com/mongoplus/config/MongoPlusAutoConfiguration.java) · [官方拦截器](https://mongoplus.com/docs/interceptor.html)
+依据 · `Interceptor` · `AdvancedInterceptor` · `Invocation` · `QueryExecutorStrategy` · `CountExecutorStrategy` · `MongoPlusAutoConfiguration` · [官方拦截器](https://mongoplus.com/docs/interceptor.html)
 <!-- COMPLETE_COVERAGE -->
 ## 注册、顺序与生命周期
 
@@ -88,5 +99,6 @@ class DepartmentReads implements Interceptor {
 
 - **C067 普通拦截器与权限注入**：`Interceptor`, `InterceptorChain`。
 - **C068 高级拦截器与执行改写**：`AdvancedInterceptor`, `Invocation`, `AdvancedInterceptorChain`。
+- **C105 去重与替换的专用拦截点**：`Interceptor#executeDistinct`, `Interceptor#executeReplace`, `Interceptor#executeFindOneAndReplace`。
 
 源码位置和注册/限制见[能力矩阵](../capabilities.md)；精确重载见[分族签名](api/index.md)；未逐一运行的重载保持UNVERIFIED。

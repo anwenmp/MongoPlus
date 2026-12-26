@@ -1,6 +1,6 @@
 # 扩展注册、字段处理链与生命周期
 
-检索词：TypeHandler、MappingStrategy、ConversionStrategy、MetaObjectHandler、FieldHandler、ReadHandler、ConditionHandler、Codec、Aware、ComponentRegistry。业务先选择现成注解/公开扩展接口，默认实现和静态缓存留作定位依据。
+检索词：TypeHandler、MappingStrategy、ConversionStrategy、MetaObjectHandler、FieldHandler、ReadHandler、ConditionHandler、Codec、Aware、MongoPlusRegistry。业务先选择现成注解/公开扩展接口，默认实现和静态缓存留作定位依据。
 
 | 扩展 | 调用阶段与输入输出 | 注册入口 | 不应混淆 |
 |---|---|---|---|
@@ -43,6 +43,8 @@ class TrimField implements FieldHandler {
 ReadHandler默认order为Integer.MAX_VALUE，按升序调用；`activate`限定字段，`discontinue`决定停止。默认读取处理包括FieldEncryptApply、DesensitizationHandlerApply、DBRefHandler。`HandlerCache.setReadHandler`当前是追加而非清空替换，注册必须避免在每个请求反复执行。FieldBind要额外注册`new FieldBindHandler(dataBindHandler)`，不是内置默认链节点。
 
 静态链、缓存、组件注册表可能跨应用上下文累积。只在启动注册，明确实例数量、顺序及关闭责任；相同order不能当作跨容器稳定顺序。跨类型组合（类型处理→加密→引用等）应比较中间值、最终BSON和回读对象，逐路径覆盖实体、DTO、Map/Document、batch、wrapper-only与aggregate，不能只测一个入口。
+
+2.2.0 使用 `com.mongoplus.registry.MongoPlusRegistry` 查找和注册共享组件，提供 `get(Class<T>)`、`register(Class<T>, T)` 和 `register(T)`。应用优先使用相应的配置入口或容器 Bean。核对实际注册键和初始化顺序，避免反复注册。
 
 完整扩展类型与源码见[公开类型矩阵](../audit/public-types.md)，当前签名见[API分族目录](api/index.md)。
 

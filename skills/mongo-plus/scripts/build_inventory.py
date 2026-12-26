@@ -1,26 +1,26 @@
-"""Rebuild source-derived coverage data. Run SourceInventory first. Writes only this skill."""
-import collections, hashlib, json, re, subprocess, xml.etree.ElementTree as ET
+"""Rebuild source-derived coverage data using the current JDK inventory. Writes only this skill."""
+import json
+import xml.etree.ElementTree as ET
+from scan_sources import S, R, modules, scan
 from pathlib import Path
-S = Path(__file__).resolve().parents[1]
-R = S.parent
+scan()
 D = json.loads((S/'audit/source-inventory.json').read_text(encoding='utf-8'))
 T = D['types']
-HEAD = subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
 def save(p, v):
     (S/p).parent.mkdir(parents=True,exist_ok=True)
     (S/p).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def write(p,v):
     (S/p).parent.mkdir(parents=True,exist_ok=True)
-    (S/p).write_text(v,encoding='utf-8')
+    (S/p).write_text(v,encoding='utf-8', newline='\n')
 def source(t):
-    return f'https://github.com/anwenmp/MongoPlus/blob/{HEAD}/{t["path"]}#L{t["line"]}'
+    return f'`{t["path"]}:{t["line"]}`'
 
 # Each row is a separately reviewable user capability, not a method-count proxy.
 ROWS = '''接入Core与独立Java|integration|Configuration
 Spring Boot 3接入与Mapper扫描|integration|MongoMapperScan MongoMapperFactoryBean
 Spring Boot 4接入与差异|integration|MongoMapperScan MongoPlusAutoConfiguration
 Solon接入与代理注入|integration|XPluginAuto CollectionScanner
-BOM与版本选择|integration|@bom
+BOM与版本选择|integration|mongo-plus-bom
 实体Mapper访问层|crud|MongoMapper MongoMapperImpl
 无绑定实体BaseMapper|crud|BaseMapper Mapper SuperMapper
 Repository与Service|crud|IRepository RepositoryImpl IService ServiceImpl
@@ -32,9 +32,9 @@ Repository与Service|crud|IRepository RepositoryImpl IService ServiceImpl
 分页与计数|crud|PageParam PageResult BaseMapper#page BaseMapper#recentPageCount
 批量WriteModel操作|crud|BaseMapper#bulkWrite
 原生Document与BSON命令|crud|SuperMapper#command BaseMapper#queryCommand
-distinct与replaceOne选型|driver-interop|@driver
+按字段去重 distinct|crud|MongoMapper#distinct ChainQuery#distinct
 findOneAndRemove与返回删除前文档|crud|BaseMapper#findOneAndRemove
-查询Wrapper与链式终结|query|QueryWrapper LambdaQueryChainWrapper ChainWrappers
+查询Wrapper与链式终结|query|QueryWrapper Wrappers LambdaQueryChainWrapper ChainWrappers
 比较范围存在与类型|query|Compare DataType
 and-or-nor-not逻辑组合|query|And Or Nor Not
 嵌套字段与类型安全路径|query|FieldChain FreeFieldChain SFunction
@@ -44,7 +44,7 @@ and-or-nor-not逻辑组合|query|And Or Nor Not
 传统文本查询|query|Text TextSearchOptions
 地理空间查询与模型|query|GeoSpatial GeoNear Coordinate GeoBox GeoCenter
 位运算与expr-jsonSchema-where|query|Bitwise Expr JsonSchema Where Mod
-原生条件与Filters组合|query|Wrapper Filters
+仅在缺少等价条件时组合已有 BSON|query|Wrapper Filters
 更新Wrapper与绑定更新链|update|UpdateWrapper LambdaUpdateChainWrapper
 set-unset-rename-currentDate|update|Set Unset Rename CurrentDate
 inc-mul-min-max与原子更新|update|Inc Mul Min Max
@@ -88,7 +88,7 @@ FieldBind字典回写|mapping|DataBindHandler FieldBindHandler
 ConditionHandler条件转换|extensions|ConditionHandler BuildCondition
 Codec与JSR310类型|extensions|MongoPlusCodec Jsr310CodecProvider
 Aware命名空间事件|extensions|Aware NamespaceAware
-扩展对象注册与生命周期|extensions|Configuration ComponentRegistry
+扩展对象注册与生命周期|extensions|Configuration MongoPlusRegistry
 多数据源声明与动态新增|transactions-routing|DataSourceManager MongoClientFactory
 动态物理集合|transactions-routing|DynamicCollectionNameInterceptor CollectionNameHandler
 编程式MongoDB事务|transactions-routing|MongoTransactionalOperate MongoTransactionalManager
@@ -115,12 +115,21 @@ GridFS上传与Driver下载|backup-gridfs|GridFSBucketManager
 异步镜像多写|events|AsyncMultipleWriteInterceptor MultipleWriteHandler
 数据变动记录|events|DataChangeRecorderInnerInterceptor
 公开BSON工具与异常模型|utilities|MongoPlusDocument MongoPlusBasicDBObject MongoPlusException OperationResult
-源码索引开发工具|tooling|MongoPlusIndexerMain ApiIndexer
-外部持续变更流边界|driver-interop|@driver'''
+源码索引开发工具|tooling|MongoPlusIndexerMain MongoPlusIndexer
+外部持续变更流边界|driver-interop|MongoMapper#getCollection
+整条替换与修改数 replace|crud|MongoMapper#replace BaseMapper#replace
+替换并返回旧值或新值 findOneAndReplace|crud|MongoMapper#findOneAndReplace ChainQuery#findOneAndReplace
+命令日志开关、异步打印与 Shell 格式|configuration|MongoDBLogProperty LogListener MongoShellConverter#toShell Configuration#log
+去重与替换的专用拦截点|interceptors|Interceptor#executeDistinct Interceptor#executeReplace Interceptor#executeFindOneAndReplace
+公共 Boot 自动配置与属性绑定|integration|MongoPlusConfigurationSupport MongoPlusAutoConfigurationSupport MongoPlusPropertyConfiguration
+Spring 与 Core 共用事务及回滚标记|transactions-routing|MongoTransactionManagerAutoConfiguration MongoTransactionStatus#setRollbackOnly
+按条件只删除一条|update|ChainUpdate#removeOne BaseMapper#removeOne
+字段别名与实体条件映射|query|SFunction#getFieldNameLine CollectionField Eq#eq
+按客户汇总订单金额|aggregation|Aggregate#group Accumulators#sum FieldChain#buildOption'''
 SCENARIOS={
  'integration':('接入或升级框架、选择容器','选用对应模块；Core使用Configuration，Starter按容器自动配置','Boot3/Boot4不共存；Solon注解接线逐项核对'),
  'crud':('持久化实体、页面与批量任务','初始化BaseMapper；实体接口须绑定T与namespace','空批次、布尔结果语义、原始WriteModel不等于实体转换'),
- 'query':('多条件筛选、嵌套对象数组与分页','QueryWrapper<T>或绑定查询链；方法引用依赖真实实体字段','String路径与lambda转换不同；正则默认、空集合与投影需核对'),
+ 'query':('多条件筛选、嵌套对象数组与分页','QueryWrapper<T> 或绑定查询链，字段优先用实体 getter','动态路径用物理字段名，正则选项和投影按重载核对'),
  'update':('原子抢占、库存与并发编辑','UpdateWrapper<T>与BaseMapper或绑定链；乐观锁需注册插件','区分单条/多条；版本插件与wrapper-only不是相同路径'),
  'aggregation':('统计、关联与整形结果','AggregateWrapper后交给Mapper或绑定聚合链终结','Bson重载可能收完整阶段；每个重载独立验证完整pipeline'),
  'expressions':('构造聚合阶段中的表达式','选用现有表达式API，缺项使用明确BSON表达式','表达式不自动成为阶段；字段、变量、字面量需区分'),
@@ -148,10 +157,10 @@ for i,row in enumerate(ROWS.splitlines(),1):
     for api in apis.split():
         name,_,method=api.partition('#')
         hits=[t for t in T if t['simpleName']==name and (not method or method in [m['name'] for m in t['methods']])]
-        if not hits and not name.startswith('@'):raise ValueError('Unresolved public API: '+api)
+        if not hits and name != 'mongo-plus-bom':raise ValueError('Unresolved public API: '+api)
         found.extend(t['path'] for t in hits)
     scenario,registration,limits=SCENARIOS[topic]
-    CAP.append(dict(id=f'C{i:03}',name=label,topic=topic,document=f'references/{topic}.md',apis=apis.split(),modules=sorted({t['module'] for t in T if t['path'] in found}),sources=sorted(set(found)),scenario=scenario,registration=registration,limitations=limits,status='SOURCE_VERIFIED; runtime UNVERIFIED'))
+    CAP.append(dict(id=f'C{i:03}',name=label,topic=topic,document=f'references/{topic}.md',apis=apis.split(),modules=['mongo-plus-bom'] if apis=='mongo-plus-bom' else sorted({t['module'] for t in T if t['path'] in found}),sources=sorted(set(found)),scenario=scenario,registration=registration,limitations=limits,status='声明已核对'))
 ANNOTATION_BY_CAPABILITY={
 'C001':['CollectionName','ID'],'C002':['Mongo','MongoMapperScan'],'C003':['Mongo','MongoMapperScan'],'C004':['Mongo','MongoTransactional'],
 'C006':['Mongo','CollectionName','ID'],'C009':['ID','CollectionField'],'C011':['ID','CollectionField','Version'],
@@ -165,7 +174,7 @@ ANNOTATION_BY_CAPABILITY={
 'C086':['MongoSearchIndex','MongoSearchIndexes','MongoSearchField','MongoSearchFields'],
 'C087':['MongoSearchSort','MongoSearchSorts','MongoSearchStoredSource','MongoSearchSynonym'],
 'C088':['MongoVectorIndex','MongoVectorIndexes','MongoVectorField','MongoVectorFields','MongoVectorHnswOptions','MongoVectorStoredSource'],
-'C091':['TimeSeries']}
+'C091':['TimeSeries'],'C106':['Mongo','MongoMapperScan'],'C107':['MongoTransactional'],'C109':['CollectionField','ID']}
 for c in CAP:c['annotations']=ANNOTATION_BY_CAPABILITY.get(c['id'],[])
 save('audit/capabilities.json',CAP)
 
@@ -181,16 +190,16 @@ def annotation_topic(t):
 A=[]
 for t in T:
     if t['kind']=='ANNOTATION_TYPE':
-        A.append(dict(name=t['name'],simpleName=t['simpleName'],module=t['module'],source=t['path'],line=t['line'],document=f'annotations/{annotation_topic(t)}.md#{t["simpleName"].lower()}',example=f'validation/examples/annotations/{t["simpleName"]}Example.java',status='SOURCE_VERIFIED; runtime UNVERIFIED'))
+        A.append(dict(name=t['name'],simpleName=t['simpleName'],module=t['module'],source=t['path'],line=t['line'],document=f'annotations/{annotation_topic(t)}.md#{t["simpleName"].lower()}',status='声明已核对'))
 save('audit/annotations.json',A)
 
 def classify(t):
     n=t['simpleName'];p=t['name'];mod=t['module']
+    if t["kind"]=="ANNOTATION_TYPE":return "annotations","PUBLIC_ANNOTATION","注解"
     for c in CAP:
         if any(n==a.split('#')[0] for a in c['apis']):return c['topic'],'PUBLIC_API','能力清单已关联的公开入口或协作类型'
-    if t['kind']=='ANNOTATION_TYPE':return 'annotations','PUBLIC_ANNOTATION','含容器和嵌套配置；逐项有记录'
     if mod=='mongo-plus-indexer' or mod.startswith('tools/'):return 'tooling','DEVELOPER_TOOL','独立源码分析工具，不进入应用运行链'
-    if 'starter' in mod or mod=='mongo-plus-solon-plugin':return 'integration','INTEGRATION_SUPPORT','容器配置、扫描或AOP实现，业务优先用公开注解与接口'
+    if 'starter' in mod or mod in ('mongo-plus-solon-plugin','mongo-plus-boot'):return 'integration','INTEGRATION_SUPPORT','容器配置、扫描或AOP实现，业务优先用公开注解与接口'
     if mod=='mongo-plus-sharding':return 'sharding','PUBLIC_SUPPORT','分片路由、上下文或策略实现'
     if mod=='mongo-plus-sensitive-word':return 'sensitive-word','PUBLIC_SUPPORT','敏感词注册、返回策略或异常模型'
     if mod=='mongo-plus-annotation':return 'utilities','PUBLIC_SUPPORT','公开枚举、选项或注解配置类型，随使用者文档查阅'
@@ -205,27 +214,32 @@ for t in T:
     PT.append(dict(name=t['name'],module=t['module'],source=t['path'],line=t['line'],role=role,reason=reason,document=doc,methods=sorted(set(m['name'] for m in t['methods']))))
 save('audit/public-types.json',PT)
 
-# Snapshot predecessors BEFORE any rewrite. Only prose counts as prose coverage.
-if not (S/'audit/predecessors.json').exists():
-    stats={}
-    for label,base in [('rejected-current',S),('legacy-10mb',R/'skills/mongoplus')]:
-        md=[p for p in base.rglob('*.md') if 'audit' not in p.relative_to(base).parts and 'validation' not in p.relative_to(base).parts]
-        prose='\n'.join(p.read_text(encoding='utf-8-sig') for p in md)
-        annotations=sorted({a['simpleName'] for a in A if re.search(r'@'+a['simpleName']+r'\b',prose)})
-        stats[label]={'path':str(base.relative_to(R)),'files':len(list(base.rglob('*'))),'bytes':sum(p.stat().st_size for p in base.rglob('*') if p.is_file()),'markdownFiles':[str(p.relative_to(base)).replace('\\','/') for p in md],'annotationMentions':annotations,'publicTypeMentions':sorted({t['name'] for t in T if re.search(r'\b'+re.escape(t['simpleName'])+r'\b',prose)}),'note':'Mentions only, NOT documentation/contract coverage. JSONL/source dumps excluded from prose.'}
-    save('audit/predecessors.json',stats)
+pom = ET.parse(R/'pom.xml')
+version = pom.findtext('{*}version')
+if version != '2.2.0':
+    raise ValueError('Review semantic notes before changing the 2.2.0 baseline')
+stats = []
+for module in modules():
+    stats.append((module, sum(f['path'].startswith(module + '/') for f in D['files']),
+                  sum(t['module'] == module for t in T)))
+save('audit/modules.json', stats)
+write('audit/coverage-report.md', f"""# MongoPlus {version} 公开声明
 
-ns={'m':'http://maven.apache.org/POM/4.0.0'}
-pom=ET.parse(R/'pom.xml').getroot()
-reactor=[e.text for e in pom.findall('m:modules/m:module',ns)]
-modules=[]
-for p in sorted([*R.glob('mongo-plus-*/pom.xml'),R/'tools/mongoplus-api-indexer/pom.xml']):
-    root=ET.parse(p).getroot();n=p.parent.relative_to(R).as_posix()
-    modules.append({'module':n,'reactor':n in reactor,'packaging':root.findtext('m:packaging','jar',ns),'mainFiles':sum(x['path'].startswith(n+'/') for x in D['files']),'publicTypes':sum(t['module']==n for t in T),'testJavaFiles':len(list((p.parent/'src/test').rglob('*.java')))})
-save('audit/modules.json',modules)
-save('audit/provenance.json',{'head':HEAD,'sourceVersion':pom.findtext('m:version',namespaces=ns),'date':'2026-11-11','reactor':reactor,'sourceFiles':len(D['files']),'publicTypeDeclarations':len(T),'annotationDeclarations':len(A),'uniqueAnnotationNames':len({a['name'] for a in A}),'capabilities':len(CAP),'testSourceFiles':sum(m['testJavaFiles'] for m in modules),'oldIndex':'generated/api-index.jsonl and capability-index.jsonl read-only, not current authority','phase':'INVENTORY_COMPLETE_BEFORE_TOPIC_AUTHORING'})
-write('audit/annotation-matrix.md','# 注解覆盖矩阵（源码盘点先行）\n\n'+f'基线 {HEAD}。{len(A)} 个声明，{len({a["name"] for a in A})} 个不同完整类名；MongoMapperScan 在 Boot3/4 各有一份。\n\n| 注解 | 源码位置 | 文档位置 | 示例 | 状态 |\n|---|---|---|---|---|\n'+''.join(f'| `{a["name"]}` ({a["module"]}) | [{a["source"]}:{a["line"]}]({source(next(t for t in T if t["path"]==a["source"]))}) | [记录](../{a["document"]}) | [编译夹具](../{a["example"]}) | {a["status"]} |\n' for a in A))
-write('capabilities.md','# 完整能力盘点\n\n每行是独立业务能力，不以方法数量充当覆盖率。文档登记与运行验证分别计数。逐声明角色见 [公开类型矩阵](audit/public-types.md)，验证状态见 [验收报告](audit/coverage-report.md)。\n\n| 编号 / 功能 | 模块 | 核心公开 API | 注解 | 场景 | 配置或注册 | 限制 | 专题 | 验证 |\n|---|---|---|---|---|---|---|---|---|\n'+''.join(f'| {c["id"]} {c["name"]} | {", ".join(c["modules"]) or "Driver/BOM边界"} | `{"`, `".join(c["apis"])}` | {", ".join("@"+a for a in c["annotations"]) or "无专用注解"} | {c["scenario"]} | {c["registration"]} | {c["limitations"]} | [专题]({c["document"]}) | {c["status"]} |\n' for c in CAP))
-write('audit/feature-matrix.md','# 功能覆盖矩阵\n\n判定口径：SOURCE_VERIFIED 表示当前源码可定位；runtime UNVERIFIED 不等于通过。完整场景/注册/限制见 [capabilities](../capabilities.md)。\n\n| 功能 | 主要公开 API | 文档位置 | 验证状态 |\n|---|---|---|---|\n'+''.join(f'| {c["id"]} {c["name"]} | `{"`, `".join(c["apis"])}` | [专题](../{c["document"]}) | {c["status"]} |\n' for c in CAP))
-write('audit/public-types.md','# 全量公开类型对应关系\n\n逐个 public 声明核对；同名跨模块不合并。INTERNAL_PUBLIC 的排除仅指不提供业务教程，源码位置和角色仍保留。方法列表用于追踪，不代表方法逐个已经运行。\n\n| 公开类型 / 模块 | 源码 | 角色与边界理由 | 对应文档 |\n|---|---|---|---|\n'+''.join(f'| `{t["name"]}` / {t["module"]} | [{t["source"]}:{t["line"]}](https://github.com/anwenmp/MongoPlus/blob/{HEAD}/{t["source"]}#L{t["line"]}) | {t["role"]}: {t["reason"]} | [专题](../{t["document"]}) |\n' for t in PT))
-print(json.dumps({'sourceFiles':len(D['files']),'types':len(T),'annotations':len(A),'uniqueAnnotations':len({a['name'] for a in A}),'capabilities':len(CAP),'modules':len(modules)},ensure_ascii=False))
+按根 POM 的模块及独立索引工具提取。共 {len(D['files'])} 个 Java 文件，{len(T)} 个公开类型声明，{len(A)} 处公开注解声明，{len(set(a['name'] for a in A))} 个不同注解全名。Boot 和 Solon 分别声明了同名的 `@Mongo`。统计不含本地测试工程。
+
+| 模块 | 生产源码 | 公开声明 |
+|---|---|---|
+""" + ''.join(f'| {name} | {files} | {count} |\n' for name,files,count in stats) + f"""
+[能力目录](../capabilities.md)有 {len(CAP)} 项，含容器和 Driver 边界。[注解目录](../annotations/index.md)列出各声明的属性和默认值。[公开类型](public-types.md)按模块区分同名类。
+
+这里统计源码声明。示例编译、实发命令和结果对照的范围见[验证说明](../references/verification.md)。本地重建时，文件 SHA-256 和原始声明保存在 `audit/source-inventory.json`。
+""")
+write('audit/public-types.md', """# 公开类型与专题
+
+在本页搜索完整类名。公开可见性不保证类型是业务入口。优先使用[能力目录](../capabilities.md)中的方法。模块下的路径从 `src/main/java/` 开始，内部类以所属文件为准。
+
+| 类型 | 模块 | 角色 | 专题 |
+|---|---|---|---|
+""" + ''.join(f'| `{t["name"]}` | {t["module"]} | {t["role"]} | [{Path(t["document"]).stem}](../{t["document"]}) |\n' for t in PT))
+write('capabilities.md','# 完整能力盘点\n\n按业务查找入口。已知实体时，字段用 getter 方法引用，普通条件优先用 QueryWrapper 或 UpdateWrapper 专用方法。另见[公开类型](audit/public-types.md)和[验证范围](references/verification.md)。\n\n| 编号 / 功能 | 模块 | 核心公开 API | 注解 | 场景 | 配置或注册 | 限制 | 专题 | 验证 |\n|---|---|---|---|---|---|---|---|---|\n'+''.join(f'| {c["id"]} {c["name"]} | {", ".join(c["modules"]) or "Driver/BOM边界"} | `{"`, `".join(c["apis"])}` | {", ".join("@"+a for a in c["annotations"]) or "无专用注解"} | {c["scenario"]} | {c["registration"]} | {c["limitations"]} | [专题]({c["document"]}) | {c["status"]} |\n' for c in CAP))
+print(f'{len(CAP)} capabilities, {len(A)} annotation declarations')

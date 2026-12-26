@@ -12,7 +12,7 @@
 - 实际用途：以JSON键定义复合索引及选项，可重复。
 - 生效条件：实体扫描与自动索引，或Resolver生成模型后创建。
 - 限制与常见错误：value必填；JSON顺序影响键顺序；不要推断lambda字段映射规则。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -30,7 +30,7 @@ import com.mongoplus.annotation.index.MongoCompoundIndex;
 @CollectionName("example_mongocompoundindex") @MongoCompoundIndex(value="{\"tenant\":1,\"created_at\":-1}", name="tenant_time") public class MongoCompoundIndexExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoCompoundIndex.java#L9)。后续实现与注册见[专题](../references/indexes.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoCompoundIndex.java:9`。后续实现与注册见[专题](../references/indexes.md)。
 
 ## MongoCompoundIndexes
 
@@ -40,7 +40,7 @@ import com.mongoplus.annotation.index.MongoCompoundIndex;
 - 实际用途：复合索引可重复容器。
 - 生效条件：与MongoCompoundIndex相同。
 - 限制与常见错误：容器不是新索引类型；每个子项仍需合法键定义。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -54,7 +54,7 @@ import com.mongoplus.annotation.index.MongoCompoundIndexes;
 @CollectionName("example_mongocompoundindexes") @MongoCompoundIndexes({@MongoCompoundIndex("{\"a\":1}"),@MongoCompoundIndex("{\"b\":1}")}) public class MongoCompoundIndexesExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoCompoundIndexes.java#L10)。后续实现与注册见[专题](../references/indexes.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoCompoundIndexes.java:10`。后续实现与注册见[专题](../references/indexes.md)。
 
 ## MongoGeoIndex
 
@@ -64,7 +64,7 @@ import com.mongoplus.annotation.index.MongoCompoundIndexes;
 - 实际用途：地理字段索引。
 - 生效条件：扫描与GeoParser；type必须显式选择。
 - 限制与常见错误：geo查询要求正确坐标类型；二维与球面索引不能互换。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -78,7 +78,7 @@ import com.mongoplus.enums.GeoType;
 @CollectionName("example_mongogeoindex") public class MongoGeoIndexExample { @MongoGeoIndex(type=GeoType.SPHERE) Object location; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoGeoIndex.java#L11)。后续实现与注册见[专题](../references/indexes.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoGeoIndex.java:11`。后续实现与注册见[专题](../references/indexes.md)。
 
 ## MongoHashIndex
 
@@ -88,7 +88,7 @@ import com.mongoplus.enums.GeoType;
 - 实际用途：字段哈希索引。
 - 生效条件：扫描与HashParser。
 - 限制与常见错误：不是加密字段；不把hash索引当作普通范围排序索引。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 无成员属性（标记注解）。
 
@@ -99,7 +99,7 @@ import com.mongoplus.annotation.index.MongoHashIndex;
 @CollectionName("example_mongohashindex") public class MongoHashIndexExample { @MongoHashIndex String key; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoHashIndex.java#L9)。后续实现与注册见[专题](../references/indexes.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoHashIndex.java:9`。后续实现与注册见[专题](../references/indexes.md)。
 
 ## MongoIndex
 
@@ -109,7 +109,7 @@ import com.mongoplus.annotation.index.MongoHashIndex;
 - 实际用途：字段普通索引，支持唯一、稀疏、TTL、partial及方向。
 - 生效条件：auto-create-index与实体扫描，或手工Index API。
 - 限制与常见错误：expireAfterSeconds=-1表示未设置；expireAfter表达式需核实解析；TTL要核对实际日期类型及异步过期。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -129,7 +129,7 @@ import com.mongoplus.annotation.index.MongoIndex;
 @CollectionName("example_mongoindex") public class MongoIndexExample { @MongoIndex(name="email_unique", unique=true) String email; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoIndex.java#L11)。后续实现与注册见[专题](../references/indexes.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoIndex.java:11`。后续实现与注册见[专题](../references/indexes.md)。
 
 ## MongoIndexDs
 
@@ -139,7 +139,7 @@ import com.mongoplus.annotation.index.MongoIndex;
 - 实际用途：指定自动索引目标数据源。
 - 生效条件：实体扫描且目标数据源已注册。
 - 限制与常见错误：仅索引DDL目标；不替代MongoDs请求路由。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -152,7 +152,7 @@ import com.mongoplus.annotation.index.MongoIndexDs;
 @CollectionName("example_mongoindexds") @MongoIndexDs(dataSource="archive") public class MongoIndexDsExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoIndexDs.java#L9)。后续实现与注册见[专题](../references/indexes.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoIndexDs.java:9`。后续实现与注册见[专题](../references/indexes.md)。
 
 ## MongoTextIndex
 
@@ -162,7 +162,7 @@ import com.mongoplus.annotation.index.MongoIndexDs;
 - 实际用途：类级传统text索引。
 - 生效条件：扫描与TextParser；fields必填。
 - 限制与常见错误：不是Search；language和textIndexVersion受服务端限制；字段名映射需对照模型。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -178,4 +178,4 @@ import com.mongoplus.annotation.index.MongoTextIndex;
 @CollectionName("example_mongotextindex") @MongoTextIndex(fields={"title","body"}, name="article_text") public class MongoTextIndexExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoTextIndex.java#L11)。后续实现与注册见[专题](../references/indexes.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/MongoTextIndex.java:11`。后续实现与注册见[专题](../references/indexes.md)。

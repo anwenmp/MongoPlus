@@ -12,7 +12,7 @@
 - 实际用途：方法或类型上请求忽略逻辑删除条件。
 - 生效条件：配置逻辑删除并使相应AOP切面生效。
 - 限制与常见错误：包名annotation.logice；各执行分支是否消费忽略标志需核验；不保证所有update/bulk路径相同。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 无成员属性（标记注解）。
 
@@ -22,7 +22,7 @@ import com.mongoplus.annotation.logice.IgnoreLogic;
 @IgnoreLogic public class IgnoreLogicExample { public void maintenance(){} }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/logice/IgnoreLogic.java#L6)。后续实现与注册见[专题](../references/transactions-routing.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/logice/IgnoreLogic.java:6`。后续实现与注册见[专题](../references/transactions-routing.md)。
 
 ## IgnoreTenant
 
@@ -32,7 +32,7 @@ import com.mongoplus.annotation.logice.IgnoreLogic;
 - 实际用途：在方法代理边界暂时忽略租户过滤。
 - 生效条件：已注册TenantInterceptor及相应容器TenantAspect。
 - 限制与常见错误：仅METHOD，不支持类；仅可信内部方法使用；嵌套上下文与异步恢复需验证，Solon额外核对绑定。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 无成员属性（标记注解）。
 
@@ -42,7 +42,7 @@ import com.mongoplus.annotation.tenant.IgnoreTenant;
 public class IgnoreTenantExample { @IgnoreTenant public void maintenance(){} }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/tenant/IgnoreTenant.java#L10)。后续实现与注册见[专题](../references/transactions-routing.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/tenant/IgnoreTenant.java:10`。后续实现与注册见[专题](../references/transactions-routing.md)。
 
 ## MongoDs
 
@@ -52,7 +52,7 @@ public class IgnoreTenantExample { @IgnoreTenant public void maintenance(){} }
 - 实际用途：选择预先注册的命名数据源，可交由DataSourceHandler。
 - 生效条件：Boot切面或手工DataSourceManager；Solon不能仅因Aspect存在就认定绑定。
 - 限制与常见错误：value必填；默认master；方法/类、嵌套、自调用、异步线程与事务同源需验证。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -65,7 +65,7 @@ import com.mongoplus.annotation.datasource.MongoDs;
 @MongoDs("archive") public class MongoDsExample { void query(){} }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/datasource/MongoDs.java#L10)。后续实现与注册见[专题](../references/transactions-routing.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/datasource/MongoDs.java:10`。后续实现与注册见[专题](../references/transactions-routing.md)。
 
 ## MongoReadPreference
 
@@ -75,7 +75,7 @@ import com.mongoplus.annotation.datasource.MongoDs;
 - 实际用途：配置事务读取偏好，供MongoTransactional.preference消费。
 - 生效条件：当前MongoTransactionalManager读取preference数组第一项。
 - 限制与常见错误：虽然Target是METHOD，未发现独立方法切面；不提供单独标注即可路由读请求的示例；多项不表示多个偏好同时生效。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -91,7 +91,7 @@ import com.mongoplus.enums.ReadPreferenceEnum;
 public class MongoReadPreferenceExample { @MongoTransactional(preference={@MongoReadPreference(preferenceEnum=ReadPreferenceEnum.PRIMARY)}) public void save(){} }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/transactional/MongoReadPreference.java#L13)。后续实现与注册见[专题](../references/transactions-routing.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/transactional/MongoReadPreference.java:13`。后续实现与注册见[专题](../references/transactions-routing.md)。
 
 ## MongoTransactional
 
@@ -101,7 +101,7 @@ public class MongoReadPreferenceExample { @MongoTransactional(preference={@Mongo
 - 实际用途：声明MongoDB事务及session/事务选项与回滚规则。
 - 生效条件：Boot事务切面和MongoPlusTransactionalManager，或Solon已绑定拦截器；MongoDB支持事务。
 - 限制与常见错误：仅方法；代理自调用边界；rollbackFor/noRollbackFor非Java异常名称匹配；多client无分布式原子保证。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -121,4 +121,4 @@ import com.mongoplus.annotation.transactional.MongoTransactional;
 public class MongoTransactionalExample { @MongoTransactional(rollbackFor=Exception.class) public void saveBoth(){} }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/transactional/MongoTransactional.java#L14)。后续实现与注册见[专题](../references/transactions-routing.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/transactional/MongoTransactional.java:14`。后续实现与注册见[专题](../references/transactions-routing.md)。

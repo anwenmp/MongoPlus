@@ -36,15 +36,14 @@ public class SourceInventory {
     public static void main(String[] args)throws Exception{
         root=Paths.get(args[0]).toAbsolutePath().normalize();
         List<Path> sources=new ArrayList<>();
-        try(Stream<Path> dirs=Files.list(root)){
-            for(Path d:dirs.filter(Files::isDirectory).sorted().collect(Collectors.toList())){
-                if(!d.getFileName().toString().startsWith("mongo-plus-"))continue;
-                Path main=d.resolve("src/main/java");
-                if(Files.isDirectory(main))try(Stream<Path>s=Files.walk(main)){sources.addAll(s.filter(p->p.toString().endsWith(".java")).sorted().collect(Collectors.toList()));}
+        for (int i = 2; i < args.length; i++) {
+            Path main = root.resolve(args[i]).resolve("src/main/java");
+            if (!Files.isDirectory(main)) continue;
+            try (Stream<Path> paths = Files.walk(main)) {
+                sources.addAll(paths.filter(p -> p.toString().endsWith(".java")).sorted().collect(Collectors.toList()));
             }
         }
-        Path legacyTool=root.resolve("tools/mongoplus-api-indexer/src/main/java");
-        if(Files.isDirectory(legacyTool))try(Stream<Path>s=Files.walk(legacyTool)){sources.addAll(s.filter(p->p.toString().endsWith(".java")).sorted().collect(Collectors.toList()));}
+        if (sources.isEmpty()) throw new IllegalArgumentException("Expected repository root, output and module names");
         JavaCompiler compiler=ToolProvider.getSystemJavaCompiler();
         DiagnosticCollector<JavaFileObject> diagnostics=new DiagnosticCollector<>();
         StandardJavaFileManager fm=compiler.getStandardFileManager(diagnostics,null,StandardCharsets.UTF_8);
@@ -73,7 +72,7 @@ public class SourceInventory {
                                 if(!(m.getModifiers().getFlags().contains(Modifier.PUBLIC)||(iface&&!m.getModifiers().getFlags().contains(Modifier.PRIVATE))))continue;
                                 long pos=trees.getSourcePositions().getStartPosition(unit,m);
                                 TreePath mp=new TreePath(getCurrentPath(),m);
-                                methods.add(map("name",m.getName().toString(),"return",String.valueOf(m.getReturnType()),"parameters",m.getParameters().stream().map(Object::toString).collect(Collectors.toList()),"typeParameters",m.getTypeParameters().stream().map(Object::toString).collect(Collectors.toList()),"default",m.getDefaultValue()==null?null:m.getDefaultValue().toString(),"annotations",annotations(m.getModifiers()),"modifiers",m.getModifiers().getFlags().stream().map(Object::toString).collect(Collectors.toList()),"line",unit.getLineMap().getLineNumber(pos),"javadoc",doc(docs.getDocCommentTree(mp))));
+                                methods.add(map("name",m.getName().toString(),"return",String.valueOf(m.getReturnType()),"parameters",m.getParameters().stream().map(Object::toString).collect(Collectors.toList()),"typeParameters",m.getTypeParameters().stream().map(Object::toString).collect(Collectors.toList()),"throws",m.getThrows().stream().map(Object::toString).collect(Collectors.toList()),"default",m.getDefaultValue()==null?null:m.getDefaultValue().toString(),"annotations",annotations(m.getModifiers()),"modifiers",m.getModifiers().getFlags().stream().map(Object::toString).collect(Collectors.toList()),"line",unit.getLineMap().getLineNumber(pos),"javadoc",doc(docs.getDocCommentTree(mp))));
                             }else if(member instanceof VariableTree){VariableTree f=(VariableTree)member;
                                 if(f.getModifiers().getFlags().contains(Modifier.PUBLIC)||iface||t.getKind()==Tree.Kind.ENUM)fields.add(map("name",f.getName().toString(),"type",String.valueOf(f.getType()),"initial",f.getInitializer()==null?null:f.getInitializer().toString(),"annotations",annotations(f.getModifiers())));
                             }

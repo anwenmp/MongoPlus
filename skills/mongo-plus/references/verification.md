@@ -1,21 +1,40 @@
-# 证据等级、实验与重跑
+# 如何核对示例和 API 行为
 
-覆盖登记、源码可达、编译和真实运行分别报告。SOURCE_VERIFIED表示当前声明/实现已定位；COMPILE_PASS只说明指定依赖/JDK下可编译；LIVE_PASS需要MongoPlus实发命令、原生对照、完整结果及测试断言同时成立。UNVERIFIED表示运行契约未确认，NOT_RUN表示未执行该项，CONTRACT_UNRESOLVED用于有歧义且实验未闭合的参数/重载。
+## 哪些结果可以引用
 
-## 本Skill验证入口
+[公开声明](../audit/coverage-report.md)来自 2.2.0 工作树。签名索引只记录声明，示例编译只说明在指定类路径中可以编译。只有收到实际命令、原生对照与完整结果都符合预期，才把该重载标为 `LIVE_PASS`。未执行记 `NOT_RUN`，仍有歧义的行为记 `CONTRACT_UNRESOLVED`。
 
-所有验证程序和产物写入本Skill的validation目录；源码、原有测试、其他Skill只读。脚本为维护与验收工具，日常使用Skill不强制安装Python、JDK或MongoDB。
+下面是本地临时实例的 2.2.0 对照范围。本次覆盖 24 个数据库用例，使用 JDK 17、Driver 5.15.0、MongoDB 7.0.24。使用真实业务代码块，Driver 通过 `CommandListener` 记录两侧的 `CommandStartedEvent`。完整测试数据、原生命令和断言见[验证程序](../scripts/LiveValidation.java)。
 
-1. 用JDK17编译scripts/SourceInventory.java到validation内，再运行`SourceInventory <repo-root> <skill>/audit/source-inventory.json`。JDK Compiler Tree API对当前src/main/java重新解析，记录public类型、注解、签名、路径、行号和SHA-256，不依赖旧索引。
-2. `python scripts/build_inventory.py`生成能力、注解和公开类型矩阵，缺少指定API即失败。先完成盘点，再编写注解和主题；build_annotations.py / complete_topics.py为本次维护生成器，包含审阅过的语义材料。
-3. `python scripts/compile_sources.py --jdk <JDK> --repository <Maven本地库>`直接javac从当前源码构建模块，产物放唯一build目录，不运行install、不覆盖模块target。Boot3/4分别使用对应依赖图。注解声明用release8编译，Starter源码用其所需JDK。
-4. `python scripts/validate_skill.py --jdk <JDK>`校验相对链接/锚点、注解与当前源码定义差异、属性默认值、每个能力的API来源、类型角色、示例编译和源码漂移。skill-creator的quick_validate.py另行执行，结果在coverage-report中，不把格式检查当行为验收。
-5. 真实MongoDB夹具读取仓库原有测试配置或由调用者提供连接，不输出/复制凭据。只用本次唯一命名集合，记录MongoDB/JDK版本、命令和完整结果；清理仅限本次集合。真实运行的授权与资源边界沿用户任务，不从Skill推导任意生产写入权限。
+| 示例 | 核对的命令 | 观察到的结果 |
+|---|---|---|
+| [ID、别名、可选条件](query.md) | find 的 filter 使用 `_id` 和 `customer_id`，跳过可选条件时只剩 `_id` | A 与未指定客户各命中一条，B 无结果 |
+| [范围、分组、嵌套数组](query.md) | find 的 filter、sort、projection 和两层 $elemMatch | 金额顺序 19、15。只有第 1 条订单的同一明细满足两个条件 |
+| [抢单、版本、删草稿、移除元素](update.md) | update 的 q、u 和 delete 的 deletes | 重复抢单与旧版本更新第二次均为 false。删除一条草稿，仅移除满足条件的元素 |
+| [实体自动填充](mapping.md) | insert 和 update 的时间字段、枚举值及 Java 对象回写 | 插入时两个时间相同，更新只填 updated_at，保留原创建时间 |
+| [去重](crud.md) | distinct 的 key 为 category_name，query 限定 active | Mapper 与绑定链都得到 A、B |
+| [整条替换](crud.md) | update 的 u 不含 _id，findAndModify 比较 query、update 和 new 选项 | 旧字段移除、原 ID 保留。未匹配时修改数为 0，返回文档的重载得到 null。分别核对 BEFORE、AFTER 与绑定链 |
+| [按客户分组](aggregation.md) | 完整 $match、$group 管道 | A 合计 15，B 合计 7 |
+| [每单最高报价](aggregation.md) | 完整 $lookup、let、子管道与外层排序 | 并列取 ID 较小的有效报价，无匹配的订单保留空数组 |
 
-## API实验记录要求
+写操作从相同初始数据分别执行，比较两边的返回值和全量最终文档。分组结果按分组键排序后比较。该数据库夹具没有启动 Boot、Solon、事务副本集、Search 服务或自定义拦截器。不能将普通集合的结果外推到这些场景。
 
-记录API的完整签名和import、适用用途、各参数角色（物理字段、实体属性、变量、输出别名、阶段体/完整阶段）、所需注册配置、实际MongoPlus命令、原生对照命令、完整结果/最终文档、重载差异、正确用法、异常和边界。聚合捕获父子全部pipeline；事务检查独立客户端可见性；字段链比较落库和回读值。
+## 在源码仓库重建
 
-本次逐项结果与未执行项见[覆盖报告](../audit/coverage-report.md)。全部公开注解已经登记不表示全部配置、部署、容器和组合运行通过。检索/Agent行为评估要给独立评估者真实业务需求与Skill入口，不提供预期API答案；其选型和依据另外审阅。
+日常使用只需 Markdown。维护者在仓库的 `skills/mongo-plus` 目录执行下列命令，使用 Python 3.10 或更高版本，设置 JAVA_HOME 指向 JDK 17。本地 Maven 库需要已有 2.2.0 对应依赖。替换示例中的三个占位路径。
 
-本环境Python没有PyYAML且本任务禁止安装；原quick_validate.py的直接运行因缺依赖失败。`run_creator_validation.py --validator <原脚本> --jdk <JDK> --snakeyaml <现有JAR>`使用已有SnakeYAML安全解析器适配safe_load，再执行未修改的原校验函数。适配运行结果与原生PyYAML未运行状态分别保留，不用伪造YAML字典跳过解析。Java/SnakeYAML不是Skill日常导航依赖。
+```text
+python scripts/refresh.py
+python scripts/compile_sources.py --jdk <JDK目录> --repository <Maven本地库>
+python scripts/validate_skill.py --jdk <JDK目录>
+python scripts/run_live.py --jdk <JDK目录> --mongod <mongod可执行文件>
+python scripts/finalize_report.py
+```
+
+- `refresh.py` 重新解析根 POM 中的生产模块和独立索引工具，更新注解、能力表、API 签名、配置字段表、专题末尾的索引及相对链接。业务示例直接维护在专题中。注解用法在 `build_annotations.py`，能力和 API 对应关系在 `build_inventory.py`。
+- `compile_sources.py` 只在本目录的 `validation/` 下编译，`latest-build.txt` 指向本次构建目录。其中 `runtime-classpath.txt` 只用于 Core 数据库对照，`boot3-classpath.txt` 和 `boot4-classpath.txt` 分别用于 Spring Boot 3、4。`validate_skill.py` 比对源码哈希、公开类型、注解默认值、能力与来源，使用独立包名在两套 Starter 类路径下分别编译 Markdown 中的 Java 代码块。再用 `javap` 检查示例实际绑定的字段重载，包括回调中的查询条件。动态路径与外部 BSON 在专题里单独说明，避免混入常规实体示例。
+- `run_live.py` 仅启动新的本机临时 mongod，结束后关闭该进程并删除临时数据目录。每轮的 `commands.jsonl` 包含 MongoPlus 命令、原生对照、结果和写入后状态。无需传入应用 URI 或账号。原始索引 JSON 和编译产物不随 Skill 分发。
+- 单独检查站内链接用 `python scripts/check_links.py`。已有 skill-creator 和 PyYAML 时可用 `python scripts/run_creator_validation.py --validator <quick_validate.py路径>` 检查入口格式。
+- 测试助手选型时，提供业务问题、实体和变量的真实声明类型，先让独立评估者只依靠 Skill 作答。用 `python scripts/compile_blind.py --jdk <JDK目录> --source <答案.java>` 在两个版本下编译答案，逐项核对方法选择、字段映射、原生命令和完整结果。
+
+新重载要分别记录 import、完整签名、参数、注册条件、异常边界和结果。事务另用独立客户端检查可见性，聚合核对全部子管道。出现差异先保留证据，避免按单个用例更改 API 契约。

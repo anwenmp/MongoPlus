@@ -12,7 +12,7 @@
 - 实际用途：声明独立vector或filter路径，可重复。
 - 生效条件：字段配置或MongoVectorIndex.fields；多索引用name指定。
 - 限制与常见错误：vector维度与相似度必填；filter不能含向量选项；$属性路径可映射，裸路径是MongoDB字段。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -34,7 +34,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorfield") @MongoVectorIndex(name="vec") public class MongoVectorFieldExample { @MongoVectorField(numDimensions=3,similarity=SearchVectorSimilarity.COSINE) java.util.List<Double> embedding; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorField.java#L14)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorField.java:14`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoVectorFields
 
@@ -44,7 +44,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 - 实际用途：多个Vector字段归属容器。
 - 生效条件：同MongoVectorField。
 - 限制与常见错误：不是一个索引内重复同一路径；适于同字段归属多个不同索引。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -61,7 +61,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorfields") @MongoVectorIndexes({@MongoVectorIndex(name="a"),@MongoVectorIndex(name="b")}) public class MongoVectorFieldsExample { @MongoVectorFields({@MongoVectorField(name="a",numDimensions=3,similarity=SearchVectorSimilarity.COSINE),@MongoVectorField(name="b",numDimensions=3,similarity=SearchVectorSimilarity.COSINE)}) java.util.List<Double> embedding; }
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorFields.java#L6)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorFields.java:6`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoVectorHnswOptions
 
@@ -71,7 +71,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 - 实际用途：HNSW图构建可选参数。
 - 生效条件：仅嵌入MongoVectorField.hnswOptions。
 - 限制与常见错误：@Target({})；-1省略；flat与HNSW选项互斥；范围检查不证明服务端支持。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -88,7 +88,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorhnswoptions") @MongoVectorIndex(fields={@MongoVectorField(fieldName="embedding",numDimensions=3,similarity=SearchVectorSimilarity.COSINE,hnswOptions=@MongoVectorHnswOptions(maxEdges=32,numEdgeCandidates=200))}) public class MongoVectorHnswOptionsExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorHnswOptions.java#L6)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorHnswOptions.java:6`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoVectorIndex
 
@@ -98,7 +98,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 - 实际用途：独立Vector Search索引，type=vectorSearch。
 - 生效条件：VectorParse/Resolver及自动扫描；部署支持Vector Search。
 - 限制与常见错误：至少一个vector字段；不同于Search中的vector映射；nestedRoot与storedSource支持看目标部署。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -116,7 +116,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorindex") @MongoVectorIndex(name="vec",fields={@MongoVectorField(fieldName="embedding",numDimensions=3,similarity=SearchVectorSimilarity.COSINE)}) public class MongoVectorIndexExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorIndex.java#L13)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorIndex.java:13`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoVectorIndexes
 
@@ -126,7 +126,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 - 实际用途：多独立Vector Search索引容器。
 - 生效条件：与MongoVectorIndex相同。
 - 限制与常见错误：Search和Vector索引同名会冲突；每个子索引须有向量字段。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -142,7 +142,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorindexes") @MongoVectorIndexes({@MongoVectorIndex(name="a",fields={@MongoVectorField(fieldName="embedding",numDimensions=3,similarity=SearchVectorSimilarity.COSINE)})}) public class MongoVectorIndexesExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorIndexes.java#L6)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorIndexes.java:6`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoVectorStoredSource
 
@@ -152,7 +152,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 - 实际用途：独立Vector Search源字段存储配置。
 - 生效条件：仅嵌入MongoVectorIndex.storedSource。
 - 限制与常见错误：@Target({})；include与exclude互斥；不是filter字段定义。
-- 状态：`SOURCE_VERIFIED`；下面是可编译的声明示例，运行验证按[报告](../audit/coverage-report.md)逐项记录，未执行部分为 `UNVERIFIED / NOT_RUN`。
+- 状态：`SOURCE_VERIFIED`；下例展示注解声明，容器和运行行为需[单独验证](../references/verification.md)。
 
 | 属性 | 类型 | 默认值 | 源码注释摘要（不是运行证明） |
 |---|---|---|---|
@@ -169,4 +169,4 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorstoredsource") @MongoVectorIndex(fields={@MongoVectorField(fieldName="embedding",numDimensions=3,similarity=SearchVectorSimilarity.COSINE)},storedSource=@MongoVectorStoredSource(include={"title"})) public class MongoVectorStoredSourceExample {}
 ```
 
-依据：[mongo-plus-annotation源码](https://github.com/anwenmp/MongoPlus/blob/1aacff901e33d33797cb957d883388519ef5ae6f/mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorStoredSource.java#L6)。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorStoredSource.java:6`。后续实现与注册见[专题](../references/search-vector.md)。
