@@ -1,6 +1,6 @@
 interface:
   display_name: "MongoPlus"
-  short_description: "MongoPlus 2.2.0 文档问答、Lambda 条件构造与 Java 数据访问开发"
+  short_description: "MongoPlus 文档问答、Lambda 条件构造与 Java 数据访问开发"
   default_prompt: "使用 $mongoplus 按项目版本和实际 Mapper 类型编写示例，优先使用实体方法引用和 Wrapper 专用方法。"
 
 policy:

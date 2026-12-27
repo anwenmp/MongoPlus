@@ -11,8 +11,6 @@ R = S.parents[1]
 def modules():
     pom = ET.parse(R / "pom.xml")
     names = [m.text for m in pom.findall("{*}modules/{*}module")]
-    if (R / "mongo-plus-indexer/pom.xml").exists():
-        names.append("mongo-plus-indexer")
     return sorted(set(names))
 
 

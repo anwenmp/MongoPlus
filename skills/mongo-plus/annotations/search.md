@@ -58,7 +58,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndex;
 @CollectionName("example_mongosearchfield") @MongoSearchIndex(name="articles") public class MongoSearchFieldExample { @MongoSearchField String title; }
 ```
 
-依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchField.java:27`。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchField.java:17`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchFields
 
@@ -84,7 +84,7 @@ import com.mongoplus.enums.SearchFieldType;
 @CollectionName("example_mongosearchfields") @MongoSearchIndex(name="articles") public class MongoSearchFieldsExample { @MongoSearchFields({@MongoSearchField(type=SearchFieldType.STRING),@MongoSearchField(type=SearchFieldType.TOKEN)}) String title; }
 ```
 
-依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchFields.java:13`。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchFields.java:9`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchIndex
 
@@ -145,7 +145,7 @@ import com.mongoplus.annotation.index.search.MongoSearchIndexes;
 @CollectionName("example_mongosearchindexes") @MongoSearchIndexes({@MongoSearchIndex(name="a",dynamic=true),@MongoSearchIndex(name="b",dynamic=true)}) public class MongoSearchIndexesExample {}
 ```
 
-依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchIndexes.java:13`。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchIndexes.java:9`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchSort
 
@@ -175,7 +175,7 @@ import com.mongoplus.enums.SearchFieldType;
 @CollectionName("example_mongosearchsort") @MongoSearchIndex(name="articles",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)},sort={@MongoSearchSort(fieldName="title")}) public class MongoSearchSortExample {}
 ```
 
-依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSort.java:21`。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSort.java:16`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchSorts
 
@@ -203,7 +203,7 @@ import com.mongoplus.enums.SearchFieldType;
 @CollectionName("example_mongosearchsorts") @MongoSearchIndexes({@MongoSearchIndex(name="a",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)}),@MongoSearchIndex(name="b",fields={@MongoSearchField(fieldName="title",type=SearchFieldType.TOKEN)})}) public class MongoSearchSortsExample { @MongoSearchSorts({@MongoSearchSort(name="a"),@MongoSearchSort(name="b")}) String title; }
 ```
 
-依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSorts.java:13`。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/search/MongoSearchSorts.java:9`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoSearchStoredSource
 

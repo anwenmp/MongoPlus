@@ -3,6 +3,11 @@ import json
 import xml.etree.ElementTree as ET
 from scan_sources import S, R, modules, scan
 from pathlib import Path
+
+version = ET.parse(R / 'pom.xml').findtext('{*}version', '').strip()
+if not version:
+    raise ValueError('Missing <version> in root pom.xml')
+
 scan()
 D = json.loads((S/'audit/source-inventory.json').read_text(encoding='utf-8'))
 T = D['types']
@@ -115,7 +120,7 @@ GridFS上传与Driver下载|backup-gridfs|GridFSBucketManager
 异步镜像多写|events|AsyncMultipleWriteInterceptor MultipleWriteHandler
 数据变动记录|events|DataChangeRecorderInnerInterceptor
 公开BSON工具与异常模型|utilities|MongoPlusDocument MongoPlusBasicDBObject MongoPlusException OperationResult
-源码索引开发工具|tooling|MongoPlusIndexerMain MongoPlusIndexer
+
 外部持续变更流边界|driver-interop|MongoMapper#getCollection
 整条替换与修改数 replace|crud|MongoMapper#replace BaseMapper#replace
 替换并返回旧值或新值 findOneAndReplace|crud|MongoMapper#findOneAndReplace ChainQuery#findOneAndReplace
@@ -148,11 +153,13 @@ SCENARIOS={
  'backup-gridfs':('导出恢复和大文件','BackupManager配置路径/集合；GridFSBucketManager.create','备份无跨集合一致性快照保证；验证错误及资源关闭'),
  'configuration':('连接安全、池参数及运行配置','mongo-plus前缀或Core Configuration/BaseProperty','非空URI优先；已声明但无消费者的字段标UNVERIFIED'),
  'utilities':('BSON组合、分页与异常处理','按真实类型及公开方法使用','辅助类公开不等于推荐业务入口；见public-types逐项角色'),
- 'tooling':('维护源码能力索引','独立工具模块，非运行依赖','不要求使用者安装索引或MCP；未复制旧JSONL'),
  'driver-interop':('框架缺少专用入口的数据库操作','从MongoPlus获得collection后明确Driver边界','Driver调用不自动经过MongoPlus执行拦截及实体转换'),
 }
 CAP=[]
 for i,row in enumerate(ROWS.splitlines(),1):
+    # Blank rows reserve retired IDs so annotation mappings stay stable.
+    if not row:
+        continue
     label,topic,apis=row.split('|'); found=[]
     for api in apis.split():
         name,_,method=api.partition('#')
@@ -198,7 +205,6 @@ def classify(t):
     if t["kind"]=="ANNOTATION_TYPE":return "annotations","PUBLIC_ANNOTATION","注解"
     for c in CAP:
         if any(n==a.split('#')[0] for a in c['apis']):return c['topic'],'PUBLIC_API','能力清单已关联的公开入口或协作类型'
-    if mod=='mongo-plus-indexer' or mod.startswith('tools/'):return 'tooling','DEVELOPER_TOOL','独立源码分析工具，不进入应用运行链'
     if 'starter' in mod or mod in ('mongo-plus-solon-plugin','mongo-plus-boot'):return 'integration','INTEGRATION_SUPPORT','容器配置、扫描或AOP实现，业务优先用公开注解与接口'
     if mod=='mongo-plus-sharding':return 'sharding','PUBLIC_SUPPORT','分片路由、上下文或策略实现'
     if mod=='mongo-plus-sensitive-word':return 'sensitive-word','PUBLIC_SUPPORT','敏感词注册、返回策略或异常模型'
@@ -214,10 +220,6 @@ for t in T:
     PT.append(dict(name=t['name'],module=t['module'],source=t['path'],line=t['line'],role=role,reason=reason,document=doc,methods=sorted(set(m['name'] for m in t['methods']))))
 save('audit/public-types.json',PT)
 
-pom = ET.parse(R/'pom.xml')
-version = pom.findtext('{*}version')
-if version != '2.2.0':
-    raise ValueError('Review semantic notes before changing the 2.2.0 baseline')
 stats = []
 for module in modules():
     stats.append((module, sum(f['path'].startswith(module + '/') for f in D['files']),
@@ -225,7 +227,7 @@ for module in modules():
 save('audit/modules.json', stats)
 write('audit/coverage-report.md', f"""# MongoPlus {version} 公开声明
 
-按根 POM 的模块及独立索引工具提取。共 {len(D['files'])} 个 Java 文件，{len(T)} 个公开类型声明，{len(A)} 处公开注解声明，{len(set(a['name'] for a in A))} 个不同注解全名。Boot 和 Solon 分别声明了同名的 `@Mongo`。统计不含本地测试工程。
+按根 POM 的生产模块提取。共 {len(D['files'])} 个 Java 文件，{len(T)} 个公开类型声明，{len(A)} 处公开注解声明，{len(set(a['name'] for a in A))} 个不同注解全名。Boot 和 Solon 分别声明了同名的 `@Mongo`。统计不含本地测试工程。
 
 | 模块 | 生产源码 | 公开声明 |
 |---|---|---|

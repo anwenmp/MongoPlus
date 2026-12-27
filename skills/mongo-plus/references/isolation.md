@@ -19,7 +19,7 @@ class RequestTenant implements TenantHandler {
 }
 ```
 
-2.2.0 的 `appendTenantFilter` 在已有顶层同名字段时保留原值；插入也有 `ignoreInsert` 和 `putIfAbsent` 分支。因此对外只接收业务 DTO，服务端掌控租户条件及写入值，拒绝任意过滤器、篡改 tenant 字段的 patch/replace/upsert。批量插入会查看首条已有的列，检验每一条。`executeRemoveOne`、各类 bulk、`findOneAndRemove` 都需独立核对；受保护操作只开放已验证的路由。多角色可见多个部门时转 [权限拦截器](interceptors.md)。
+在[已核对的源码](../audit/coverage-report.md)中，`appendTenantFilter` 在已有顶层同名字段时保留原值。插入也有 `ignoreInsert` 和 `putIfAbsent` 分支。因此对外只接收业务 DTO，服务端掌控租户条件及写入值，拒绝任意过滤器、篡改 tenant 字段的 patch/replace/upsert。批量插入会查看首条已有的列，检验每一条。`executeRemoveOne`、各类 bulk、`findOneAndRemove` 都需独立核对。受保护操作只开放已验证的路由。多角色可见多个部门时转 [权限拦截器](interceptors.md)。
 
 `TenantInterceptor` 对去重走 `executeDistinct`，对替换走 `executeReplace`。后者同时处理旧记录的过滤条件和新文档的租户字段。单独测试无条件去重、跨租户替换和含租户值的写入。
 

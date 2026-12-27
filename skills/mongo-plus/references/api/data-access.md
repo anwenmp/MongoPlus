@@ -335,7 +335,7 @@ default <T> List<T> getByColumn(String column, Object value, Class<T> clazz);
 
 `import com.mongoplus.mapper.AbstractBaseMapper;`
 
-声明 `mongo-plus-core/src/main/java/com/mongoplus/mapper/AbstractBaseMapper.java:60`。类型：CLASS；类型参数 `无`；继承或实现 `DefaultBaseIndexImpl, BaseMapper`。
+声明 `mongo-plus-core/src/main/java/com/mongoplus/mapper/AbstractBaseMapper.java:59`。类型：CLASS；类型参数 `无`；继承或实现 `DefaultBaseIndexImpl, BaseMapper`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
@@ -352,7 +352,6 @@ import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
 import com.mongoplus.conditions.Wrapper;
 import com.mongoplus.conditions.query.QueryWrapper;
 import com.mongoplus.conditions.update.UpdateChainWrapper;
-import com.mongoplus.constant.SqlOperationConstant;
 import com.mongoplus.enums.CommandOperate;
 import com.mongoplus.execute.Execute;
 import com.mongoplus.execute.ExecutorFactory;

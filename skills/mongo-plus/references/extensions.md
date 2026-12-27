@@ -44,7 +44,7 @@ ReadHandler默认order为Integer.MAX_VALUE，按升序调用；`activate`限定�
 
 静态链、缓存、组件注册表可能跨应用上下文累积。只在启动注册，明确实例数量、顺序及关闭责任；相同order不能当作跨容器稳定顺序。跨类型组合（类型处理→加密→引用等）应比较中间值、最终BSON和回读对象，逐路径覆盖实体、DTO、Map/Document、batch、wrapper-only与aggregate，不能只测一个入口。
 
-2.2.0 使用 `com.mongoplus.registry.MongoPlusRegistry` 查找和注册共享组件，提供 `get(Class<T>)`、`register(Class<T>, T)` 和 `register(T)`。应用优先使用相应的配置入口或容器 Bean。核对实际注册键和初始化顺序，避免反复注册。
+`com.mongoplus.registry.MongoPlusRegistry` 通过 `get(Class<T>)` 查找共享组件，通过 `register(Class<T>, T)` 和 `register(T)` 注册组件。应用优先使用相应的配置入口或容器 Bean。核对实际注册键和初始化顺序，避免反复注册。
 
 完整扩展类型与源码见[公开类型矩阵](../audit/public-types.md)，当前签名见[API分族目录](api/index.md)。
 

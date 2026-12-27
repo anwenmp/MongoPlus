@@ -21,7 +21,7 @@
 
 `Resolver.resolve`产生普通IndexModel和SearchIndexModel；SearchParse与VectorParse是配置解析入口，不是检索结果API。自动流程的SearchIndexCreator是package-private内部实现，不向用户推荐直接调用。它列举现有索引、比较同名类型/定义/状态，仅创建缺失索引，不自动更新、删除或修复冲突。列举和创建之间存在并发窗口。请求受理后不等待READY，不保证立即可查询。
 
-2.2.0 没有对应的 `$vectorSearch` 专用阶段方法。此时用 `AggregateWrapper.custom(Bson)` 传入完整阶段，再经Mapper执行与映射；框架没有生成embedding的公开服务。维度必须与模型输出一致。下面给出可编译构造形状，运行必须先有支持的部署和就绪索引：
+如果目标版本没有 `$vectorSearch` 专用阶段方法，用 `AggregateWrapper.custom(Bson)` 传入完整阶段，再由 Mapper 执行并映射结果。示例由应用提供 embedding，维度必须与模型输出一致。运行前需确认部署支持向量检索且索引已就绪。
 
 ```java
 import com.mongoplus.aggregate.AggregateWrapper;

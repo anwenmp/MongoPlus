@@ -103,7 +103,6 @@
 | C097 异步镜像多写 | mongo-plus-core | `AsyncMultipleWriteInterceptor`, `MultipleWriteHandler` | 无专用注解 | 命令告警、审计与副本镜像 | Listener、记录插件或高级多写拦截器分别注册 | 命令监听不等于数据库持续变更订阅；镜像无原子提交保证 | [专题](references/events.md) | 声明已核对 |
 | C098 数据变动记录 | mongo-plus-core | `DataChangeRecorderInnerInterceptor` | 无专用注解 | 命令告警、审计与副本镜像 | Listener、记录插件或高级多写拦截器分别注册 | 命令监听不等于数据库持续变更订阅；镜像无原子提交保证 | [专题](references/events.md) | 声明已核对 |
 | C099 公开BSON工具与异常模型 | mongo-plus-core | `MongoPlusDocument`, `MongoPlusBasicDBObject`, `MongoPlusException`, `OperationResult` | 无专用注解 | BSON组合、分页与异常处理 | 按真实类型及公开方法使用 | 辅助类公开不等于推荐业务入口；见public-types逐项角色 | [专题](references/utilities.md) | 声明已核对 |
-| C100 源码索引开发工具 | mongo-plus-indexer | `MongoPlusIndexerMain`, `MongoPlusIndexer` | 无专用注解 | 维护源码能力索引 | 独立工具模块，非运行依赖 | 不要求使用者安装索引或MCP；未复制旧JSONL | [专题](references/tooling.md) | 声明已核对 |
 | C101 外部持续变更流边界 | mongo-plus-core | `MongoMapper#getCollection` | 无专用注解 | 框架缺少专用入口的数据库操作 | 从MongoPlus获得collection后明确Driver边界 | Driver调用不自动经过MongoPlus执行拦截及实体转换 | [专题](references/driver-interop.md) | 声明已核对 |
 | C102 整条替换与修改数 replace | mongo-plus-core | `MongoMapper#replace`, `BaseMapper#replace` | 无专用注解 | 持久化实体、页面与批量任务 | 初始化BaseMapper；实体接口须绑定T与namespace | 空批次、布尔结果语义、原始WriteModel不等于实体转换 | [专题](references/crud.md) | 声明已核对 |
 | C103 替换并返回旧值或新值 findOneAndReplace | mongo-plus-core | `MongoMapper#findOneAndReplace`, `ChainQuery#findOneAndReplace` | 无专用注解 | 持久化实体、页面与批量任务 | 初始化BaseMapper；实体接口须绑定T与namespace | 空批次、布尔结果语义、原始WriteModel不等于实体转换 | [专题](references/crud.md) | 声明已核对 |

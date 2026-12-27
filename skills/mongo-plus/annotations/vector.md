@@ -88,7 +88,7 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorhnswoptions") @MongoVectorIndex(fields={@MongoVectorField(fieldName="embedding",numDimensions=3,similarity=SearchVectorSimilarity.COSINE,hnswOptions=@MongoVectorHnswOptions(maxEdges=32,numEdgeCandidates=200))}) public class MongoVectorHnswOptionsExample {}
 ```
 
-依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorHnswOptions.java:6`。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorHnswOptions.java:9`。后续实现与注册见[专题](../references/search-vector.md)。
 
 ## MongoVectorIndex
 
@@ -169,4 +169,4 @@ import com.mongoplus.enums.SearchVectorSimilarity;
 @CollectionName("example_mongovectorstoredsource") @MongoVectorIndex(fields={@MongoVectorField(fieldName="embedding",numDimensions=3,similarity=SearchVectorSimilarity.COSINE)},storedSource=@MongoVectorStoredSource(include={"title"})) public class MongoVectorStoredSourceExample {}
 ```
 
-依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorStoredSource.java:6`。后续实现与注册见[专题](../references/search-vector.md)。
+依据：`mongo-plus-annotation/src/main/java/com/mongoplus/annotation/index/vector/MongoVectorStoredSource.java:9`。后续实现与注册见[专题](../references/search-vector.md)。

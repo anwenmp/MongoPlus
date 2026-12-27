@@ -40,8 +40,6 @@ def main():
     boot4=module('mongo-plus-boot4-starter',[*base,word,shared,*sp4],17)
     module('mongo-plus-sharding-boot-starter',[*base,shard,shared,boot3,*sp3],17)
     solon=[jars('org.noear','solon','3.0.1')];module('mongo-plus-solon-plugin',[*base,*solon])
-    if (R/'mongo-plus-indexer/pom.xml').is_file():
-        module('mongo-plus-indexer',[],17)
     for label, starter, graph in [('boot3',boot3,sp3),('boot4',boot4,sp4)]:
         cp = [*base,word,shard,shared,starter,*graph]
         (out/f'{label}-classpath.txt').write_text(os.pathsep.join(map(str,cp)),encoding='utf8')

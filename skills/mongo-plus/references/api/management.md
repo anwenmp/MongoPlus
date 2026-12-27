@@ -36,7 +36,7 @@ public String unWrapper(String property);
 
 `import com.mongoplus.transactional.MongoPlusTransactionalManager;`
 
-声明 `mongo-plus-boot/src/main/java/com/mongoplus/transactional/MongoPlusTransactionalManager.java:21`。类型：CLASS；类型参数 `无`；继承或实现 `AbstractPlatformTransactionManager`。
+声明 `mongo-plus-boot/src/main/java/com/mongoplus/transactional/MongoPlusTransactionalManager.java:17`。类型：CLASS；类型参数 `无`；继承或实现 `AbstractPlatformTransactionManager`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
@@ -46,11 +46,7 @@ import com.mongodb.client.ClientSession;
 import com.mongoplus.context.MongoTransactionContext;
 import com.mongoplus.context.MongoTransactionStatus;
 import com.mongoplus.manager.MongoTransactionalManager;
-import org.springframework.transaction.TransactionDefinition;
-import org.springframework.transaction.TransactionException;
-import org.springframework.transaction.TransactionTimedOutException;
-import org.springframework.transaction.TransactionSystemException;
-import org.springframework.transaction.UnexpectedRollbackException;
+import org.springframework.transaction.*;
 import org.springframework.transaction.support.AbstractPlatformTransactionManager;
 import org.springframework.transaction.support.DefaultTransactionStatus;
 import org.springframework.transaction.support.SmartTransactionObject;

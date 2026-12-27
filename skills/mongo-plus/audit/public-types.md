@@ -592,15 +592,6 @@
 | `com.mongoplus.toolkit.Wrappers` | mongo-plus-core | PUBLIC_API | [query](../references/query.md) |
 | `com.mongoplus.toolkit.ZipUtil` | mongo-plus-core | PUBLIC_SUPPORT | [utilities](../references/utilities.md) |
 | `com.mongoplus.transactional.MongoTransactionalOperate` | mongo-plus-core | PUBLIC_API | [transactions-routing](../references/transactions-routing.md) |
-| `com.mongoplus.indexer.cli.MongoPlusIndexerMain` | mongo-plus-indexer | PUBLIC_API | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.cli.MongoPlusPipelineIndexerMain` | mongo-plus-indexer | DEVELOPER_TOOL | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.json.JsonWriter` | mongo-plus-indexer | DEVELOPER_TOOL | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.model.MongoPlusApiIndex` | mongo-plus-indexer | DEVELOPER_TOOL | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.MongoPlusIndexer` | mongo-plus-indexer | PUBLIC_API | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.MongoPlusIndexerConfig` | mongo-plus-indexer | DEVELOPER_TOOL | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.MongoPlusIndexerConfig.Builder` | mongo-plus-indexer | DEVELOPER_TOOL | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.scanner.SourceScanner` | mongo-plus-indexer | DEVELOPER_TOOL | [tooling](../references/tooling.md) |
-| `com.mongoplus.indexer.type.TypeClassifier` | mongo-plus-indexer | DEVELOPER_TOOL | [tooling](../references/tooling.md) |
 | `com.mongoplus.annotation.SensitiveWord` | mongo-plus-sensitive-word | PUBLIC_ANNOTATION | [index](../annotations/index.md) |
 | `com.mongoplus.domain.SensitiveWordException` | mongo-plus-sensitive-word | PUBLIC_SUPPORT | [sensitive-word](../references/sensitive-word.md) |
 | `com.mongoplus.enums.ResultHandler` | mongo-plus-sensitive-word | PUBLIC_SUPPORT | [sensitive-word](../references/sensitive-word.md) |

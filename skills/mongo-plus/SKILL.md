@@ -1,9 +1,9 @@
 ---
 name: mongoplus
-description: 解答 MongoPlus 2.2.0 文档与 API 问题，在 Java 项目中编写、排查和验证 MongoPlus 代码。适用于实体映射、Lambda 查询与更新、聚合、索引、事务、扩展及 Spring Boot、Solon 接入。项目仅使用 MongoDB Driver、Spring Data 或 MyBatis-Plus 时，不主动切换到 MongoPlus。
+description: 解答 MongoPlus 文档与 API 问题，在 Java 项目中编写、排查和验证 MongoPlus 代码。适用于实体映射、Lambda 查询与更新、聚合、索引、事务、扩展及 Spring Boot、Solon 接入。项目仅使用 MongoDB Driver、Spring Data 或 MyBatis-Plus 时，不主动切换到 MongoPlus。
 ---
 
-# MongoPlus 2.2.0
+# MongoPlus
 
 ## 先选入口，再写条件
 
@@ -15,9 +15,11 @@ description: 解答 MongoPlus 2.2.0 文档与 API 问题，在 Java 项目中编
 
 ## 回答与核对
 
-文档问答先给能解决问题的代码或配置，再解释参数、结果和容易出错的条件。按需附具体专题或源码位置。若用户只问用法，无需运行维护脚本。用户提供版本或实体时沿用其上下文，缺少会改变答案的信息再追问。
+文档问答先给能解决问题的代码或配置，再解释参数、结果和容易出错的条件。按需附具体专题或源码位置。若用户只问用法，无需运行维护脚本。缺少会改变答案的信息再追问。
 
-索引对应[2.2.0 工作树](audit/coverage-report.md)。项目开发先核对实际依赖和已有调用。其他版本按其源码或 JAR 查证，不要混用 2.X 和 2.2.0 的签名。区分未绑定的条件构造器、执行方法和返回值。常用条件见[查询示例](references/query.md)，其他任务按下表选择专题。
+优先按用户指定的 MongoPlus 版本和实体回答。维护已有项目时，核对实际解析的依赖和已有调用。若目标版本与[源码索引](audit/coverage-report.md)的版本不同，按目标版本的源码或 JAR 核对相关 API 和默认值。
+
+区分未绑定的条件构造器、执行方法和返回值。常用条件见[查询示例](references/query.md)，其他任务按下表选择专题。
 
 ## 按业务意图加载专题
 
@@ -47,7 +49,6 @@ description: 解答 MongoPlus 2.2.0 文档与 API 问题，在 Java 项目中编
 | 命令日志、shell、log-async、URI、连接池、TLS、配置加密 | [配置](references/configuration.md) |
 | Change Streams、框架缺少专用入口、Driver 边界 | [互操作](references/driver-interop.md) |
 | 辅助类型、异常、低层public类型角色 | [辅助与公开边界](references/utilities.md) |
-| 索引开发工具、旧能力索引 | [工具边界](references/tooling.md) |
 
 精确重载、泛型和import按需查[API分族签名](references/api/index.md)，不要一次加载全部签名。源码缺失时可检查对应JAR的`javap`输出；不强制任何MCP、IDE、客户端私有工具或索引服务。
 

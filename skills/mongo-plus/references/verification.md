@@ -2,7 +2,7 @@
 
 ## 哪些结果可以引用
 
-[公开声明](../audit/coverage-report.md)来自 2.2.0 工作树。签名索引只记录声明，示例编译只说明在指定类路径中可以编译。只有收到实际命令、原生对照与完整结果都符合预期，才把该重载标为 `LIVE_PASS`。未执行记 `NOT_RUN`，仍有歧义的行为记 `CONTRACT_UNRESOLVED`。
+[公开声明](../audit/coverage-report.md)记录生成索引时根 POM 的版本。签名索引只记录声明，示例编译只说明在指定类路径中可以编译。只有收到实际命令、原生对照与完整结果都符合预期，才把该重载标为 `LIVE_PASS`。未执行记 `NOT_RUN`，仍有歧义的行为记 `CONTRACT_UNRESOLVED`。
 
 下面是本地临时实例的 2.2.0 对照范围。本次覆盖 24 个数据库用例，使用 JDK 17、Driver 5.15.0、MongoDB 7.0.24。使用真实业务代码块，Driver 通过 `CommandListener` 记录两侧的 `CommandStartedEvent`。完整测试数据、原生命令和断言见[验证程序](../scripts/LiveValidation.java)。
 
@@ -21,7 +21,9 @@
 
 ## 在源码仓库重建
 
-日常使用只需 Markdown。维护者在仓库的 `skills/mongo-plus` 目录执行下列命令，使用 Python 3.10 或更高版本，设置 JAVA_HOME 指向 JDK 17。本地 Maven 库需要已有 2.2.0 对应依赖。替换示例中的三个占位路径。
+仅版本号变化时无需重建。公开 API 或配置变化时刷新索引，行为变化时复核相关示例和说明。历史验证结果保留实际测试版本。
+
+日常使用只需 Markdown。维护者在仓库的 `skills/mongo-plus` 目录执行下列命令，使用 Python 3.10 或更高版本，设置 JAVA_HOME 指向 JDK 17。本地 Maven 库需备齐 `compile_sources.py` 中列出的依赖。替换示例中的三个占位路径。
 
 ```text
 python scripts/refresh.py
@@ -31,7 +33,7 @@ python scripts/run_live.py --jdk <JDK目录> --mongod <mongod可执行文件>
 python scripts/finalize_report.py
 ```
 
-- `refresh.py` 重新解析根 POM 中的生产模块和独立索引工具，更新注解、能力表、API 签名、配置字段表、专题末尾的索引及相对链接。业务示例直接维护在专题中。注解用法在 `build_annotations.py`，能力和 API 对应关系在 `build_inventory.py`。
+- `refresh.py` 重新解析根 POM 中的生产模块，更新注解、能力表、API 签名、配置字段表、专题末尾的索引及相对链接。业务示例直接维护在专题中。注解用法在 `build_annotations.py`，能力和 API 对应关系在 `build_inventory.py`。
 - `compile_sources.py` 只在本目录的 `validation/` 下编译，`latest-build.txt` 指向本次构建目录。其中 `runtime-classpath.txt` 只用于 Core 数据库对照，`boot3-classpath.txt` 和 `boot4-classpath.txt` 分别用于 Spring Boot 3、4。`validate_skill.py` 比对源码哈希、公开类型、注解默认值、能力与来源，使用独立包名在两套 Starter 类路径下分别编译 Markdown 中的 Java 代码块。再用 `javap` 检查示例实际绑定的字段重载，包括回调中的查询条件。动态路径与外部 BSON 在专题里单独说明，避免混入常规实体示例。
 - `run_live.py` 仅启动新的本机临时 mongod，结束后关闭该进程并删除临时数据目录。每轮的 `commands.jsonl` 包含 MongoPlus 命令、原生对照、结果和写入后状态。无需传入应用 URI 或账号。原始索引 JSON 和编译产物不随 Skill 分发。
 - 单独检查站内链接用 `python scripts/check_links.py`。已有 skill-creator 和 PyYAML 时可用 `python scripts/run_creator_validation.py --validator <quick_validate.py路径>` 检查入口格式。

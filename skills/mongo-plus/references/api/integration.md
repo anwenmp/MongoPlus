@@ -451,55 +451,51 @@ import org.springframework.core.annotation.Order;
 
 `import com.mongoplus.word.SensitiveWordConfiguration;`
 
-声明 `mongo-plus-boot/src/main/java/com/mongoplus/word/SensitiveWordConfiguration.java:16`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
+声明 `mongo-plus-boot/src/main/java/com/mongoplus/word/SensitiveWordConfiguration.java:15`。类型：CLASS；类型参数 `无`；继承或实现 `无显式声明`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
 import com.mongoplus.handler.LoadExtraWord;
 import com.mongoplus.manager.SensitiveWordManager;
-import com.mongoplus.property.SensitiveWordProperty;
 import com.mongoplus.property.SensitiveWordConfigurationProperty;
+import com.mongoplus.property.SensitiveWordProperty;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.lang.Nullable;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：
 
 ```text
-@Autowired public SensitiveWordConfiguration(SensitiveWordConfigurationProperty wordProperty, @Nullable LoadExtraWord loadExtraWord);
-@Deprecated public SensitiveWordConfiguration(WordProperty wordProperty, @Nullable LoadExtraWord loadExtraWord);
 @Bean("mongo-plus.sensitive-word-com.mongoplus.word.SensitiveWordConfiguration$WordProperty") @ConditionalOnMissingBean(SensitiveWordConfigurationProperty.class) @ConfigurationProperties(prefix = "mongo-plus.sensitive-word") public static WordProperty wordProperty();
-@Bean @ConditionalOnMissingBean(SensitiveWordManager.class) public SensitiveWordManager sensitiveWordManager();
+@Bean @ConditionalOnMissingBean(SensitiveWordManager.class) public SensitiveWordManager sensitiveWordManager(SensitiveWordConfigurationProperty wordProperty, ObjectProvider<LoadExtraWord> loadExtraWordProvider);
 ```
 
 ## com.mongoplus.word.SensitiveWordConfiguration.WordProperty · mongo-plus-boot
 
 `import com.mongoplus.word.SensitiveWordConfiguration.WordProperty;`
 
-声明 `mongo-plus-boot/src/main/java/com/mongoplus/word/SensitiveWordConfiguration.java:65`。类型：CLASS；类型参数 `无`；继承或实现 `SensitiveWordProperty`。
+声明 `mongo-plus-boot/src/main/java/com/mongoplus/word/SensitiveWordConfiguration.java:44`。类型：CLASS；类型参数 `无`；继承或实现 `SensitiveWordProperty`。
 
 参数类型的原声明import（含Driver值类型，通配符按对应包解析）：
 
 ```text
 import com.mongoplus.handler.LoadExtraWord;
 import com.mongoplus.manager.SensitiveWordManager;
-import com.mongoplus.property.SensitiveWordProperty;
 import com.mongoplus.property.SensitiveWordConfigurationProperty;
+import com.mongoplus.property.SensitiveWordProperty;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.lang.Nullable;
 ```
 
 公开声明签名（interface成员隐含public；static/default保留）：

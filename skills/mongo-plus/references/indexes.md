@@ -1,6 +1,6 @@
 # 唯一、过期、全文、向量和时序
 
-“订单号不可重复”“流水保留 30 天”“按文本或 embedding 找相似商品。” 先确认查询形状、物理集合和部署能力。2.2.0 启动扫描的实体可声明索引，Boot 的 `mongo-plus.configuration.auto-create-index` 默认关闭；在已有库打开前核对重名定义、重复键、已有数据类型及权限。
+“订单号不可重复”“流水保留 30 天”“按文本或 embedding 找相似商品。” 先确认查询形状、物理集合和部署能力。启动时扫描的实体可声明索引。在[已核对的版本](../audit/coverage-report.md)中，Boot 的 `mongo-plus.configuration.auto-create-index` 默认关闭。在已有库开启前核对重名定义、重复键、已有数据类型及权限。
 
 ```java
 import com.mongoplus.annotation.collection.CollectionName;

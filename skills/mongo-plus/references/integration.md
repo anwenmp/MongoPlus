@@ -1,6 +1,6 @@
 # 模块选择、初始化与容器集成
 
-本Skill以当前源码POM `2.2.0` 为基线；这不表示官网示例或Maven Central中任意同名版本具有当前工作树的全部方法。先核对目标应用实际依赖。完整模块盘点在[模块审计](../audit/coverage-report.md)，全部能力在[能力目录](../capabilities.md)。
+先核对目标应用实际解析的 MongoPlus 和 MongoDB Driver 版本。各模块的源码范围见[模块审计](../audit/coverage-report.md)，可用功能见[能力目录](../capabilities.md)。
 
 | 模块 | 用途与接入条件 | 边界 |
 |---|---|---|
@@ -14,10 +14,13 @@
 | mongo-plus-sharding-boot-starter | 分片Boot 3注册 | 当前无Boot 4专用分片Starter |
 | mongo-plus-sensitive-word | 敏感词注解、词库、字段/全局处理 | core中的配置模型不等于已安装此模块 |
 | mongo-plus-bom | 依赖版本管理 | 在根 POM 中，管理框架模块版本，不产生运行代码 |
-| mongo-plus-indexer | 仓库内源码索引开发工具 | 当前独立POM、Java 17，不在根reactor；应用无需依赖 |
 | mongo-plus-test / test-boot3 / test-boot4 / test-solon | 仓库验证工程 | 不作为用户运行依赖或Skill前置条件 |
 
-Boot 3 选择 `com.mongoplus:mongo-plus-boot-starter:2.2.0`，Boot 4 选择 `com.mongoplus:mongo-plus-boot4-starter:2.2.0`。已导入 `com.mongoplus:mongo-plus-bom:2.2.0` 时可省略框架模块版本。根工程使用 MongoDB Driver 5.15.0，应用以实际解析出的依赖为准。
+以下用 `${mongo-plus.version}` 表示在 POM 的 `<properties>` 中定义的 MongoPlus 版本。项目已有版本属性时沿用原名。
+
+- Boot 3 使用 `com.mongoplus:mongo-plus-boot-starter:${mongo-plus.version}`。
+- Boot 4 使用 `com.mongoplus:mongo-plus-boot4-starter:${mongo-plus.version}`。
+- 已在 `<dependencyManagement>` 中导入 `com.mongoplus:mongo-plus-bom:${mongo-plus.version}` 时，省略 BOM 管理的模块版本。
 
 ```java
 import com.mongoplus.annotation.MongoMapperScan;

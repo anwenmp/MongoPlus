@@ -1,6 +1,6 @@
 # 什么时候需要直接调用 Driver
 
-先核对使用的 MongoPlus 版本和注入对象。2.2.0 常见需求可以直接走 [Mapper](crud.md) 或 [Wrapper](query.md)。
+先核对使用的 MongoPlus 版本和注入对象。常见需求优先使用 [Mapper](crud.md) 或 [Wrapper](query.md)。
 
 | 需求 | 优先入口 |
 |---|---|

@@ -35,7 +35,7 @@ FAMILIES={
 'management':lambda t:'.context.' in t['name'] or t['simpleName']=='UrlJoint' or '.property.' in t['name'] or '.manager.' in t['name'] or '.transactional.' in t['name'] or '.index.' in t['name'] or t['simpleName'] in ['Configuration','MongoClientFactory','LogicDeleteHandler','LogicRemove','GridFSBucketManager','BaseProperty','AutoUtil'],
 'integration':lambda t:t['module'] in ('mongo-plus-boot','mongo-plus-boot-starter','mongo-plus-boot4-starter','mongo-plus-solon-plugin') and '.transactional.' not in t['name'],
 'optional-modules':lambda t:t['module'] in ['mongo-plus-sensitive-word','mongo-plus-sharding','mongo-plus-sharding-boot-starter'],
-'utilities':lambda t:'.domain.' in t['name'] or t['module']=='mongo-plus-indexer' or '.bson.' in t['name'] or '.model.' in t['name'] or t['module']=='mongo-plus-annotation' and t['kind']=='ENUM'
+'utilities':lambda t:'.domain.' in t['name'] or '.bson.' in t['name'] or '.model.' in t['name'] or t['module']=='mongo-plus-annotation' and t['kind']=='ENUM'
 }
 for family,pred in FAMILIES.items():
     chosen=[t for t in T if pred(t) and t['kind']!='ANNOTATION_TYPE']
