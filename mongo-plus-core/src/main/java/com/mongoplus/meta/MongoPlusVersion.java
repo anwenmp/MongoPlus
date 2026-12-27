@@ -24,15 +24,15 @@ public final class MongoPlusVersion {
      * @return MongoPlus版本
      */
     public static String getVersion() {
-        return "2.2.0";
+        return "2.2.0-RC1";
     }
 
     /**
-     * 返回当前 MongoPlus 的使用的 MongoDriver 完整版本字符串
-     * @return MongoDriver版本
+     * 返回当前 MongoPlus 构建时使用的 MongoDB Java Driver 版本。
+     * @return 推荐的驱动版本
      */
     public static String getMongoDriverVersion() {
-        return "5.4.0";
+        return "5.15.0";
     }
 
     /**
