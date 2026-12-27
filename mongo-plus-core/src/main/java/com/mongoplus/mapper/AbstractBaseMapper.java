@@ -286,7 +286,7 @@ public abstract class AbstractBaseMapper extends DefaultBaseIndexImpl implements
                                               Wrapper<?> queryWrapper) {
         // 忽略逻辑删除 + 条件为空 + 忽略多租户
         return LogicDeleteHandler.close(collection)
-                && (queryWrapper != null && !queryWrapper.isNotEmpty())
+                && (queryWrapper == null || !queryWrapper.isNotEmpty())
                 && (TenantManager.getIgnoreTenant() != null ||
                 InterceptorChain.getInterceptor(interceptor -> interceptor instanceof TenantInterceptor) == null);
     }
