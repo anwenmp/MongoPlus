@@ -12,7 +12,6 @@ import com.mongoplus.conditions.interfaces.query.condition.ConditionMetaObject;
 import com.mongoplus.conditions.Wrapper;
 import com.mongoplus.conditions.query.QueryWrapper;
 import com.mongoplus.conditions.update.UpdateChainWrapper;
-import com.mongoplus.constant.SqlOperationConstant;
 import com.mongoplus.enums.CommandOperate;
 import com.mongoplus.execute.Execute;
 import com.mongoplus.execute.ExecutorFactory;

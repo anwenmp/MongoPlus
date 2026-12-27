@@ -1,6 +1,9 @@
 package com.mongoplus.annotation.index.vector;
 
-import java.lang.annotation.*;
+import java.lang.annotation.Documented;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 
 /** Vector Search 源字段存储对象；include 和 exclude 互斥，均为空表示省略 storedSource。 */
 @Target({})

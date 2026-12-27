@@ -3,12 +3,7 @@ package com.mongoplus.annotation.index.search;
 import com.mongoplus.enums.IndexDirection;
 import com.mongoplus.enums.SearchSortNoData;
 
-import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Repeatable;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
+import java.lang.annotation.*;
 
 /**
  * MongoDB Search 索引预排序中的单个字段配置。

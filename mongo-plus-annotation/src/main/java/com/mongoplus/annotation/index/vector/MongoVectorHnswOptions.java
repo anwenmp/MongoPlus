@@ -1,6 +1,9 @@
 package com.mongoplus.annotation.index.vector;
 
-import java.lang.annotation.*;
+import java.lang.annotation.Documented;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 
 /** HNSW 可选参数；-1 表示不发送，由服务端应用默认值。 */
 @Target({})

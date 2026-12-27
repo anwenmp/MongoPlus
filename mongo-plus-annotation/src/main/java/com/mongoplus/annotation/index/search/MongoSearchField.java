@@ -1,16 +1,6 @@
 package com.mongoplus.annotation.index.search;
 
-import com.mongoplus.enums.Analyzer;
-import com.mongoplus.enums.SearchFieldType;
-import com.mongoplus.enums.SearchIndexOptions;
-import com.mongoplus.enums.SearchIndexingMethod;
-import com.mongoplus.enums.SearchNormalizer;
-import com.mongoplus.enums.SearchNorms;
-import com.mongoplus.enums.SearchQuantization;
-import com.mongoplus.enums.SearchRepresentation;
-import com.mongoplus.enums.SearchSimilarity;
-import com.mongoplus.enums.SearchTokenization;
-import com.mongoplus.enums.SearchVectorSimilarity;
+import com.mongoplus.enums.*;
 
 import java.lang.annotation.*;
 
