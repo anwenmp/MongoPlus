@@ -33,6 +33,16 @@
 
 常用查询、聚合和写入操作可以直接输出带数据库名的 mongosh 语句，支持异步打印。查询结果按游标批次显示条数，更新统计也会计入 upsert 新增的记录。
 
+### MongoPlus Skill 和官网 AI 助手已上线
+
+**MongoPlus Skill** 为 AI 编程助手提供 2.2.0 的 API 签名、配置说明和 Java 示例。点击官网首页的 [SKILL](https://mongoplus.com/skill.html)，可以复制安装指令或下载技能包。安装后，编程助手就能结合项目中的实体和 Mapper 帮你写查询、做聚合、排查字段映射问题。
+
+> 用项目里的 `Order` 实体和 `OrderMapper` 写一段聚合查询，按客户汇总本月已支付的订单金额，列出消费最多的 10 位客户。
+
+**官网 AI 助手** 会结合当前文档的版本和章节回答问题。点击[官网](https://mongoplus.com/)顶部的「AI 助手」或页面右侧的悬浮按钮，就能在当前页提问、继续追问、复制示例代码，还可以点击出处查看文档原文。
+
+> `findOneAndReplace` 默认返回替换前还是替换后的文档？如果想拿到替换后的文档，Java 代码该怎么写？
+
 ## 从 2.1.9 升级
 
 请将项目中的 MongoPlus 依赖或 `mongo-plus-bom` 统一升级至 **`2.2.0`**。Spring Boot 3 和 4 继续使用各自的 Starter，共用模块按 Java 17 编译，Core 仍按 Java 8 编译。
@@ -164,7 +174,7 @@ mongo-plus:
 - **客户端**　`getCollectionManagerMap()` 改为 `getCollectionManagers()`，字符串参数的 setter 改为 `setCollectionManagers(String)`。DBRef 读取、GridFS 创建和 `MongoTransactionalOperate` 改从 `MongoPlusRegistry` 获取客户端，请在首次使用前确认已注册 `MongoPlusClient`。
 - **索引**　原 `IndexUtil` 的解析入口改为 `parser.index.Resolver.resolve(Class)`。
 - **依赖**　父 POM 将 MongoDB Java Driver 升至 `5.15.0`，Spring Boot 3 和 4 分别升至 `3.5.15` 和 `4.0.7`，同步更新 Spring、AspectJ、Log4j 2 和 Bouncy Castle。
-- **构建与开发工具**　修复源码构建时无法解析本版本 BOM 的问题，补齐 JDK 8 测试工具配置。新增独立的 MongoPlus Indexer，可生成条件和聚合 API 的 JSON 索引，并提供 MongoPlus 技能及配套参考文档。
+- **构建**　修复源码构建时无法解析本版本 BOM 的问题，补齐 JDK 8 测试工具配置。
 
 ---
 
