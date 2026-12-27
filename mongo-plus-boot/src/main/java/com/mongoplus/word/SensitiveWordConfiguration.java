@@ -2,43 +2,20 @@ package com.mongoplus.word;
 
 import com.mongoplus.handler.LoadExtraWord;
 import com.mongoplus.manager.SensitiveWordManager;
-import com.mongoplus.property.SensitiveWordProperty;
 import com.mongoplus.property.SensitiveWordConfigurationProperty;
+import com.mongoplus.property.SensitiveWordProperty;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.lang.Nullable;
 
 @Configuration
-@ConditionalOnClass(SensitiveWordProperty.class)
+@ConditionalOnClass(name = "com.mongoplus.property.SensitiveWordProperty")
 @EnableConfigurationProperties
 public class SensitiveWordConfiguration {
-
-    private final SensitiveWordConfigurationProperty wordProperty;
-
-    private final LoadExtraWord loadExtraWord;
-
-    @Autowired
-    public SensitiveWordConfiguration(SensitiveWordConfigurationProperty wordProperty,
-                                      @Nullable LoadExtraWord loadExtraWord) {
-        this.wordProperty = wordProperty;
-        this.loadExtraWord = loadExtraWord;
-        if (wordProperty instanceof SensitiveWordProperty && loadExtraWord != null) {
-            ((SensitiveWordProperty) wordProperty).setDynamicLoadWord(loadExtraWord);
-        }
-    }
-
-    /**
-     * 保留原有构造器的二进制签名；新的绑定入口直接使用 core 模型。
-     */
-    @Deprecated
-    public SensitiveWordConfiguration(WordProperty wordProperty, @Nullable LoadExtraWord loadExtraWord) {
-        this((SensitiveWordConfigurationProperty) wordProperty, loadExtraWord);
-    }
 
     @Bean("mongo-plus.sensitive-word-com.mongoplus.word.SensitiveWordConfiguration$WordProperty")
     @ConditionalOnMissingBean(SensitiveWordConfigurationProperty.class)
@@ -50,11 +27,13 @@ public class SensitiveWordConfiguration {
 
     @Bean
     @ConditionalOnMissingBean(SensitiveWordManager.class)
-    public SensitiveWordManager sensitiveWordManager() {
-        if (wordProperty instanceof SensitiveWordProperty) {
-            return new SensitiveWordManager((SensitiveWordProperty) wordProperty);
+    public SensitiveWordManager sensitiveWordManager(
+            SensitiveWordConfigurationProperty wordProperty, ObjectProvider<LoadExtraWord> loadExtraWordProvider) {
+        if (wordProperty instanceof SensitiveWordProperty property) {
+            loadExtraWordProvider.ifAvailable(property::setDynamicLoadWord);
+            return new SensitiveWordManager(property);
         }
-        return new SensitiveWordManager(wordProperty, loadExtraWord);
+        return new SensitiveWordManager(wordProperty, loadExtraWordProvider.getIfAvailable());
     }
 
     /**
