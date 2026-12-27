@@ -1,0 +1,117 @@
+mongo-plus-annotation	com.mongoplus.enums.AggregateEnum#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.AggregateEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.AggregateEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.AggregateOptionsEnum#getOptions()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.AggregateOptionsEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.AggregateOptionsEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.AlgorithmEnum#getAlgorithm()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.AlgorithmEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.AlgorithmEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.Analyzer#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.Analyzer#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.BannerType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.BannerType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CollectionNameConvertEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CollectionNameConvertEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CommandEnum#getCommand()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.CommandEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CommandEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CommandOperate#getOperate()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.CommandOperate#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CommandOperate#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CommonOperators#getOperator()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.CommonOperators#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CommonOperators#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CurrentDateType#getType()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.CurrentDateType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.CurrentDateType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.DesensitizationTypeEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.DesensitizationTypeEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ExecuteMethodEnum#getMethod()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.ExecuteMethodEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ExecuteMethodEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.FieldFill#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.FieldFill#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.GeoType#getType()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.GeoType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.GeoType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.IdTypeEnum#getKey()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.IdTypeEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.IdTypeEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.IndexDirection#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.IndexDirection#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.IndexDirection#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.IndexType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.IndexType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.LogicDataType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.LogicDataType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.MultipleWrite#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.MultipleWrite#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.OrderEnum#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.OrderEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.OrderEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.PopType#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.PopType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.PopType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ProjectionEnum#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.ProjectionEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ProjectionEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.QueryOperatorEnum#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.QueryOperatorEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.QueryOperatorEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ReadConcernEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ReadConcernEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ReadPreferenceEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.ReadPreferenceEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.RegexOptions#getFlag()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.RegexOptions#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.RegexOptions#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchFieldType#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchFieldType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchFieldType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchIndexOptions#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchIndexOptions#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchIndexOptions#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchIndexingMethod#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchIndexingMethod#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchIndexingMethod#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchNormalizer#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchNormalizer#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchNormalizer#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchNorms#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchNorms#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchNorms#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchQuantization#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchQuantization#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchQuantization#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchRepresentation#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchRepresentation#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchRepresentation#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchSimilarity#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchSimilarity#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchSimilarity#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchSortNoData#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchSortNoData#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchSortNoData#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchTokenization#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchTokenization#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchTokenization#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchVectorSimilarity#getValue()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SearchVectorSimilarity#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SearchVectorSimilarity#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SpecialConditionEnum#getCondition()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.SpecialConditionEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.SpecialConditionEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.TextLanguages#getLanguage()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.TextLanguages#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.TextLanguages#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.TypeEnum#getTypeCode()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.TypeEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.TypeEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.UpdateConditionEnum#getCondition()	EXCLUDED	仅返回枚举常量的构造参数字段，不含转换或分支
+mongo-plus-annotation	com.mongoplus.enums.UpdateConditionEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.UpdateConditionEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.VectorFieldType#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.VectorFieldType#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.WriteConcernEnum#valueOf(java.lang.String)	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑
+mongo-plus-annotation	com.mongoplus.enums.WriteConcernEnum#values()	EXCLUDED	Java enum 自动生成的枚举值检索方法，未实现业务逻辑

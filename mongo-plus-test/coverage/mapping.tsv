@@ -1,0 +1,34 @@
+mongo-plus-core	com.mongoplus.bson.OverridableUuidRepresentationCodecProvider#equals(java.lang.Object)	EXCLUDED	只用于对象比较、散列或输出描述；UUID 编码器获取与落库另测
+mongo-plus-core	com.mongoplus.bson.OverridableUuidRepresentationCodecProvider#hashCode()	EXCLUDED	只用于对象比较、散列或输出描述；UUID 编码器获取与落库另测
+mongo-plus-core	com.mongoplus.bson.OverridableUuidRepresentationCodecProvider#toString()	EXCLUDED	只用于对象比较、散列或输出描述；UUID 编码器获取与落库另测
+mongo-plus-core	com.mongoplus.cache.global.FieldCache#getCollectionFieldMapCache()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.cache.global.FieldCache#getGenericTypeMapCache()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.codecs.Jsr310CodecProvider#toString()	EXCLUDED	仅返回固定描述字符串，无业务逻辑
+mongo-plus-core	com.mongoplus.interceptor.AdvancedInterceptorChain#getInterceptors()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.InterceptorChain#getInterceptors()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.Invocation#getArgs()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.Invocation#getCollection()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.Invocation#getExecuteMethod()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.Invocation#getExecutorFactory()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.Invocation#getMethod()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.Invocation#getProxy()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.interceptor.Invocation#getTarget()	EXCLUDED	仅原样返回对已有字段的引用，不进行转换或业务处理
+mongo-plus-core	com.mongoplus.mapping.FieldInformation#getField()	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.FieldInformation#getInstance()	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.FieldInformation#getTypeClass()	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.FieldInformation#setInstance(java.lang.Object)	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.SimpleFieldInformation#getField()	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.SimpleFieldInformation#getInstance()	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.SimpleFieldInformation#getTypeClass()	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.SimpleFieldInformation#setInstance(java.lang.Object)	EXCLUDED	字段元数据仅原样读取或赋值字段引用、类型与实例；字段映射、值读写和泛型解析另测
+mongo-plus-core	com.mongoplus.mapping.SimpleTypeInformation#getClazz()	EXCLUDED	元数据仅直接返回或保存实例与类引用；类型分析、字段扫描和缓存另测
+mongo-plus-core	com.mongoplus.mapping.SimpleTypeInformation#getInstance()	EXCLUDED	元数据仅直接返回或保存实例与类引用；类型分析、字段扫描和缓存另测
+mongo-plus-core	com.mongoplus.mapping.SimpleTypeInformation#setInstance(java.lang.Object)	EXCLUDED	元数据仅直接返回或保存实例与类引用；类型分析、字段扫描和缓存另测
+mongo-plus-core	com.mongoplus.mapping.TypeInformation#getClazz()	EXCLUDED	元数据仅直接返回或保存实例与类引用；类型分析、字段扫描和缓存另测
+mongo-plus-core	com.mongoplus.mapping.TypeInformation#getInstance()	EXCLUDED	元数据仅直接返回或保存实例与类引用；类型分析、字段扫描和缓存另测
+mongo-plus-core	com.mongoplus.mapping.TypeInformation#setInstance(java.lang.Object)	EXCLUDED	元数据仅直接返回或保存实例与类引用；类型分析、字段扫描和缓存另测
+mongo-plus-core	com.mongoplus.mapping.TypeReference#getType()	EXCLUDED	原样读写 Type 引用，无转换或类型推断；延迟求值的 getClazz 另测
+mongo-plus-core	com.mongoplus.mapping.TypeReference#setType(java.lang.reflect.Type)	EXCLUDED	原样读写 Type 引用，无转换或类型推断；延迟求值的 getClazz 另测
+mongo-plus-core	com.mongoplus.property.MongoEncryptorProperty#getKey()	EXCLUDED	仅读取配置字符串，不执行转换；写入全局配置的 setter 和加解密另测
+mongo-plus-core	com.mongoplus.property.MongoEncryptorProperty#getPrivateKey()	EXCLUDED	仅读取配置字符串，不执行转换；写入全局配置的 setter 和加解密另测
+mongo-plus-core	com.mongoplus.property.MongoEncryptorProperty#getPublicKey()	EXCLUDED	仅读取配置字符串，不执行转换；写入全局配置的 setter 和加解密另测

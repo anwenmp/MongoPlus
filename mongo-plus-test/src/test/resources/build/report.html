@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MongoPlus · 发布前回归</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#18332e;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1280px;margin:auto;padding:36px 4vw}h1{font-size:30px;margin:8px 0 18px}small,footer{color:#4e6b65}
+header{background:#103f34;color:#d3ece2;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;padding:22px;border-radius:10px}
+header b{display:block;font-size:24px;color:white;font-weight:600}
+section,nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:18px 0}input,select,button{font:inherit;border:1px solid #bdcfc8;border-radius:6px;background:white;padding:8px 12px;color:inherit;min-width:0}
+input{flex:2;min-width:190px}select{max-width:100%}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+nav strong{flex:1}#list{background:white;border-radius:10px;border:1px solid #d9e2df}
+article{border-bottom:1px solid #e4ebe8;padding:13px 18px}article:last-child{border:none}
+code,summary,pre{overflow-wrap:anywhere;white-space:pre-wrap}code{display:block;font:14px/1.55 Consolas,monospace;margin:6px 0}
+em{display:inline-block;font-style:normal;font-size:13px;font-weight:600;margin-right:12px;color:#91610b}em.COVERED{color:#057456}
+summary{cursor:pointer;color:#276b59;font-size:14px}pre{font-size:13px;color:#395850}
+footer{margin:18px 0;font-size:14px}a{color:#176951}
+</style>
+<main>
+<small>MONGOPLUS &nbsp; / &nbsp; BOOT 3 · BOOT 4 · SOLON &nbsp; / &nbsp; __RUN__</small>
+<h1>公开 API 与真实回归用例</h1><p>__NOTE__</p>
+<p>全部公开声明计入访问器时，六模块覆盖 __SIX__，含公共 Boot 模块覆盖 __ALL__。</p>
+<header><div>六模块排除项以外<b>__BUSINESS__</b></div><div>通过用例<b>__PASS__</b></div><div>失败 / 未执行<b>__FAIL__</b></div><div>已清理 / 已创建<b>__CLEAN__</b></div></header>
+<section><input id="search" type="search" aria-label="搜索" placeholder="搜索类名、#eq(、参数或用例">
+<select id="module" aria-label="模块"><option value="">全部七个模块</option><option value="six">指定六模块</option><option value="business">六模块排除项以外</option><option value="baseline">原缺口 2,417 个</option></select>
+<select id="family" aria-label="接口族"><option value="">全部声明</option><option value="focus">重点接口</option><option value="other">重点接口以外</option></select>
+<select id="state" aria-label="覆盖状态"><option value="">全部状态</option><option value="COVERED">已覆盖</option><option value="gaps">未覆盖（不含排除项）</option><option value="EXCLUDED">已排除</option><option value="UNCOVERED">缺少用例</option><option value="FAILED">验证失败</option><option value="NOT_RUN">未执行</option></select>
+<button id="clear">重置</button></section>
+<nav><strong id="count" aria-live="polite"></strong><button id="prev">上一页</button><span id="index"></span><button id="next">下一页</button></nav>
+<div id="list"></div>
+<footer>每条记录对应一个公开方法声明。接口与实现分列，跨环境重复运行按同一签名计数。展开已覆盖记录可查看用例名。重点接口范围见 focus.tsv。未覆盖合计含失败和未执行。<br>
+<a href="README.md">汇总</a> · <a href="baseline-2417.tsv">原缺口逐项结论</a> · <a href="business-api.tsv">六模块功能清单</a> · <a href="excluded.tsv">排除理由</a> · <a href="business-uncovered.tsv">六模块功能缺口</a> · <a href="api.tsv">全部声明</a> · <a href="uncovered.tsv">原始缺口</a> · <a href="cases.tsv">分环境明细</a> · <a href="cleanup.tsv">清理记录</a></footer>
+</main>
+<script>
+const data=__DATA__.rows;
+const el=id=>document.getElementById(id);
+const text=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
+const inputs=["search","module","family","state"];
+let p=0;
+for(const [id,n] of [["module",0],["family",4]]){
+ for(const x of [...new Set(data.map(d=>d[n]))].filter(Boolean).sort()) el(id).add(new Option(x,x));
+}
+function render(){
+ const [q,m,g,s]=inputs.map(i=>el(i).value.trim());
+ const rows=data.filter(d=>(!m||(m==="baseline"?d[6]==="baseline":m==="business"?d[0]!=="mongo-plus-boot"&&d[2]!=="EXCLUDED":m==="six"?d[0]!=="mongo-plus-boot":m===d[0]))&&
+ (!g||(g==="focus"?!!d[4]:g==="other"?!d[4]:g===d[4]))&&(!s||(s==="gaps"?!["COVERED","EXCLUDED"].includes(d[2]):s===d[2]))&&
+ (!q||d.join(" ").toLowerCase().includes(q.toLowerCase())));
+ const pages=Math.max(1,Math.ceil(rows.length/40));
+ el('prev').disabled=p===0;el('next').disabled=p+1>=pages;
+ el('index').textContent=(p+1)+' / '+pages;
+ el('count').textContent=rows.length+' 个签名 · 已覆盖 '+rows.filter(d=>d[2]==='COVERED').length;
+ const list=el('list');list.replaceChildren();
+ for(const [module,api,status,tests,family,reason] of rows.slice(40*p,40*(p+1))){
+  const item=text('article',''),label=text('em',status);
+  label.className=status;item.append(label,text('small',module+(family?'  /  '+family:'')),text('code',api));
+  if(reason)item.append(text("pre",reason));
+  if(tests){const a=tests.split(' | '),d=text('details','');d.append(text('summary','查看 '+a.length+' 个用例'),text('pre',a.join('\n')));item.append(d)}
+  list.append(item);
+ }
+}
+for(const i of inputs) el(i).oninput=()=>{p=0;render()};
+el('clear').onclick=()=>{for(const i of inputs)el(i).value='';p=0;render()};
+el('prev').onclick=()=>{p--;render()};el('next').onclick=()=>{p++;render()};render()
+</script></html>

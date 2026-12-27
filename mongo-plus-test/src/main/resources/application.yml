@@ -1,0 +1,17 @@
+mongo-plus:
+  data:
+    mongodb:
+      host: ""
+      username: ""
+      password: ""
+      database: 'mongo_plus_development_test'
+      server-selection-timeout-ms: 10000
+      connect-timeout-ms: 5000
+      srv: true
+      ssl: false
+      compressors: zlib
+      zlib-compression-level: 1
+  configuration:
+    banner: false
+  spring:
+    transaction: true

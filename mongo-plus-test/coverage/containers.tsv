@@ -1,0 +1,9 @@
+mongo-plus-boot4-starter	com.mongoplus.annotation.SpelAnnotationHandler#applicationContext()	EXCLUDED	Java record 的编译器生成访问器或对象方法，无数据库业务逻辑
+mongo-plus-boot4-starter	com.mongoplus.annotation.SpelAnnotationHandler#equals(java.lang.Object)	EXCLUDED	Java record 的编译器生成访问器或对象方法，无数据库业务逻辑
+mongo-plus-boot4-starter	com.mongoplus.annotation.SpelAnnotationHandler#hashCode()	EXCLUDED	Java record 的编译器生成访问器或对象方法，无数据库业务逻辑
+mongo-plus-boot4-starter	com.mongoplus.annotation.SpelAnnotationHandler#toString()	EXCLUDED	Java record 的编译器生成访问器或对象方法，无数据库业务逻辑
+mongo-plus-sensitive-word	com.mongoplus.domain.SensitiveWordException#getFieldInformation()	EXCLUDED	仅读取异常对象的字段，无额外逻辑
+mongo-plus-sensitive-word	com.mongoplus.domain.SensitiveWordException#getFieldName()	EXCLUDED	仅读取异常对象的字段，无额外逻辑
+mongo-plus-sensitive-word	com.mongoplus.domain.SensitiveWordException#getSensitiveWords()	EXCLUDED	仅读取异常对象的字段，无额外逻辑
+mongo-plus-sensitive-word	com.mongoplus.enums.ResultHandler#valueOf(java.lang.String)	EXCLUDED	编译器生成的标准枚举辅助方法，无业务逻辑
+mongo-plus-sensitive-word	com.mongoplus.enums.ResultHandler#values()	EXCLUDED	编译器生成的标准枚举辅助方法，无业务逻辑

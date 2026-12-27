@@ -1,0 +1,14 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.mongoplus.local</groupId>
+  <artifactId>live-release</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>../..</module>
+    <module>..</module>
+    <module>../../mongo-plus-test-boot3</module>
+    <module>../../mongo-plus-test-boot4</module>
+    <module>../../mongo-plus-test-solon</module>
+  </modules>
+</project>
