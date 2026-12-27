@@ -243,8 +243,9 @@ public abstract class AbstractBaseMapper extends DefaultBaseIndexImpl implements
     private boolean canEstimatedDocumentCount(MongoCollection<Document> collection,
                                               QueryChainWrapper<?, ?> queryChainWrapper) {
         // 忽略逻辑删除 + 条件为空 + 忽略多租户
+        // queryChainWrapper 为 null 时表示无条件（与 Condition.isEmpty(null) 语义一致），视为空条件
         return LogicDeleteHandler.close(collection)
-                && !queryChainWrapper.isNotEmpty()
+                && (queryChainWrapper == null || !queryChainWrapper.isNotEmpty())
                 && (TenantManager.getIgnoreTenant() != null ||
                 InterceptorChain.getInterceptor(interceptor -> interceptor instanceof TenantInterceptor) == null);
     }
